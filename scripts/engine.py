@@ -34,7 +34,12 @@ FALLBACK_UNIVERSE = [
     "ABB.NS", "DMART.NS", "CHOLAFIN.NS", "BAJAJHLDNG.NS", "DIVISLAB.NS",
     "GODREJCP.NS", "HAVELLS.NS", "IOC.NS", "BPCL.NS", "GAIL.NS",
     "PNB.NS", "BANKBARODA.NS", "CANBK.NS", "TVSMOTOR.NS", "AMBUJACEM.NS",
-    "VEDL.NS", "LTIM.NS", "NAUKRI.NS", "ICICIGI.NS",
+    "VEDL.NS", "LTIM.NS", "NAUKRI.NS", "ICICIGI.NS", "POLYCAB.NS",
+    "DIXON.NS", "CGPOWER.NS", "CUMMINSIND.NS", "LUPIN.NS", "AUROPHARMA.NS",
+    "PERSISTENT.NS", "COFORGE.NS", "MUTHOOTFIN.NS", "PFC.NS", "RECLTD.NS",
+    "IRFC.NS", "RVNL.NS", "MAZDOCK.NS", "SOLARINDS.NS", "OBEROIRLTY.NS",
+    "PRESTIGE.NS", "LODHA.NS", "TORNTPHARM.NS", "ZYDUSLIFE.NS", "ALKEM.NS",
+    "FEDERALBNK.NS", "IDFCFIRSTB.NS", "AUBANK.NS", "BHEL.NS", "TATAPOWER.NS",
 ]
 
 MACRO_TICKERS = {
@@ -65,7 +70,7 @@ SECTOR_TICKERS = {
 }
 
 NEWS_FEEDS = [
-    ("Google News India Markets", "https://news.google.com/rss/search?q=(Nifty+OR+Sensex+OR+RBI+OR+SEBI+OR+FII)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "Markets"),
+    ("Google News India Markets", "https://news.google.com/rss/search?q=(Nifty+OR+Sensex+OR+RBI+OR+SEBI+OR+FII+OR+India+GDP)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "Markets"),
     ("Livemint Markets", "https://www.livemint.com/rss/markets", "Markets"),
     ("Livemint Economy", "https://www.livemint.com/rss/economy", "Macro"),
     ("ET Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "Markets"),
@@ -76,7 +81,8 @@ NEWS_FEEDS = [
 
 NOISE_REGEX = re.compile(
     r"(penny stock|multibagger|turn \d+|stocks to buy under|prediction|check target|"
-    r"upper circuit|should you buy|crorepati|astrology|buy or sell|hot stock|bumper return)",
+    r"upper circuit|should you buy|crorepati|astrology|buy or sell|hot stock|bumper return|"
+    r"dividend alert|stock split|share price today|live updates)",
     re.IGNORECASE,
 )
 
@@ -89,19 +95,62 @@ def pct(series: pd.Series, periods: int) -> float:
     return round(((curr - prev) / prev) * 100, 2) if prev else 0.0
 
 
+def compute_rsi(series: pd.Series, period: int = 14) -> float:
+    s = series.dropna()
+    if len(s) < period + 2:
+        return 50.0
+    delta = s.diff().dropna()
+    gain = delta.clip(lower=0).ewm(alpha=1 / period, adjust=False).mean()
+    loss = (-delta.clip(upper=0)).ewm(alpha=1 / period, adjust=False).mean()
+    rs = gain / loss.replace(0, np.nan)
+    rsi = 100 - (100 / (1 + rs))
+    return round(float(rsi.iloc[-1]), 1) if not rsi.dropna().empty else 50.0
+
+
+def compute_index_levels(series: pd.Series) -> dict:
+    s = series.dropna()
+    if len(s) < 50:
+        return {}
+    curr = float(s.iloc[-1])
+    hi52 = float(s.max())
+    dma20 = float(s.rolling(20).mean().iloc[-1])
+    dma50 = float(s.rolling(50).mean().iloc[-1])
+    dma200 = float(s.rolling(200).mean().iloc[-1]) if len(s) >= 200 else dma50
+    return {
+        "close": round(curr, 1),
+        "chg_1d": pct(s, 1),
+        "chg_1w": pct(s, 5),
+        "chg_1m": pct(s, 21),
+        "rsi_14": compute_rsi(s),
+        "dma_20": round(dma20, 1),
+        "dma_50": round(dma50, 1),
+        "dma_200": round(dma200, 1),
+        "dist_20dma_pct": round(((curr - dma20) / dma20) * 100, 2),
+        "dist_50dma_pct": round(((curr - dma50) / dma50) * 100, 2),
+        "support_20d": round(float(s.tail(20).min()), 1),
+        "resistance_20d": round(float(s.tail(20).max()), 1),
+        "pct_from_52w_high": round(((curr - hi52) / hi52) * 100, 2),
+    }
+
+
 def load_breadth_universe():
     if RELAY_URL:
         try:
             r = requests.get(f"{RELAY_URL}?route=nifty500", timeout=15)
-            if r.status_code == 200 and "Symbol" in r.text:
+            if r.status_code == 200 and len(r.text) > 1000:
                 df = pd.read_csv(io.StringIO(r.text))
-                syms = [
-                    f"{s.strip()}.NS"
-                    for s in df["Symbol"].dropna().unique()
-                    if "DUMMY" not in str(s)
-                ]
-                if len(syms) >= 200:
-                    return syms[:250], f"Nifty Top {min(len(syms), 250)}"
+                sym_col = next((c for c in df.columns if c.strip().lower() == "symbol"), None)
+                if sym_col:
+                    syms = [
+                        f"{str(s).strip()}.NS"
+                        for s in df[sym_col].dropna().unique()
+                        if "DUMMY" not in str(s).upper() and str(s).strip()
+                    ]
+                    if len(syms) >= 200:
+                        print(f"Loaded {len(syms)} symbols from NSE Nifty 500 relay (using top 250).")
+                        return syms[:250], f"Nifty Top {min(len(syms), 250)}"
+            else:
+                print(f"Nifty 500 relay returned HTTP {r.status_code}, len={len(r.text)}")
         except Exception as e:
             print(f"Nifty 500 relay fallback: {e}")
     return FALLBACK_UNIVERSE, f"Nifty Liquid {len(FALLBACK_UNIVERSE)}"
@@ -130,6 +179,13 @@ def fetch_macro_sectors_and_chart():
         })
 
     nifty_series = close["^NSEI"].dropna()
+    bank_series = close["^NSEBANK"].dropna() if "^NSEBANK" in close.columns else pd.Series(dtype=float)
+
+    levels = {
+        "nifty50": compute_index_levels(nifty_series),
+        "banknifty": compute_index_levels(bank_series),
+    }
+
     nifty_50dma = nifty_series.rolling(50).mean()
     chart_price, chart_dma50 = [], []
     for dt_idx, val in nifty_series.tail(120).items():
@@ -173,13 +229,14 @@ def fetch_macro_sectors_and_chart():
             "quadrant": quadrant,
         })
     sectors.sort(key=lambda x: x["rs_mom"], reverse=True)
-    return macro, sectors, {"nifty": chart_price, "dma50": chart_dma50}
+    return macro, sectors, {"nifty": chart_price, "dma50": chart_dma50}, levels
 
 
-def fetch_breadth(vix_val: float):
+def fetch_breadth_and_movers(vix_val: float):
     tickers, label = load_breadth_universe()
     close = yf.download(tickers, period="1y", progress=False, auto_adjust=True)["Close"]
     adv = dec = a20 = a50 = a200 = hi52 = lo52 = valid = 0
+    movers, breakouts = [], []
 
     for sym in close.columns:
         s = close[sym].dropna()
@@ -187,13 +244,22 @@ def fetch_breadth(vix_val: float):
             continue
         valid += 1
         curr, prev = float(s.iloc[-1]), float(s.iloc[-2])
+        hi_val, lo_val = float(s.max()), float(s.min())
         adv += int(curr >= prev)
         dec += int(curr < prev)
         a20 += int(curr > float(s.rolling(20).mean().iloc[-1]))
         a50 += int(curr > float(s.rolling(50).mean().iloc[-1]))
         a200 += int(curr > float(s.rolling(200).mean().iloc[-1]))
-        hi52 += int(curr >= float(s.max()) * 0.95)
-        lo52 += int(curr <= float(s.min()) * 1.05)
+        hi52 += int(curr >= hi_val * 0.95)
+        lo52 += int(curr <= lo_val * 1.05)
+
+        c1d = pct(s, 1)
+        c1w = pct(s, 5)
+        c1m = pct(s, 21)
+        clean = sym.replace(".NS", "")
+        movers.append({"stock": clean, "price": round(curr, 1), "chg_1d": c1d, "chg_1w": c1w, "chg_1m": c1m})
+        if curr >= hi_val * 0.97 and c1w >= 1.5:
+            breakouts.append({"stock": clean, "price": round(curr, 1), "chg_1w": c1w, "chg_1m": c1m})
 
     valid = max(valid, 1)
     p20 = round(a20 / valid * 100, 1)
@@ -212,7 +278,7 @@ def fetch_breadth(vix_val: float):
     else:
         regime = "Defensive · Elevated Distribution Risk"
 
-    return {
+    breadth = {
         "universe": label,
         "valid_stocks": valid,
         "advances": adv,
@@ -221,11 +287,21 @@ def fetch_breadth(vix_val: float):
         "pct_20dma": p20,
         "pct_50dma": p50,
         "pct_200dma": p200,
+        "spread_20_50": round(p20 - p50, 1),
         "near_52w_high": hi52,
         "near_52w_low": lo52,
         "health_score": health_score,
         "regime": regime,
     }
+
+    movers.sort(key=lambda x: x["chg_1w"], reverse=True)
+    breakouts.sort(key=lambda x: x["chg_1w"], reverse=True)
+    movers_out = {
+        "top_gainers_1w": movers[:5],
+        "top_losers_1w": movers[-5:][::-1],
+        "fresh_52w_breakouts": breakouts[:6],
+    }
+    return breadth, movers_out
 
 
 def fetch_fii_dii():
@@ -256,37 +332,47 @@ def fetch_fii_dii():
 
 def fetch_events():
     events = []
+    seen = set()
     today = datetime.now(IST).date()
 
-    try:
-        r = requests.get("https://nfs.faireconomy.media/ff_calendar_thisweek.json", timeout=12)
-        if r.status_code == 200 and r.text.strip().startswith("["):
-            for item in r.json():
-                if item.get("impact") != "High" or item.get("country") not in {"USD", "EUR", "JPY", "CNY"}:
-                    continue
-                ev_dt = datetime.fromisoformat(item["date"]).astimezone(IST)
-                ev_date = ev_dt.date()
-                if ev_date < today - timedelta(days=1):
-                    continue
-                fc = item.get("forecast") or "—"
-                pv = item.get("previous") or "—"
-                events.append({
-                    "date": ev_date.strftime("%Y-%m-%d"),
-                    "time_ist": ev_dt.strftime("%I:%M %p IST"),
-                    "title": item.get("title", ""),
-                    "region": item.get("country", "Global"),
-                    "impact": "High",
-                    "note": f"Forecast: {fc} · Previous: {pv}",
-                    "status": "TODAY" if ev_date == today else "THIS WEEK",
-                })
-    except Exception as e:
-        print(f"Global calendar skipped: {e}")
+    # Pull BOTH this week and next week so weekends always show upcoming catalysts
+    for cal_url in (
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+        "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
+    ):
+        try:
+            r = requests.get(cal_url, timeout=12)
+            if r.status_code == 200 and r.text.strip().startswith("["):
+                for item in r.json():
+                    if item.get("impact") != "High" or item.get("country") not in {"USD", "EUR", "JPY", "CNY"}:
+                        continue
+                    ev_dt = datetime.fromisoformat(item["date"]).astimezone(IST)
+                    ev_date = ev_dt.date()
+                    if ev_date < today:
+                        continue
+                    key = (ev_date.isoformat(), item.get("title", ""))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    fc = item.get("forecast") or "—"
+                    pv = item.get("previous") or "—"
+                    events.append({
+                        "date": ev_date.strftime("%Y-%m-%d"),
+                        "time_ist": ev_dt.strftime("%I:%M %p IST"),
+                        "title": item.get("title", ""),
+                        "region": item.get("country", "Global"),
+                        "impact": "High",
+                        "note": f"Forecast: {fc} · Previous: {pv}",
+                        "status": "TODAY" if ev_date == today else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "NEXT WEEK"),
+                    })
+        except Exception as e:
+            print(f"Global calendar skipped ({cal_url}): {e}")
 
     india_file = DATA_DIR / "india_events.json"
     if india_file.exists():
         for ev in json.loads(india_file.read_text()):
             ev_date = datetime.strptime(ev["date"], "%Y-%m-%d").date()
-            if today - timedelta(days=1) <= ev_date <= today + timedelta(days=25):
+            if today <= ev_date <= today + timedelta(days=25):
                 ev["status"] = (
                     "TODAY" if ev_date == today
                     else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "UPCOMING")
@@ -338,8 +424,11 @@ def fetch_news():
                 if not title or title in seen or NOISE_REGEX.search(title):
                     continue
                 seen.add(title)
+                raw_desc = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ", strip=True)
+                snippet = re.sub(r"\s+", " ", raw_desc)[:220]
                 items.append({
                     "title": title,
+                    "snippet": snippet,
                     "link": e.get("link", "#"),
                     "source": src,
                     "category": cat,
@@ -369,30 +458,35 @@ def update_history(date_str: str, nifty_close: float, breadth: dict, fii_dii: di
     return history
 
 
-def build_ai_brief(snapshot: dict, mode: str) -> dict:
+def build_ai_brief(snapshot: dict, mode: str, now_ist: datetime) -> dict:
+    n50 = snapshot["levels"].get("nifty50", {})
+    b = snapshot["breadth"]
     leading = [s["name"] for s in snapshot["sectors"] if s["quadrant"] == "Leading"][:3]
     lagging = [s["name"] for s in snapshot["sectors"] if s["quadrant"] == "Lagging"][:2]
 
-    fallback_highlights = [
-        {
-            "tag": n["category"],
-            "title": n["title"],
-            "why_it_matters": f"Reported by {n['source']} — tap to read full market coverage.",
-            "link": n["link"],
-        }
-        for n in snapshot["news"][:4]
-    ]
     fallback = {
         "ai_powered": False,
         "model": "deterministic-fallback",
-        "headline": snapshot["breadth"]["regime"],
-        "summary": f"Market Health sits at {snapshot['breadth']['health_score']}/100 with {snapshot['breadth']['pct_50dma']}% of {snapshot['breadth']['universe']} stocks holding above their 50 DMA.",
-        "bullets": [
-            f"Breadth & Structure: {snapshot['breadth']['advances']} advances vs {snapshot['breadth']['declines']} declines; {snapshot['breadth']['pct_200dma']}% remain above 200 DMA.",
-            f"Relative Rotation: Leadership in {', '.join(leading) or 'select defensives'}, while {', '.join(lagging) or 'laggards'} trail Nifty 50.",
-            f"Catalyst Radar: {len(snapshot['events'])} high-impact domestic and global macro events queued ahead.",
+        "stance": "Selective Rotation" if b["health_score"] >= 45 else "Defensive / Raise Cash",
+        "headline": b["regime"],
+        "summary": f"Nifty 50 sits at {n50.get('close', '—')} (RSI {n50.get('rsi_14', '—')}) with {b['pct_50dma']}% of {b['universe']} above 50 DMA.",
+        "hidden_signal": f"Short-term momentum ({b['pct_20dma']}% > 20 DMA) vs swing trend ({b['pct_50dma']}% > 50 DMA) shows a {b['spread_20_50']:+.1f} pt spread.",
+        "playbook": {
+            "overweight": [f"{s} (Leading quadrant vs Nifty 50)" for s in leading] or ["Selective large-cap defensives"],
+            "avoid": [f"{s} (Lagging relative strength)" for s in lagging] or ["Weak-breadth high-beta names"],
+            "key_levels": f"Support {n50.get('support_20d', '—')} · 50 DMA {n50.get('dma_50', '—')} · Resistance {n50.get('resistance_20d', '—')}",
+            "biggest_risk": snapshot["events"][0]["title"] if snapshot["events"] else "Global yield / crude volatility",
+        },
+        "news_highlights": [
+            {
+                "tag": n["category"],
+                "impact": "Watch",
+                "title": n["title"],
+                "why_it_matters": n.get("snippet") or f"Reported by {n['source']}.",
+                "link": n["link"],
+            }
+            for n in snapshot["news"][:4]
         ],
-        "news_highlights": fallback_highlights,
     }
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -402,39 +496,55 @@ def build_ai_brief(snapshot: dict, mode: str) -> dict:
 
     client = genai.Client(api_key=api_key)
     prompt = f"""
-Act as Chief Equity Strategist for an Indian institutional desk writing a crisp {mode.upper()} intelligence brief.
-No disclaimers, no filler adjectives, cite exact numbers from the JSON.
+You are Head of India Equity Strategy at an institutional research desk writing the {mode.upper()} Desk Note.
+CURRENT DATE & TIME: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
 
-Data:
-- Breadth: {json.dumps(snapshot['breadth'])}
-- Macro: {json.dumps([{k: v for k, v in m.items() if k != 'sparkline'} for m in snapshot['macro']])}
-- FII/DII Flows (INR Cr): {json.dumps(snapshot['fii_dii'])}
-- Sector Quadrants: {json.dumps(snapshot['sectors'])}
-- Upcoming Events: {json.dumps(snapshot['events'][:6])}
-- Headlines: {json.dumps([{'title': n['title'], 'source': n['source'], 'link': n['link']} for n in snapshot['news'][:15]])}
+STRICT RULES:
+1. NEVER invent numbers, session counts, or multi-day flow totals that are NOT explicitly in the JSON below.
+2. NEVER call any event before {now_ist.strftime("%Y-%m-%d")} "upcoming". Only reference events strictly on or after today.
+3. NEVER spell out "percent"—always use "%" and "₹" / "Cr" cleanly.
+4. DO NOT just repeat the ticker tape ("Nifty closed up X%"). Synthesize WHAT IT MEANS for positioning:
+   - Look for divergences (e.g. Above 20 DMA vs Above 50/200 DMA, VIX vs Brent Crude, Nifty vs Bank Nifty, Leading vs Lagging sectors).
+   - Name specific breakout stocks or weak sectors from the JSON when relevant.
+5. Keep every line razor-sharp, concrete, and directly useful to an active Indian equity investor/trader.
 
-Return strict JSON only:
+QUANTITATIVE SNAPSHOT:
+- Technical Levels (Nifty 50 & Bank Nifty): {json.dumps(snapshot['levels'])}
+- Market Breadth ({b['universe']}): {json.dumps(b)}
+- Latest FII/DII Flows (INR Cr): {json.dumps(snapshot['fii_dii'])}
+- Recent Flow History (exact recorded days only): {json.dumps(snapshot['history'][-5:])}
+- Sectoral Relative Strength Quadrants: {json.dumps(snapshot['sectors'])}
+- Stock Movers & 52W High Breakouts: {json.dumps(snapshot['movers'])}
+- Global Macro & Cross-Assets: {json.dumps([{k: v for k, v in m.items() if k != 'sparkline'} for m in snapshot['macro']])}
+- Upcoming High-Impact Events (Strictly >= Today): {json.dumps(snapshot['events'][:6])}
+- Filtered News with Context: {json.dumps([{'title': n['title'], 'snippet': n.get('snippet', ''), 'source': n['source'], 'category': n['category'], 'link': n['link']} for n in snapshot['news'][:16]])}
+
+Return STRICT JSON ONLY matching this exact schema:
 {{
-  "headline": "Sharp 7-11 word institutional market takeaway",
-  "summary": "2 crisp sentences tying Indian equities, market breadth, FII/DII flows, and global cues together",
-  "bullets": [
-    "Price vs Breadth & Flows: specific confirmation or divergence",
-    "Sectoral Rotation: where relative strength is building vs fading",
-    "Risk & Playbook Ahead: key catalyst or macro trigger to watch"
-  ],
+  "stance": "Buy Dips | Selective Rotation | Neutral / Rangebound | Defensive / Raise Cash",
+  "headline": "Sharp 7-11 word institutional verdict naming the core theme",
+  "summary": "2 tight executive sentences connecting Nifty technicals, internal breadth, and global cues without parroting raw tape.",
+  "hidden_signal": "1 sharp under-the-hood divergence or signal most retail traders are missing right now (cite exact numbers from JSON).",
+  "playbook": {{
+    "overweight": ["Sector/Theme 1 — concise reason + 1-2 breakout stocks if relevant", "Sector/Theme 2 — concise reason"],
+    "avoid": ["Weak sector or crowding risk — concise reason"],
+    "key_levels": "Nifty 50 exact Support, 50 DMA, Resistance, and RSI from Technical Levels JSON",
+    "biggest_risk": "Specific upcoming event (>= today) or macro variable (Crude/Yield/VIX/INR) that breaks this setup"
+  }},
   "news_highlights": [
     {{
-      "tag": "Policy | Macro | Earnings | Markets",
-      "title": "Crisp 8-12 word takeaway headline from the top stories",
-      "why_it_matters": "1 sharp sentence explaining the direct market or sector impact",
-      "link": "exact matching link URL from Headlines above"
+      "tag": "Policy | Macro | Corporate | Markets",
+      "impact": "Bullish | Bearish | Watch",
+      "title": "Crisp 8-12 word takeaway headline",
+      "why_it_matters": "1 sharp sentence explaining exact Indian sector/market impact grounded in the snippet",
+      "link": "exact matching URL from Filtered News above"
     }}
   ]
 }}
-Pick the 4 highest-impact stories for news_highlights.
+Pick the 4 highest-signal stories for news_highlights.
 """
 
-    for model_id in ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"):
+    for model_id in ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"):
         try:
             resp = client.models.generate_content(
                 model=model_id,
@@ -446,10 +556,10 @@ Pick the 4 highest-impact stories for news_highlights.
             parsed = json.loads(raw)
             parsed["ai_powered"] = True
             parsed["model"] = model_id
-            print(f"AI brief & news highlights generated via {model_id}.")
+            print(f"AI Desk Note generated successfully via {model_id}.")
             return parsed
         except Exception as e:
-            print(f"Model {model_id} failed: {e}")
+            print(f"Model {model_id} failed: {type(e).__name__}: {e}")
 
     return fallback
 
@@ -460,11 +570,11 @@ def main():
     is_weekly = forced == "weekly" or (not forced and now_ist.weekday() == 5)
     mode = "weekly" if is_weekly else "daily"
 
-    macro, sectors, charts = fetch_macro_sectors_and_chart()
+    macro, sectors, charts, levels = fetch_macro_sectors_and_chart()
     vix_item = next((m for m in macro if m["name"] == "INDIA VIX"), {"price": 14.0})
     nifty_item = next((m for m in macro if m["name"] == "NIFTY 50"), {"price": 0.0})
 
-    breadth = fetch_breadth(vix_item["price"])
+    breadth, movers = fetch_breadth_and_movers(vix_item["price"])
     fii_dii = fetch_fii_dii()
     events = fetch_events()
     ipos = fetch_ipos()
@@ -475,21 +585,22 @@ def main():
         "updated_at": now_ist.strftime("%d %b %Y · %I:%M %p IST"),
         "mode": mode,
         "macro": macro,
+        "levels": levels,
         "sectors": sectors,
         "charts": charts,
         "breadth": breadth,
+        "movers": movers,
         "fii_dii": fii_dii,
         "history": history[-30:],
         "events": events,
         "ipos": ipos,
         "news": news,
     }
-    snapshot["insights"] = build_ai_brief(snapshot, mode)
+    snapshot["insights"] = build_ai_brief(snapshot, mode, now_ist)
 
     target = DATA_DIR / ("weekly_snapshot.json" if is_weekly else "daily_snapshot.json")
     target.write_text(json.dumps(snapshot, indent=2))
 
-    # Ensure both snapshots exist after the very first run so the UI toggle always works
     for sibling in ("daily_snapshot.json", "weekly_snapshot.json"):
         p = DATA_DIR / sibling
         if not p.exists():
