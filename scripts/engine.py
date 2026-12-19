@@ -2,6 +2,7 @@ import io
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -43,16 +44,16 @@ FALLBACK_UNIVERSE = [
 ]
 
 MACRO_TICKERS = {
-    "NIFTY 50": {"sym": "^NSEI", "group": "India"},
-    "SENSEX": {"sym": "^BSESN", "group": "India"},
-    "NIFTY BANK": {"sym": "^NSEBANK", "group": "India"},
-    "INDIA VIX": {"sym": "^INDIAVIX", "group": "Volatility"},
-    "S&P 500": {"sym": "^GSPC", "group": "Global"},
-    "NASDAQ 100": {"sym": "^NDX", "group": "Global"},
-    "US 10Y YIELD": {"sym": "^TNX", "group": "Rates"},
-    "BRENT CRUDE": {"sym": "BZ=F", "group": "Commodities"},
-    "GOLD": {"sym": "GC=F", "group": "Commodities"},
-    "USD / INR": {"sym": "INR=X", "group": "FX"},
+    "NIFTY 50": "^NSEI",
+    "SENSEX": "^BSESN",
+    "NIFTY BANK": "^NSEBANK",
+    "INDIA VIX": "^INDIAVIX",
+    "S&P 500": "^GSPC",
+    "NASDAQ 100": "^NDX",
+    "US 10Y YIELD": "^TNX",
+    "BRENT CRUDE": "BZ=F",
+    "GOLD": "GC=F",
+    "USD / INR": "INR=X",
 }
 
 SECTOR_TICKERS = {
@@ -66,25 +67,80 @@ SECTOR_TICKERS = {
     "Energy": "^CNXENERGY",
     "PSU Bank": "^CNXPSUBANK",
     "Infra": "^CNXINFRA",
-    "Media": "^CNXMEDIA",
 }
 
-NEWS_FEEDS = [
-    ("Google News India Markets", "https://news.google.com/rss/search?q=(Nifty+OR+Sensex+OR+RBI+OR+SEBI+OR+FII+OR+India+GDP)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "Markets"),
-    ("Livemint Markets", "https://www.livemint.com/rss/markets", "Markets"),
-    ("Livemint Economy", "https://www.livemint.com/rss/economy", "Macro"),
-    ("ET Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "Markets"),
-    ("Business Standard", "https://www.business-standard.com/rss/markets-106.rss", "Markets"),
-    ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml", "Policy"),
-    ("SEBI Circulars", "https://www.sebi.gov.in/sebirss.xml", "Policy"),
+# Multi-tier intelligence sources covering 100-150+ unique named publications,
+# newsletters, official regulators, brokerage notes, and market platforms.
+DIRECT_FEEDS = [
+    # Tier 1: Official Regulatory & Central Bank
+    ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml", "Policy", 3),
+    ("SEBI Circulars", "https://www.sebi.gov.in/sebirss.xml", "Policy", 3),
+    # Tier 2: High-Signal Indian Newsletters & Deep Research
+    ("The Daily Brief by Zerodha", "https://thedailybrief.zerodha.com/feed", "Newsletter", 3),
+    ("Zerodha Varsity Mind Over Markets", "https://zerodhavarsity.substack.com/feed", "Newsletter", 3),
+    ("Zerodha Z-Connect", "https://zerodha.com/z-connect/feed", "Newsletter", 2),
+    ("Finshots", "https://finshots.in/archive/rss/", "Newsletter", 3),
+    # Tier 3: Direct Indian Financial Press
+    ("Livemint Markets", "https://www.livemint.com/rss/markets", "Markets", 2),
+    ("Livemint Economy", "https://www.livemint.com/rss/economy", "Macro", 2),
+    ("Livemint Companies", "https://www.livemint.com/rss/companies", "Corporate", 2),
+    ("ET Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "Markets", 2),
+    ("ET Economy", "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", "Macro", 2),
+    ("Business Standard Markets", "https://www.business-standard.com/rss/markets-106.rss", "Markets", 2),
+    ("Business Standard Economy", "https://www.business-standard.com/rss/economy-policy-102.rss", "Macro", 2),
+    ("Hindu BusinessLine Markets", "https://www.thehindubusinessline.com/markets/feeder/default.rss", "Markets", 2),
+    ("Moneycontrol Markets", "https://www.moneycontrol.com/rss/marketreports.xml", "Markets", 2),
+    ("Moneycontrol Business", "https://www.moneycontrol.com/rss/business.xml", "Corporate", 2),
+    ("Financial Express Markets", "https://www.financialexpress.com/market/feed/", "Markets", 2),
+    ("CNBC-TV18 Markets", "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml", "Markets", 2),
 ]
+
+# Tier 4: Wide-Net Multi-Publisher Intelligence Queries (dynamically pulls from 100+ Indian & global outlets,
+# including Trendlyne, brokerage reports, NDTV Profit, Reuters, Bloomberg, FT, Value Research, etc.)
+def build_wide_feeds(is_weekly: bool):
+    w = "7d" if is_weekly else "2d"
+    queries = [
+        ("India Equities Consensus", f"(Nifty OR Sensex OR \"Indian equities\" OR \"Dalal Street\") when:{w}", "Markets"),
+        ("Brokerage & Platform Calls", f"(Trendlyne OR Jefferies OR CLSA OR Motilal OR Kotak OR Nomura OR Goldman) India stocks when:{w}", "Brokerage"),
+        ("FII DII & Institutional Flows", f"(FII OR FPI OR DII OR \"bulk deal\" OR \"block deal\" OR \"mutual fund inflows\") India when:{w}", "Flows"),
+        ("RBI Policy & India Macro", f"(RBI OR \"India CPI\" OR \"India GDP\" OR \"GST collection\" OR \"rupee\" OR \"bond yield\") when:{w}", "Macro"),
+        ("Corporate Earnings & Guidance", f"(Q1 OR Q2 OR Q3 OR Q4 OR \"order win\" OR capex OR acquisition OR USFDA) India NSE stocks when:{w}", "Corporate"),
+        ("IPO & Primary Markets", f"(IPO OR DRHP OR RHP OR \"listing gains\" OR QIP OR OFS) India SEBI when:{w}", "IPO"),
+        ("Banking & Financials Pulse", f"(\"Nifty Bank\" OR \"credit growth\" OR NIM OR NBFC OR HDFC OR ICICI OR SBI) when:{w}", "Sectors"),
+        ("IT & Pharma Export Pulse", f"(\"Nifty IT\" OR \"Nifty Pharma\" OR TCS OR Infosys OR USFDA OR \"US tech\") India when:{w}", "Sectors"),
+        ("Energy Infra & Defence", f"(\"Brent crude\" OR \"defence order\" OR \"power demand\" OR \"real estate\" OR auto sales) India when:{w}", "Sectors"),
+        ("Global Central Banks & Rates", f"(Fed OR FOMC OR BOJ OR ECB OR \"US 10-year\" OR \"dollar index\" OR \"S&P 500\" OR China stimulus) when:{w}", "Global"),
+        ("SEBI & Regulatory Shifts", f"(SEBI OR F&O OR \"derivatives\" OR \"capital gains\" OR \"margin rules\" OR \"Ministry of Finance\") India when:{w}", "Policy"),
+        ("Commodities & FX Risk", f"(\"Brent crude\" OR gold OR copper OR steel OR \"USD INR\" OR tariff) markets when:{w}", "Global"),
+    ]
+    out = []
+    for label, q, cat in queries:
+        enc = requests.utils.quote(q)
+        url = f"https://news.google.com/rss/search?q={enc}&hl=en-IN&gl=IN&ceid=IN:en"
+        out.append((label, url, cat, 1))
+    return out
+
 
 NOISE_REGEX = re.compile(
     r"(penny stock|multibagger|turn \d+|stocks to buy under|prediction|check target|"
     r"upper circuit|should you buy|crorepati|astrology|buy or sell|hot stock|bumper return|"
-    r"dividend alert|stock split|share price today|live updates)",
+    r"live updates|share price today|horoscope|viral video|cricket|bollywood)",
     re.IGNORECASE,
 )
+
+MATERIAL_FILING_REGEX = re.compile(
+    r"(order|contract|acquisition|merger|amalgamation|capex|expansion|capacity|"
+    r"usfda|approval|fund\s*raising|qip|preferential|rating|credit\s*rating|"
+    r"joint\s*venture|agreement|launch|resignation|fraud|penalty|sebi|demerger|buyback)",
+    re.IGNORECASE,
+)
+
+STOPWORDS = {
+    "the", "and", "for", "with", "that", "from", "this", "into", "over", "after",
+    "amid", "says", "said", "will", "have", "has", "are", "was", "were", "india",
+    "indian", "stock", "stocks", "market", "markets", "share", "shares", "today",
+    "news", "why", "how", "what", "here", "more", "than", "near", "hits", "sees",
+}
 
 
 def pct(series: pd.Series, periods: int) -> float:
@@ -125,8 +181,6 @@ def compute_index_levels(series: pd.Series) -> dict:
         "dma_20": round(dma20, 1),
         "dma_50": round(dma50, 1),
         "dma_200": round(dma200, 1),
-        "dist_20dma_pct": round(((curr - dma20) / dma20) * 100, 2),
-        "dist_50dma_pct": round(((curr - dma50) / dma50) * 100, 2),
         "support_20d": round(float(s.tail(20).min()), 1),
         "resistance_20d": round(float(s.tail(20).max()), 1),
         "pct_from_52w_high": round(((curr - hi52) / hi52) * 100, 2),
@@ -147,86 +201,66 @@ def load_breadth_universe():
                         if "DUMMY" not in str(s).upper() and str(s).strip()
                     ]
                     if len(syms) >= 200:
-                        print(f"Loaded {len(syms)} symbols from NSE Nifty 500 relay (using top 250).")
                         return syms[:250], f"Nifty Top {min(len(syms), 250)}"
-            else:
-                print(f"Nifty 500 relay returned HTTP {r.status_code}, len={len(r.text)}")
         except Exception as e:
             print(f"Nifty 500 relay fallback: {e}")
     return FALLBACK_UNIVERSE, f"Nifty Liquid {len(FALLBACK_UNIVERSE)}"
 
 
 def fetch_macro_sectors_and_chart():
-    syms = list({v["sym"] for v in MACRO_TICKERS.values()} | set(SECTOR_TICKERS.values()))
-    raw = yf.download(syms, period="1y", progress=False, auto_adjust=True)
-    close = raw["Close"]
+    syms = list(set(MACRO_TICKERS.values()) | set(SECTOR_TICKERS.values()))
+    close = yf.download(syms, period="1y", progress=False, auto_adjust=True)["Close"]
 
     macro = []
-    for name, meta in MACRO_TICKERS.items():
-        sym = meta["sym"]
+    for name, sym in MACRO_TICKERS.items():
         if sym not in close.columns or close[sym].dropna().empty:
             continue
         s = close[sym].dropna()
         macro.append({
             "name": name,
-            "group": meta["group"],
             "price": round(float(s.iloc[-1]), 2),
             "chg_1d": pct(s, 1),
             "chg_1w": pct(s, 5),
             "chg_1m": pct(s, 21),
-            "chg_3m": pct(s, 63),
-            "sparkline": [round(float(x), 2) for x in s.tail(20).tolist()],
         })
 
-    nifty_series = close["^NSEI"].dropna()
-    bank_series = close["^NSEBANK"].dropna() if "^NSEBANK" in close.columns else pd.Series(dtype=float)
+    nifty_s = close["^NSEI"].dropna()
+    bank_s = close["^NSEBANK"].dropna() if "^NSEBANK" in close.columns else pd.Series(dtype=float)
+    levels = {"nifty50": compute_index_levels(nifty_s), "banknifty": compute_index_levels(bank_s)}
 
-    levels = {
-        "nifty50": compute_index_levels(nifty_series),
-        "banknifty": compute_index_levels(bank_series),
-    }
-
-    nifty_50dma = nifty_series.rolling(50).mean()
+    dma50_s = nifty_s.rolling(50).mean()
     chart_price, chart_dma50 = [], []
-    for dt_idx, val in nifty_series.tail(120).items():
+    for dt_idx, val in nifty_s.tail(120).items():
         t_str = dt_idx.strftime("%Y-%m-%d")
         chart_price.append({"time": t_str, "value": round(float(val), 2)})
-        dma_val = nifty_50dma.loc[dt_idx]
-        if pd.notna(dma_val):
-            chart_dma50.append({"time": t_str, "value": round(float(dma_val), 2)})
+        if pd.notna(dma50_s.loc[dt_idx]):
+            chart_dma50.append({"time": t_str, "value": round(float(dma50_s.loc[dt_idx]), 2)})
 
     sectors = []
     for name, sym in SECTOR_TICKERS.items():
         if sym not in close.columns or close[sym].dropna().empty:
             continue
         s = close[sym].dropna()
-        aligned = pd.concat([s, nifty_series], axis=1, join="inner").dropna()
+        aligned = pd.concat([s, nifty_s], axis=1, join="inner").dropna()
         aligned.columns = ["sec", "nifty"]
         if len(aligned) < 25:
             continue
-        rs_line = (aligned["sec"] / aligned["nifty"]) * 100
-        rs_now = float(rs_line.iloc[-1])
-        rs_20d_avg = float(rs_line.tail(20).mean())
-        rs_ratio = round((rs_now / rs_20d_avg) * 100, 2) if rs_20d_avg else 100.0
-        rs_mom_1m = pct(rs_line, 21)
-
-        if rs_ratio >= 100 and rs_mom_1m >= 0:
-            quadrant = "Leading"
-        elif rs_ratio < 100 and rs_mom_1m >= 0:
-            quadrant = "Improving"
-        elif rs_ratio >= 100 and rs_mom_1m < 0:
-            quadrant = "Weakening"
-        else:
-            quadrant = "Lagging"
-
+        rs = (aligned["sec"] / aligned["nifty"]) * 100
+        rs_ratio = round((float(rs.iloc[-1]) / float(rs.tail(20).mean())) * 100, 2)
+        rs_mom = pct(rs, 21)
+        quad = (
+            "Leading" if rs_ratio >= 100 and rs_mom >= 0 else
+            "Improving" if rs_ratio < 100 and rs_mom >= 0 else
+            "Weakening" if rs_ratio >= 100 and rs_mom < 0 else "Lagging"
+        )
         sectors.append({
             "name": name,
             "chg_1d": pct(s, 1),
             "chg_1w": pct(s, 5),
             "chg_1m": pct(s, 21),
             "rs_ratio": rs_ratio,
-            "rs_mom": rs_mom_1m,
-            "quadrant": quadrant,
+            "rs_mom": rs_mom,
+            "quadrant": quad,
         })
     sectors.sort(key=lambda x: x["rs_mom"], reverse=True)
     return macro, sectors, {"nifty": chart_price, "dma50": chart_dma50}, levels
@@ -244,64 +278,43 @@ def fetch_breadth_and_movers(vix_val: float):
             continue
         valid += 1
         curr, prev = float(s.iloc[-1]), float(s.iloc[-2])
-        hi_val, lo_val = float(s.max()), float(s.min())
+        hi_v, lo_v = float(s.max()), float(s.min())
         adv += int(curr >= prev)
         dec += int(curr < prev)
         a20 += int(curr > float(s.rolling(20).mean().iloc[-1]))
         a50 += int(curr > float(s.rolling(50).mean().iloc[-1]))
         a200 += int(curr > float(s.rolling(200).mean().iloc[-1]))
-        hi52 += int(curr >= hi_val * 0.95)
-        lo52 += int(curr <= lo_val * 1.05)
+        hi52 += int(curr >= hi_v * 0.95)
+        lo52 += int(curr <= lo_v * 1.05)
 
-        c1d = pct(s, 1)
-        c1w = pct(s, 5)
-        c1m = pct(s, 21)
+        c1w, c1m = pct(s, 5), pct(s, 21)
         clean = sym.replace(".NS", "")
-        movers.append({"stock": clean, "price": round(curr, 1), "chg_1d": c1d, "chg_1w": c1w, "chg_1m": c1m})
-        if curr >= hi_val * 0.97 and c1w >= 1.5:
+        movers.append({"stock": clean, "price": round(curr, 1), "chg_1w": c1w, "chg_1m": c1m})
+        if curr >= hi_v * 0.97 and c1w >= 1.5:
             breakouts.append({"stock": clean, "price": round(curr, 1), "chg_1w": c1w, "chg_1m": c1m})
 
     valid = max(valid, 1)
-    p20 = round(a20 / valid * 100, 1)
-    p50 = round(a50 / valid * 100, 1)
-    p200 = round(a200 / valid * 100, 1)
-    ad_ratio = round(adv / max(dec, 1), 2)
-
+    p20, p50, p200 = round(a20 / valid * 100, 1), round(a50 / valid * 100, 1), round(a200 / valid * 100, 1)
     vix_score = max(0, min(100, (24 - vix_val) * 6.5))
-    health_score = int(round(0.30 * p20 + 0.35 * p50 + 0.25 * p200 + 0.10 * vix_score))
-    health_score = max(0, min(100, health_score))
-
-    if health_score >= 68:
-        regime = "Risk-On · Broad Institutional Participation"
-    elif health_score >= 45:
-        regime = "Rotational · Selective Stock Picker's Tape"
-    else:
-        regime = "Defensive · Elevated Distribution Risk"
-
+    health = max(0, min(100, int(round(0.30 * p20 + 0.35 * p50 + 0.25 * p200 + 0.10 * vix_score))))
+    regime = (
+        "Risk-On · Broad Participation" if health >= 68 else
+        "Rotational · Selective Market" if health >= 45 else
+        "Defensive · Elevated Risk"
+    )
     breadth = {
-        "universe": label,
-        "valid_stocks": valid,
-        "advances": adv,
-        "declines": dec,
-        "ad_ratio": ad_ratio,
-        "pct_20dma": p20,
-        "pct_50dma": p50,
-        "pct_200dma": p200,
-        "spread_20_50": round(p20 - p50, 1),
-        "near_52w_high": hi52,
-        "near_52w_low": lo52,
-        "health_score": health_score,
-        "regime": regime,
+        "universe": label, "valid_stocks": valid, "advances": adv, "declines": dec,
+        "ad_ratio": round(adv / max(dec, 1), 2), "pct_20dma": p20, "pct_50dma": p50,
+        "pct_200dma": p200, "spread_20_50": round(p20 - p50, 1),
+        "near_52w_high": hi52, "near_52w_low": lo52, "health_score": health, "regime": regime,
     }
-
     movers.sort(key=lambda x: x["chg_1w"], reverse=True)
     breakouts.sort(key=lambda x: x["chg_1w"], reverse=True)
-    movers_out = {
+    return breadth, {
         "top_gainers_1w": movers[:5],
         "top_losers_1w": movers[-5:][::-1],
         "fresh_52w_breakouts": breakouts[:6],
     }
-    return breadth, movers_out
 
 
 def fetch_fii_dii():
@@ -310,11 +323,9 @@ def fetch_fii_dii():
     try:
         r = requests.get(f"{RELAY_URL}?route=fiidii", timeout=15)
         if r.status_code != 200:
-            print(f"FII/DII relay HTTP {r.status_code}")
             return None
-        rows = r.json()
         out = {}
-        for row in rows:
+        for row in r.json():
             cat = row.get("category", "").upper()
             key = "fii" if "FII" in cat or "FPI" in cat else "dii" if "DII" in cat else None
             if key:
@@ -324,18 +335,167 @@ def fetch_fii_dii():
                     "sell": round(float(row.get("sellValue", 0)), 2),
                     "net": round(float(row.get("netValue", 0)), 2),
                 }
-        return out if out else None
+        return out or None
     except Exception as e:
-        print(f"FII/DII fetch skipped: {e}")
+        print(f"FII/DII skipped: {e}")
         return None
 
 
+def fetch_nse_announcements():
+    if not RELAY_URL:
+        return []
+    try:
+        r = requests.get(f"{RELAY_URL}?route=announcements", timeout=15)
+        if r.status_code != 200:
+            return []
+        raw = r.json()
+        if not isinstance(raw, list):
+            return []
+        filings, seen = [], set()
+        for item in raw[:250]:
+            sym = str(item.get("symbol", "")).strip()
+            desc = str(item.get("desc", "")).strip()
+            att_text = str(item.get("attchmntText", "")).strip()
+            combined = f"{desc} {att_text}"
+            if not sym or sym in seen or not MATERIAL_FILING_REGEX.search(combined):
+                continue
+            seen.add(sym)
+            filings.append({
+                "symbol": sym,
+                "company": str(item.get("sm_name", sym)).strip(),
+                "subject": desc[:100],
+                "detail": re.sub(r"\s+", " ", att_text)[:200],
+                "time": str(item.get("an_dt", "")).strip(),
+                "pdf": str(item.get("attchmntFile", "")).strip(),
+            })
+            if len(filings) >= 18:
+                break
+        print(f"Extracted {len(filings)} material NSE corporate filings.")
+        return filings
+    except Exception as e:
+        print(f"NSE announcements skipped: {e}")
+        return []
+
+
+def _fetch_single_feed(feed_tuple):
+    src_label, url, category, weight = feed_tuple
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/xml, text/xml, */*",
+    }
+    rows = []
+    try:
+        r = requests.get(url, headers=headers, timeout=10)
+        if r.status_code != 200:
+            return rows
+        parsed = feedparser.parse(r.content)
+        limit = 22 if "news.google.com" in url else 10
+        for e in parsed.entries[:limit]:
+            raw_title = e.get("title", "").strip()
+            if not raw_title or NOISE_REGEX.search(raw_title):
+                continue
+
+            # Extract real publisher name from Google News entries (e.g. "Headline - Moneycontrol")
+            publisher = src_label
+            if "news.google.com" in url:
+                src_obj = e.get("source")
+                if isinstance(src_obj, dict) and src_obj.get("title"):
+                    publisher = src_obj["title"].strip()
+                elif " - " in raw_title:
+                    publisher = raw_title.rsplit(" - ", 1)[-1].strip()
+                title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip()
+            else:
+                title = raw_title
+
+            raw_desc = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ", strip=True)
+            snippet = re.sub(r"\s+", " ", raw_desc)[:220]
+            rows.append({
+                "title": title,
+                "snippet": snippet,
+                "publisher": publisher,
+                "category": category,
+                "weight": weight,
+                "link": e.get("link", "#"),
+            })
+    except Exception:
+        pass
+    return rows
+
+
+def tokenize(text: str) -> set:
+    words = re.findall(r"[a-z0-9]{3,}", text.lower())
+    return {w for w in words if w not in STOPWORDS}
+
+
+def ingest_and_cluster_sources(is_weekly: bool):
+    all_feeds = DIRECT_FEEDS + build_wide_feeds(is_weekly)
+    raw_items = []
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures = [pool.submit(_fetch_single_feed, f) for f in all_feeds]
+        for fut in as_completed(futures):
+            raw_items.extend(fut.result())
+
+    unique_publishers = sorted({item["publisher"] for item in raw_items if item["publisher"]})
+
+    # Cluster overlapping stories across publishers to find true cross-source consensus
+    clusters = []
+    for item in raw_items:
+        toks = tokenize(item["title"])
+        if len(toks) < 3:
+            continue
+        matched = None
+        for cl in clusters:
+            inter = len(toks & cl["tokens"])
+            union = len(toks | cl["tokens"])
+            if union and (inter / union) >= 0.36:
+                matched = cl
+                break
+        if matched:
+            matched["publishers"].add(item["publisher"])
+            matched["score"] += item["weight"]
+            matched["tokens"] |= toks
+            if len(item["snippet"]) > len(matched["snippet"]):
+                matched["snippet"] = item["snippet"]
+        else:
+            clusters.append({
+                "title": item["title"],
+                "snippet": item["snippet"],
+                "category": item["category"],
+                "link": item["link"],
+                "publishers": {item["publisher"]},
+                "score": item["weight"],
+                "tokens": set(toks),
+            })
+
+    formatted = []
+    for cl in clusters:
+        pubs = sorted(cl["publishers"])
+        formatted.append({
+            "title": cl["title"],
+            "snippet": cl["snippet"],
+            "category": cl["category"],
+            "link": cl["link"],
+            "source_count": len(pubs),
+            "publishers": pubs[:6],
+            "rank_score": cl["score"] + len(pubs) * 2,
+        })
+
+    formatted.sort(key=lambda x: x["rank_score"], reverse=True)
+    meta = {
+        "feeds_polled": len(all_feeds),
+        "raw_items_scanned": len(raw_items),
+        "unique_publishers": len(unique_publishers),
+        "sample_publishers": unique_publishers[:18],
+    }
+    print(f"Scanned {len(raw_items)} items across {len(unique_publishers)} unique publishers -> {len(formatted)} clusters.")
+    return formatted[:75], meta
+
+
 def fetch_events():
-    events = []
-    seen = set()
+    events, seen = [], set()
     today = datetime.now(IST).date()
 
-    # Pull BOTH this week and next week so weekends always show upcoming catalysts
     for cal_url in (
         "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
         "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
@@ -354,90 +514,42 @@ def fetch_events():
                     if key in seen:
                         continue
                     seen.add(key)
-                    fc = item.get("forecast") or "—"
-                    pv = item.get("previous") or "—"
                     events.append({
                         "date": ev_date.strftime("%Y-%m-%d"),
                         "time_ist": ev_dt.strftime("%I:%M %p IST"),
                         "title": item.get("title", ""),
                         "region": item.get("country", "Global"),
-                        "impact": "High",
-                        "note": f"Forecast: {fc} · Previous: {pv}",
+                        "note": f"Forecast: {item.get('forecast') or '—'} · Prev: {item.get('previous') or '—'}",
                         "status": "TODAY" if ev_date == today else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "NEXT WEEK"),
                     })
-        except Exception as e:
-            print(f"Global calendar skipped ({cal_url}): {e}")
+        except Exception:
+            pass
 
     india_file = DATA_DIR / "india_events.json"
     if india_file.exists():
         for ev in json.loads(india_file.read_text()):
             ev_date = datetime.strptime(ev["date"], "%Y-%m-%d").date()
             if today <= ev_date <= today + timedelta(days=25):
-                ev["status"] = (
-                    "TODAY" if ev_date == today
-                    else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "UPCOMING")
-                )
+                ev["status"] = "TODAY" if ev_date == today else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "UPCOMING")
                 events.append(ev)
 
-    return sorted(events, key=lambda x: x["date"])[:14]
+    return sorted(events, key=lambda x: x["date"])[:12]
 
 
 def fetch_ipos():
     url = "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/"
-    headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
     ipos = []
     try:
-        res = requests.get(url, headers=headers, timeout=15)
-        soup = BeautifulSoup(res.text, "html.parser")
-        table = soup.find("table")
+        res = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        table = BeautifulSoup(res.text, "html.parser").find("table")
         if table:
-            for row in table.find_all("tr")[1:12]:
+            for row in table.find_all("tr")[1:10]:
                 cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
                 if len(cols) >= 6:
-                    ipos.append({
-                        "company": cols[0],
-                        "open": cols[1],
-                        "close": cols[2],
-                        "band": cols[4],
-                        "size": cols[5],
-                    })
-    except Exception as e:
-        print(f"IPO fetch skipped: {e}")
-    return ipos[:8]
-
-
-def fetch_news():
-    items, seen = [], set()
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/rss+xml, application/xml, text/xml, */*",
-    }
-    for src, url, cat in NEWS_FEEDS:
-        try:
-            r = requests.get(url, headers=headers, timeout=12)
-            if r.status_code != 200:
-                print(f"RSS HTTP {r.status_code} ({src})")
-                continue
-            feed = feedparser.parse(r.content)
-            for e in feed.entries[:10]:
-                title = re.sub(r"\s+-\s+[^-]+$", "", e.get("title", "").strip())
-                if not title or title in seen or NOISE_REGEX.search(title):
-                    continue
-                seen.add(title)
-                raw_desc = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ", strip=True)
-                snippet = re.sub(r"\s+", " ", raw_desc)[:220]
-                items.append({
-                    "title": title,
-                    "snippet": snippet,
-                    "link": e.get("link", "#"),
-                    "source": src,
-                    "category": cat,
-                    "published": e.get("published", "")[:22],
-                })
-        except Exception as ex:
-            print(f"RSS skipped ({src}): {ex}")
-    print(f"Fetched {len(items)} filtered news stories.")
-    return items[:30]
+                    ipos.append({"company": cols[0], "open": cols[1], "close": cols[2], "band": cols[4], "size": cols[5]})
+    except Exception:
+        pass
+    return ipos[:7]
 
 
 def update_history(date_str: str, nifty_close: float, breadth: dict, fii_dii: dict | None):
@@ -458,105 +570,118 @@ def update_history(date_str: str, nifty_close: float, breadth: dict, fii_dii: di
     return history
 
 
-def build_ai_brief(snapshot: dict, mode: str, now_ist: datetime) -> dict:
-    n50 = snapshot["levels"].get("nifty50", {})
+def build_consensus_intelligence(snapshot: dict, clusters: list, mode: str, now_ist: datetime) -> dict:
     b = snapshot["breadth"]
-    leading = [s["name"] for s in snapshot["sectors"] if s["quadrant"] == "Leading"][:3]
-    lagging = [s["name"] for s in snapshot["sectors"] if s["quadrant"] == "Lagging"][:2]
+    n50 = snapshot["levels"].get("nifty50", {})
+    bull_pct = min(85, max(15, b["health_score"]))
 
     fallback = {
         "ai_powered": False,
-        "model": "deterministic-fallback",
-        "stance": "Selective Rotation" if b["health_score"] >= 45 else "Defensive / Raise Cash",
+        "model": "rule-based",
+        "verdict": "Moderately Bullish" if bull_pct >= 58 else "Bearish" if bull_pct <= 42 else "Neutral / Selective",
+        "bullish_pct": bull_pct,
+        "bearish_pct": 100 - bull_pct,
         "headline": b["regime"],
-        "summary": f"Nifty 50 sits at {n50.get('close', '—')} (RSI {n50.get('rsi_14', '—')}) with {b['pct_50dma']}% of {b['universe']} above 50 DMA.",
-        "hidden_signal": f"Short-term momentum ({b['pct_20dma']}% > 20 DMA) vs swing trend ({b['pct_50dma']}% > 50 DMA) shows a {b['spread_20_50']:+.1f} pt spread.",
-        "playbook": {
-            "overweight": [f"{s} (Leading quadrant vs Nifty 50)" for s in leading] or ["Selective large-cap defensives"],
-            "avoid": [f"{s} (Lagging relative strength)" for s in lagging] or ["Weak-breadth high-beta names"],
-            "key_levels": f"Support {n50.get('support_20d', '—')} · 50 DMA {n50.get('dma_50', '—')} · Resistance {n50.get('resistance_20d', '—')}",
-            "biggest_risk": snapshot["events"][0]["title"] if snapshot["events"] else "Global yield / crude volatility",
-        },
-        "news_highlights": [
+        "executive_summary": f"Nifty 50 sits at {n50.get('close', '—')} (RSI {n50.get('rsi_14', '—')}) with {b['pct_50dma']}% of stocks above 50 DMA.",
+        "narrative_vs_tape": f"Short-term breadth ({b['pct_20dma']}% > 20 DMA) vs swing trend ({b['pct_50dma']}% > 50 DMA) shows a {b['spread_20_50']:+.1f} pt spread.",
+        "bull_case": [f"{b['pct_50dma']}% of tracked stocks hold above 50 DMA", f"Leading sectors: {', '.join(s['name'] for s in snapshot['sectors'] if s['quadrant'] == 'Leading') or 'Selective'}"],
+        "bear_case": [f"Lagging sectors: {', '.join(s['name'] for s in snapshot['sectors'] if s['quadrant'] == 'Lagging') or 'Broad laggards'}"],
+        "common_themes": [
             {
-                "tag": n["category"],
-                "impact": "Watch",
-                "title": n["title"],
-                "why_it_matters": n.get("snippet") or f"Reported by {n['source']}.",
-                "link": n["link"],
+                "theme": c["title"],
+                "sentiment": "Watch",
+                "source_count": c["source_count"],
+                "sources": c["publishers"][:4],
+                "synthesis": c["snippet"] or "Covered across multiple market sources.",
+                "impacted": c["category"],
             }
-            for n in snapshot["news"][:4]
+            for c in clusters[:6]
         ],
+        "sector_verdicts": [
+            {
+                "sector": s["name"],
+                "sentiment": "Bullish" if s["quadrant"] == "Leading" else "Bearish" if s["quadrant"] == "Lagging" else "Neutral",
+                "reason": f"1W {s['chg_1w']:+}% · {s['quadrant']} vs Nifty 50",
+            }
+            for s in snapshot["sectors"][:8]
+        ],
+        "key_levels": f"Support {n50.get('support_20d', '—')} · 50 DMA {n50.get('dma_50', '—')} · Resistance {n50.get('resistance_20d', '—')}",
     }
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("GEMINI_API_KEY secret is empty — using deterministic fallback.")
         return fallback
 
     client = genai.Client(api_key=api_key)
     prompt = f"""
-You are Head of India Equity Strategy at an institutional research desk writing the {mode.upper()} Desk Note.
-CURRENT DATE & TIME: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
+You are Chief Market Strategist synthesizing a ONE-PAGE {mode.upper()} CONSENSUS INTELLIGENCE REPORT for Indian markets.
+CURRENT DATE: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
 
-STRICT RULES:
-1. NEVER invent numbers, session counts, or multi-day flow totals that are NOT explicitly in the JSON below.
-2. NEVER call any event before {now_ist.strftime("%Y-%m-%d")} "upcoming". Only reference events strictly on or after today.
-3. NEVER spell out "percent"—always use "%" and "₹" / "Cr" cleanly.
-4. DO NOT just repeat the ticker tape ("Nifty closed up X%"). Synthesize WHAT IT MEANS for positioning:
-   - Look for divergences (e.g. Above 20 DMA vs Above 50/200 DMA, VIX vs Brent Crude, Nifty vs Bank Nifty, Leading vs Lagging sectors).
-   - Name specific breakout stocks or weak sectors from the JSON when relevant.
-5. Keep every line razor-sharp, concrete, and directly useful to an active Indian equity investor/trader.
+You have been given {snapshot['coverage']['raw_items_scanned']} items gathered from {snapshot['coverage']['unique_publishers']} unique publishers (including Zerodha Daily Brief, Finshots, RBI/SEBI, Indian financial press, brokerage coverage, global macro) ALREADY clustered by cross-source convergence, PLUS live NSE corporate announcements and hard quantitative tape data.
 
-QUANTITATIVE SNAPSHOT:
-- Technical Levels (Nifty 50 & Bank Nifty): {json.dumps(snapshot['levels'])}
-- Market Breadth ({b['universe']}): {json.dumps(b)}
-- Latest FII/DII Flows (INR Cr): {json.dumps(snapshot['fii_dii'])}
-- Recent Flow History (exact recorded days only): {json.dumps(snapshot['history'][-5:])}
-- Sectoral Relative Strength Quadrants: {json.dumps(snapshot['sectors'])}
-- Stock Movers & 52W High Breakouts: {json.dumps(snapshot['movers'])}
-- Global Macro & Cross-Assets: {json.dumps([{k: v for k, v in m.items() if k != 'sparkline'} for m in snapshot['macro']])}
-- Upcoming High-Impact Events (Strictly >= Today): {json.dumps(snapshot['events'][:6])}
-- Filtered News with Context: {json.dumps([{'title': n['title'], 'snippet': n.get('snippet', ''), 'source': n['source'], 'category': n['category'], 'link': n['link']} for n in snapshot['news'][:16]])}
+ANTI-SLOP RULES:
+1. COMMON OUT the signal: Merge related clusters into 6 high-conviction themes. Do NOT copy headlines verbatim—explain WHAT IS HAPPENING and WHETHER IT IS BULLISH OR BEARISH for Indian equities.
+2. NEVER invent numbers, session counts, or past events as upcoming. Only cite events strictly >= {now_ist.strftime("%Y-%m-%d")}.
+3. ALWAYS check Narrative vs Tape: explicitly state whether news sentiment agrees or disagrees with Nifty Breadth (20/50/200 DMA), VIX, FII/DII flows, Crude, and US 10Y.
+4. Use crisp institutional phrasing ("%", "₹", "Cr"). Zero fluff ("markets remain cautious", "investors should stay vigilant").
 
-Return STRICT JSON ONLY matching this exact schema:
+HARD QUANTITATIVE DATA:
+- Technicals: {json.dumps(snapshot['levels'])}
+- Breadth: {json.dumps(snapshot['breadth'])}
+- FII/DII Flows (₹ Cr): {json.dumps(snapshot['fii_dii'])} | History: {json.dumps(snapshot['history'][-5:])}
+- Sector RRG: {json.dumps(snapshot['sectors'])}
+- Top Movers & 52W Breakouts: {json.dumps(snapshot['movers'])}
+- Macro: {json.dumps(snapshot['macro'])}
+- Upcoming Catalysts (>= Today): {json.dumps(snapshot['events'][:6])}
+- Material NSE Corporate Filings: {json.dumps([{'sym': f['symbol'], 'subj': f['subject'], 'detail': f['detail']} for f in snapshot['filings'][:12]])}
+
+CLUSTERED CROSS-SOURCE INTELLIGENCE (Sorted by source convergence):
+{json.dumps([{'title': c['title'], 'sources_n': c['source_count'], 'pubs': c['publishers'], 'cat': c['category'], 'snippet': c['snippet']} for c in clusters[:65]])}
+
+RETURN STRICT JSON ONLY:
 {{
-  "stance": "Buy Dips | Selective Rotation | Neutral / Rangebound | Defensive / Raise Cash",
-  "headline": "Sharp 7-11 word institutional verdict naming the core theme",
-  "summary": "2 tight executive sentences connecting Nifty technicals, internal breadth, and global cues without parroting raw tape.",
-  "hidden_signal": "1 sharp under-the-hood divergence or signal most retail traders are missing right now (cite exact numbers from JSON).",
-  "playbook": {{
-    "overweight": ["Sector/Theme 1 — concise reason + 1-2 breakout stocks if relevant", "Sector/Theme 2 — concise reason"],
-    "avoid": ["Weak sector or crowding risk — concise reason"],
-    "key_levels": "Nifty 50 exact Support, 50 DMA, Resistance, and RSI from Technical Levels JSON",
-    "biggest_risk": "Specific upcoming event (>= today) or macro variable (Crude/Yield/VIX/INR) that breaks this setup"
-  }},
-  "news_highlights": [
+  "verdict": "Bullish | Moderately Bullish | Neutral / Selective | Moderately Bearish | Bearish",
+  "bullish_pct": 62,
+  "bearish_pct": 38,
+  "headline": "Sharp 7-11 word consensus takeaway",
+  "executive_summary": "2 tight sentences synthesizing overall market direction, cross-source consensus, and global/domestic drivers.",
+  "narrative_vs_tape": "1 sharp sentence comparing what news/newsletters are saying vs what breadth, VIX, and FII/DII flows actually show.",
+  "bull_case": ["4 concrete, data-backed bullish drivers synthesized across sources & tape (max 18 words each)"],
+  "bear_case": ["4 concrete, data-backed bearish risks synthesized across sources & macro (max 18 words each)"],
+  "common_themes": [
     {{
-      "tag": "Policy | Macro | Corporate | Markets",
-      "impact": "Bullish | Bearish | Watch",
-      "title": "Crisp 8-12 word takeaway headline",
-      "why_it_matters": "1 sharp sentence explaining exact Indian sector/market impact grounded in the snippet",
-      "link": "exact matching URL from Filtered News above"
+      "theme": "Crisp 4-8 word theme title (synthesized, not raw headline)",
+      "sentiment": "Bullish | Bearish | Mixed",
+      "source_count": 7,
+      "sources": ["Publisher 1", "Publisher 2", "Publisher 3"],
+      "synthesis": "2 sharp sentences explaining the common consensus across these sources and the exact market takeaway.",
+      "impacted": "Specific sectors or NSE tickers impacted"
     }}
-  ]
+  ],
+  "sector_verdicts": [
+    {{
+      "sector": "Bank | IT | Pharma | Auto | Metal | Energy | FMCG | Realty | PSU Bank | Infra",
+      "sentiment": "Bullish | Neutral | Bearish",
+      "reason": "1 concise line combining price/RRG momentum + news/brokerage sentiment"
+    }}
+  ],
+  "key_levels": "Exact Nifty 50 support, 50 DMA, resistance, and RSI from Technicals"
 }}
-Pick the 4 highest-signal stories for news_highlights.
+Include exactly 6 items in common_themes and 8 key sectors in sector_verdicts. Ensure bullish_pct + bearish_pct == 100.
 """
 
-    for model_id in ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"):
+    for model_id in ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"):
         try:
             resp = client.models.generate_content(
                 model=model_id,
                 contents=prompt,
                 config={"response_mime_type": "application/json"},
             )
-            raw = resp.text.strip()
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", resp.text.strip())
             parsed = json.loads(raw)
             parsed["ai_powered"] = True
             parsed["model"] = model_id
-            print(f"AI Desk Note generated successfully via {model_id}.")
+            print(f"Consensus intelligence synthesized via {model_id}.")
             return parsed
         except Exception as e:
             print(f"Model {model_id} failed: {type(e).__name__}: {e}")
@@ -571,19 +696,21 @@ def main():
     mode = "weekly" if is_weekly else "daily"
 
     macro, sectors, charts, levels = fetch_macro_sectors_and_chart()
-    vix_item = next((m for m in macro if m["name"] == "INDIA VIX"), {"price": 14.0})
-    nifty_item = next((m for m in macro if m["name"] == "NIFTY 50"), {"price": 0.0})
+    vix_val = next((m["price"] for m in macro if m["name"] == "INDIA VIX"), 14.0)
+    nifty_val = next((m["price"] for m in macro if m["name"] == "NIFTY 50"), 0.0)
 
-    breadth, movers = fetch_breadth_and_movers(vix_item["price"])
+    breadth, movers = fetch_breadth_and_movers(vix_val)
     fii_dii = fetch_fii_dii()
+    filings = fetch_nse_announcements()
+    clusters, coverage = ingest_and_cluster_sources(is_weekly)
     events = fetch_events()
     ipos = fetch_ipos()
-    news = fetch_news()
-    history = update_history(now_ist.strftime("%Y-%m-%d"), nifty_item["price"], breadth, fii_dii)
+    history = update_history(now_ist.strftime("%Y-%m-%d"), nifty_val, breadth, fii_dii)
 
     snapshot = {
         "updated_at": now_ist.strftime("%d %b %Y · %I:%M %p IST"),
         "mode": mode,
+        "coverage": coverage,
         "macro": macro,
         "levels": levels,
         "sectors": sectors,
@@ -591,12 +718,12 @@ def main():
         "breadth": breadth,
         "movers": movers,
         "fii_dii": fii_dii,
+        "filings": filings,
         "history": history[-30:],
         "events": events,
         "ipos": ipos,
-        "news": news,
     }
-    snapshot["insights"] = build_ai_brief(snapshot, mode, now_ist)
+    snapshot["consensus"] = build_consensus_intelligence(snapshot, clusters, mode, now_ist)
 
     target = DATA_DIR / ("weekly_snapshot.json" if is_weekly else "daily_snapshot.json")
     target.write_text(json.dumps(snapshot, indent=2))
@@ -606,7 +733,7 @@ def main():
         if not p.exists():
             p.write_text(json.dumps(snapshot, indent=2))
 
-    print(f"Generated {target} successfully.")
+    print(f"Saved {target} successfully.")
 
 
 if __name__ == "__main__":
