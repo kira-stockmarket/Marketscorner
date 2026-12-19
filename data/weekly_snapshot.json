@@ -1,5 +1,5 @@
 {
-  "updated_at": "19 Dec 2026 \u00b7 09:56 PM IST",
+  "updated_at": "19 Dec 2026 \u00b7 10:08 PM IST",
   "mode": "weekly",
   "coverage": {
     "feeds_polled": 30,
@@ -1319,149 +1319,146 @@
   "ipos": [],
   "consensus": {
     "verdict": "Neutral / Selective",
-    "bullish_pct": 58,
-    "bearish_pct": 42,
-    "headline": "Consolidation Below 26,000 Amid Strong Pharma Rotation",
-    "executive_summary": "Indian equities remain range-bound with Nifty consolidating near 25,728 as defensive strength in Pharma offsets headwinds in IT and Realty. Despite easing domestic volatility, macro friction from elevated US yields at 4.98% and Brent crude at $90 limits aggressive upside momentum.",
-    "narrative_vs_tape": "Headlines highlight FPI recovery and corporate actions, but tape breadth reveals a rotational market with only 42.9% stocks above 20 DMA.",
+    "bullish_pct": 62,
+    "bearish_pct": 38,
+    "headline": "Pharma Rallies on Trade Deal While Tech Drags Nifty Consolidation",
+    "executive_summary": "Nifty ended 0.75% lower for the week at 25,728.6, remaining trapped in a tight range as a surging Pharma sector offset heavy selling in IT. While domestic market health remains resilient with 71.4% stocks above 50 DMA, high US 10Y yields (4.98%) and crude at $90.02 cap upside.",
+    "narrative_vs_tape": "While market headlines signal tech weakness and macro risk, technical tape remains selectively healthy with an Advance/Decline ratio of 1.51 and India VIX down 9.83% to 13.39.",
     "bull_case": [
-      "Pharma leads relative rotation with heavyweights Sun Pharma and Lupin printing fresh 52-week highs.",
-      "India VIX collapsed 9.83% week-on-quarter to 13.39, signaling subdued near-term volatility and downside hedging.",
-      "Nifty liquid breadth remains solid across medium-term frames with 71.4% stocks trading above 50 DMA.",
-      "RBI liquidity support via a 28-day Variable Rate Repo auction stabilizes domestic banking system funding."
+      "Pharma sector leads with +4.86% weekly gain driven by US trade pact tariff clarity",
+      "Nifty 50 DMA support intact at 24,504.0 with 71.4% of stocks trading above it",
+      "India VIX dropped 9.83% to 13.39, signaling low equity market volatility and fear",
+      "RBI regulatory approval for Kotak-IndusInd stake purchase sparks interest in private banks"
     ],
     "bear_case": [
-      "Brent crude surge to $90.02 per barrel intensifies imported inflation and margin risks for Indian corporates.",
-      "US 10-year Treasury yield elevated at 4.98% dampens aggressive capital allocation toward emerging market equities.",
-      "Nifty IT index logged an 8% drop across recent sessions, pressured by earnings outlooks and return-to-office frictions.",
-      "Short-term breadth is negative with 20-50 DMA spread at -28.5%, keeping index below 20 DMA resistance."
+      "Nifty IT fell -4.38% weekly led by Infosys (-8.73%) and HCLTech (-5.86%) margin concerns",
+      "US 10-Year Treasury yield surged to 4.98%, pressuring emerging market equity capital flows",
+      "Brent Crude broke above $90.02/bbl (+6.19% 1W), escalating domestic inflation and currency risks",
+      "Nifty trading below 20 DMA (25,793.6) with spread between 20/50 DMA at negative 28.5"
     ],
     "common_themes": [
       {
-        "theme": "Pharma Leadership on US Trade Optimism",
+        "theme": "Pharma Rallies on US Trade Pact & GLP-1 Demand",
+        "sentiment": "Bullish",
+        "source_count": 5,
+        "sources": [
+          "Moneycontrol.com",
+          "Kotak Neo",
+          "ET Markets"
+        ],
+        "synthesis": "India-US trade deal developments eased tariff concerns, triggering aggressive buying across healthcare names. Coupled with long-term GLP-1 generic opportunities, key stocks achieved fresh 52-week breakouts.",
+        "impacted": "SUNPHARMA, CIPLA, LUPIN, ZYDUSLIFE, TORNTPHARM"
+      },
+      {
+        "theme": "IT Sector Sell-off Drives Broader Market Drag",
+        "sentiment": "Bearish",
+        "source_count": 5,
+        "sources": [
+          "Livemint",
+          "Kotak Neo",
+          "Reuters",
+          "TradingView"
+        ],
+        "synthesis": "Nifty IT plunged 4.38% over the week amid client spending caution and tightened return-to-office mandates at Infosys. Weak quarterly profit commentary from mid-tier IT further weakened sector sentiment.",
+        "impacted": "INFY, HCLTECH, TCS, TATAELXSI"
+      },
+      {
+        "theme": "Banking Consolidation and Policy Proposals Support Financials",
         "sentiment": "Bullish",
         "source_count": 5,
         "sources": [
           "Kotak Neo",
-          "Moneycontrol.com",
-          "The Economic Times",
-          "NDTV Profit"
+          "Livemint Companies",
+          "CNBC TV18",
+          "LinkedIn"
         ],
-        "synthesis": "Progress on India-US bilateral trade arrangements has eased tariff overhangs on generic exports. The sector displays standout institutional demand, cementing its position in the Leading RRG quadrant.",
-        "impacted": "SUNPHARMA, CIPLA, LUPIN, ZYDUSLIFE"
+        "synthesis": "RBI granted approval for Kotak Mahindra Bank to acquire up to 9.99% in IndusInd Bank, while government proposals to raise FII limits in PSBs to 49% provided strategic tailwinds. Nifty Bank outperformed broader indexes on Friday, up +0.52%.",
+        "impacted": "KOTAKBANK, INDUSINDBK, HDFCBANK, SBIN"
       },
       {
-        "theme": "IT Margin and Utilization Headwinds",
-        "sentiment": "Bearish",
-        "source_count": 6,
-        "sources": [
-          "Livemint",
-          "Kotak Neo",
-          "India Today",
-          "Reuters",
-          "TradingView"
-        ],
-        "synthesis": "Tier-1 Indian IT stocks face sharp valuation recalibrations following global tech guidance cuts and stricter return-to-office mandates. The index dropped over 4.3% this week, lagging broader market performance.",
-        "impacted": "INFY, TCS, HCLTECH, TECHM"
-      },
-      {
-        "theme": "Regulatory Tightening Across IPO Grey Markets",
+        "theme": "SEBI Tightens Ad Rules and Grey Market Operations",
         "sentiment": "Mixed",
-        "source_count": 5,
+        "source_count": 4,
         "sources": [
           "Business Standard",
           "The Economic Times",
           "The Federal",
           "SEBI Circulars"
         ],
-        "synthesis": "SEBI cracked down on unregulated grey market premium syndication and celebrity endorsements to curb retail speculation. While improving market governance, near-term speculative listing premiums face compressed participation.",
-        "impacted": "BSE, primary market issuers, midcap retail brokers"
+        "synthesis": "SEBI barred market intermediaries from sharing IPO grey market premium (GMP) data and mandated strict prior approvals for celebrity-backed financial ads. The move aims to curb retail mis-selling and unregulated speculative pricing.",
+        "impacted": "Capital Market Intermediaries, Brokers, Wealth Managers"
       },
       {
-        "theme": "Consolidation and Capital Expansion in Banking",
+        "theme": "Primary Markets Maintain Moderate Capital Raising Momentum",
         "sentiment": "Bullish",
         "source_count": 7,
         "sources": [
-          "Kotak Neo",
-          "Livemint Companies",
-          "Business Standard",
-          "The Hindu",
-          "CNBC TV18"
-        ],
-        "synthesis": "RBI approval for Kotak Bank's strategic 9.99% stake in IndusInd Bank alongside proposals to raise PSB foreign investment caps to 49% drives structural optimism. Balance sheets remain well capitalized despite tight liquidity.",
-        "impacted": "KOTAKBANK, INDUSINDBK, HDFCBANK, State Bank of India"
-      },
-      {
-        "theme": "Primary Market Inflows and Capital Raising",
-        "sentiment": "Bullish",
-        "source_count": 8,
-        "sources": [
           "Autocar Professional",
           "CNBC TV18",
-          "The Economic Times",
-          "Business Standard Markets"
+          "Business Standard Markets",
+          "Finshots"
         ],
-        "synthesis": "Robust institutional bid ratios for Svatantra Microfin and Battery Smart's \u20b91,650 Cr DRHP filing confirm steady primary domestic appetite. However, paused buybacks like Patanjali Foods reflect selective corporate treasury allocation.",
-        "impacted": "PATANJALI, new issue pipelines, financial intermediaries"
+        "synthesis": "Battery Smart filed its \u20b91,650 Cr DRHP while Svatantra Microfin's \u20b92,115 Cr IPO closed 2.31x subscribed led by QIBs. Primary market activity reflects sustained institutional appetite despite secondary market consolidation.",
+        "impacted": "BATTERYSMART, SVATANTRA"
       },
       {
-        "theme": "Macro Pressures via Crude and Global Yields",
+        "theme": "Macro Pressure Builds from US Yields and Crude Oil Surge",
         "sentiment": "Bearish",
-        "source_count": 6,
+        "source_count": 5,
         "sources": [
-          "Livemint Markets",
           "FXStreet",
-          "The Economic Times",
-          "Business Standard"
+          "Reuters",
+          "ET Markets",
+          "The Economic Times"
         ],
-        "synthesis": "A rebound in Brent crude past $90 and sticky US 10-year yields near 5% restrict emerging market equity risk premiums. Analysts warn against relying on Federal Reserve rate support through early 2027.",
-        "impacted": "Oil marketing companies, Paint stocks, Real Estate"
+        "synthesis": "US 10-Year Treasury yields rose to 4.98% while Brent Crude advanced 6.19% to $90.02/bbl, creating macro headwinds for Indian equities. USD/INR hovered at 92.31, keeping foreign investor flows cautious.",
+        "impacted": "Energy, Oil Marketing Companies, Currency Markets"
       }
     ],
     "sector_verdicts": [
       {
         "sector": "Pharma",
         "sentiment": "Bullish",
-        "reason": "Dominant Leading RRG quadrant with +4.86% 1-week return backed by multiple fresh 52-week breakouts."
-      },
-      {
-        "sector": "IT",
-        "sentiment": "Bearish",
-        "reason": "Corrected -4.38% this week led by Infosys; improving RRG momentum countered by weak short-term earnings visibility."
+        "reason": "RRG Leading quadrant (+4.86% 1W) backed by US trade deal tariff relief and 52W breakouts."
       },
       {
         "sector": "Bank",
         "sentiment": "Bullish",
-        "reason": "Holding Leading quadrant position above 63,899 20 DMA with supportive regulatory and consolidation catalysts."
+        "reason": "RRG Leading quadrant (+3.02% 1M) supported by RBI approvals and proposed PSB FII limit hike."
       },
       {
         "sector": "Auto",
         "sentiment": "Bullish",
-        "reason": "Solid Leading quadrant score supported by record domestic PV and 3-wheeler November volume dispatches."
+        "reason": "RRG Leading quadrant with stable monthly relative momentum despite slight weekly drop (-1.06%)."
       },
       {
-        "sector": "FMCG",
-        "sentiment": "Neutral",
-        "reason": "FMCG holds Leading quadrant on defensive rotation but shows flat price action and margin pressure from crude."
+        "sector": "IT",
+        "sentiment": "Bearish",
+        "reason": "Sharp sell-off (-4.38% 1W) led by Infosys drag and corporate return-to-office mandates."
       },
       {
         "sector": "Realty",
         "sentiment": "Bearish",
-        "reason": "Lagging quadrant with -1.78% weekly decline as persistent rate pressures and PRESTIGE weakness weigh on sentiment."
-      },
-      {
-        "sector": "Metal",
-        "sentiment": "Bearish",
-        "reason": "Deep in Lagging quadrant with weakest momentum (-6.63) and input raw-material bauxite availability constraints."
+        "reason": "RRG Lagging quadrant with momentum weakening (-1.78% 1W) amid elevated bond yields."
       },
       {
         "sector": "PSU Bank",
         "sentiment": "Neutral",
-        "reason": "Rebounded 3.13% on daily tape on proposed 49% FII cap bill, but remains structurally Lagging on weekly momentum."
+        "reason": "Bounced +3.13% on Friday but remains in RRG Lagging quadrant (-2.78% 1W)."
+      },
+      {
+        "sector": "Metal",
+        "sentiment": "Bearish",
+        "reason": "RRG Lagging quadrant (-4.78% 1M) as weak commodity prices and raw material shortages weigh."
+      },
+      {
+        "sector": "Energy",
+        "sentiment": "Bearish",
+        "reason": "RRG Lagging quadrant (-1.12% 1M) pressured by crude rally to $90.02/bbl."
       }
     ],
-    "key_levels": "Support: 25349.7, 50 DMA: 24504.0, Resistance: 26150.6, RSI: 57.2",
+    "key_levels": "Nifty Support: 25,349.7 | 50 DMA: 24,504.0 | Resistance: 26,150.6 | RSI: 57.2",
     "ai_powered": true,
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.6-flash"
   }
 }
