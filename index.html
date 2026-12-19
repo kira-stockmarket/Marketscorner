@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Markets Corner — Consensus Market Intelligence</title>
+  <title>Markets Corner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,15 +11,15 @@
   <style>
     :root {
       --bg: #ffffff;
-      --bg-subtle: #f5f5f7;
-      --surface: #ffffff;
+      --subtle: #f5f5f7;
+      --card: #ffffff;
       --text: #1d1d1f;
-      --text-secondary: #515154;
+      --text-2: #424245;
       --muted: #86868b;
-      --line: rgba(0, 0, 0, 0.09);
-      --line-strong: rgba(0, 0, 0, 0.18);
-      --glass: rgba(255, 255, 255, 0.84);
-      --accent: #0066cc;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.16);
+      --glass: rgba(255, 255, 255, 0.85);
+      --accent: #0071e3;
       --up: #15803d;
       --down: #c81e1e;
       --warn: #a16207;
@@ -27,13 +27,13 @@
     }
     [data-theme="dark"] {
       --bg: #000000;
-      --bg-subtle: #161617;
-      --surface: #161617;
+      --subtle: #111112;
+      --card: #161617;
       --text: #f5f5f7;
-      --text-secondary: #c7c7cc;
+      --text-2: #c7c7cc;
       --muted: #86868b;
-      --line: rgba(255, 255, 255, 0.11);
-      --line-strong: rgba(255, 255, 255, 0.22);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.2);
       --glass: rgba(0, 0, 0, 0.8);
       --accent: #2997ff;
       --up: #30d158;
@@ -49,333 +49,436 @@
       -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
       line-height: 1.5; transition: background 0.2s ease, color 0.2s ease;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
+    /* Apple Sticky Nav */
     header {
       position: sticky; top: 0; z-index: 100;
-      backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: var(--glass); border-bottom: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { font-size: 17px; font-weight: 600; letter-spacing: -0.022em; display: flex; align-items: baseline; gap: 12px; }
-    .brand-sub { font-size: 12px; font-weight: 400; color: var(--muted); }
-    @media (max-width: 700px) { .brand-sub { display: none; } }
-    .controls { display: flex; align-items: center; gap: 10px; }
-    .segmented { display: inline-flex; background: var(--bg-subtle); padding: 2px; border-radius: 980px; border: 1px solid var(--line); }
-    .segmented button {
+    .nav-bar {
+      height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-size: 17px; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap; }
+    .tab-nav {
+      display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    .tab-nav button {
       border: none; background: transparent; color: var(--muted);
-      padding: 5px 14px; border-radius: 980px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      padding: 6px 13px; border-radius: 980px; font-size: 13px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
     }
-    .segmented button.active { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    [data-theme="dark"] .segmented button.active { background: #2c2c2e; }
-    .theme-btn {
+    .tab-nav button:hover { color: var(--text); }
+    .tab-nav button.active { background: var(--text); color: var(--bg); }
+
+    .right-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .seg {
+      display: inline-flex; background: var(--subtle);
+      padding: 2px; border-radius: 980px; border: 1px solid var(--line);
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 11px; border-radius: 980px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .seg button.active { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    [data-theme="dark"] .seg button.active { background: #2c2c2e; }
+    .icon-btn {
       border: 1px solid var(--line); background: transparent; color: var(--text);
-      width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 13px; display: grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 12px;
+      display: grid; place-items: center;
+    }
+    @media (max-width: 820px) {
+      .nav-bar { height: auto; padding: 10px 0; flex-wrap: wrap; }
+      .tab-nav { order: 3; width: 100%; padding-top: 6px; border-top: 1px solid var(--line); }
     }
 
-    .tape { border-bottom: 1px solid var(--line); background: var(--bg-subtle); overflow-x: auto; scrollbar-width: none; }
+    /* Minimal Tape */
+    .tape { border-bottom: 1px solid var(--line); background: var(--subtle); overflow-x: auto; scrollbar-width: none; }
     .tape::-webkit-scrollbar { display: none; }
-    .tape-inner { max-width: 1120px; margin: 0 auto; padding: 9px 24px; display: flex; gap: 26px; white-space: nowrap; }
-    .tape-item { display: flex; align-items: baseline; gap: 7px; font-size: 12.5px; }
+    .tape-inner { max-width: 1080px; margin: 0 auto; padding: 8px 24px; display: flex; gap: 26px; white-space: nowrap; }
+    .tape-item { display: flex; align-items: baseline; gap: 6px; font-size: 12px; }
     .tape-name { color: var(--muted); font-weight: 500; }
     .tape-val { font-weight: 600; }
 
-    section.block { padding: 48px 0; border-bottom: 1px solid var(--line); }
-    section.block.tinted { background: var(--bg-subtle); }
-    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .sec-title { font-size: 22px; font-weight: 600; letter-spacing: -0.024em; }
-    .sec-meta { font-size: 13px; color: var(--muted); }
+    /* Views & Sections */
+    .view { display: none; }
+    .view.active { display: block; }
+    section.band { padding: 52px 0; border-bottom: 1px solid var(--line); }
+    section.band.soft { background: var(--subtle); }
+    .band-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 26px;
+    }
+    .band-title { font-size: 24px; font-weight: 600; letter-spacing: -0.028em; }
+    .band-sub { font-size: 13px; color: var(--muted); }
 
     .up { color: var(--up); font-weight: 500; }
     .down { color: var(--down); font-weight: 500; }
     .warn { color: var(--warn); font-weight: 500; }
 
-    .hero { padding: 52px 0 48px; border-bottom: 1px solid var(--line); }
-    .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .verdict-kicker { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-    .coverage-note { font-size: 12.5px; color: var(--muted); }
-    .hero-title {
-      font-size: clamp(30px, 4.4vw, 46px); font-weight: 600; letter-spacing: -0.036em;
-      line-height: 1.08; max-width: 880px; margin-bottom: 16px;
+    /* Hero */
+    .hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+    .kicker {
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: 10px; font-size: 13px; margin-bottom: 14px;
     }
-    .hero-summary { font-size: 17.5px; line-height: 1.52; color: var(--text-secondary); max-width: 800px; }
-
-    .meter-wrap { margin-top: 28px; max-width: 560px; }
-    .meter-labels { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
-    .meter-bar { height: 6px; border-radius: 99px; overflow: hidden; display: flex; background: var(--track); }
-    .meter-bull { background: var(--up); transition: width 0.6s ease; }
-    .meter-bear { background: var(--down); transition: width 0.6s ease; }
-
-    .divergence-box {
-      margin-top: 26px; padding: 14px 0 14px 18px;
-      border-left: 2px solid var(--text); max-width: 820px;
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 48px); font-weight: 600;
+      letter-spacing: -0.038em; line-height: 1.07; max-width: 840px; margin-bottom: 16px;
     }
-    .div-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
-    .div-txt { font-size: 14.5px; color: var(--text); }
+    .lead { font-size: 18px; line-height: 1.52; color: var(--text-2); max-width: 760px; }
 
-    .balance-grid {
-      margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
-    }
-    @media (max-width: 760px) { .balance-grid { grid-template-columns: 1fr; gap: 28px; } }
-    .bal-head { font-size: 13px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
-    .bal-list { list-style: none; display: grid; gap: 10px; }
-    .bal-list li { font-size: 14px; color: var(--text); line-height: 1.48; padding-left: 16px; position: relative; }
-    .bal-list.bull li::before { content: "+"; position: absolute; left: 0; color: var(--up); font-weight: 700; }
-    .bal-list.bear li::before { content: "–"; position: absolute; left: 0; color: var(--down); font-weight: 700; }
+    .meter { margin-top: 28px; max-width: 480px; }
+    .meter-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+    .meter-bar { height: 5px; border-radius: 99px; overflow: hidden; display: flex; background: var(--track); }
+    .meter-bull { background: var(--up); transition: width 0.5s ease; }
+    .meter-bear { background: var(--down); transition: width 0.5s ease; }
 
-    .themes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (max-width: 780px) { .themes-grid { grid-template-columns: 1fr; } }
-    .theme-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 22px 24px; display: flex; flex-direction: column; gap: 9px;
+    .callout {
+      margin-top: 26px; padding: 12px 0 12px 18px;
+      border-left: 2px solid var(--text); max-width: 780px;
     }
-    .theme-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12px; font-weight: 600; }
-    .theme-title { font-size: 17px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
-    .theme-body { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
-    .theme-foot {
+    .callout-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+    .callout-txt { font-size: 15px; color: var(--text); }
+
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+    .split-chart { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; }
+    @media (max-width: 820px) { .split-2, .split-chart { grid-template-columns: 1fr; gap: 32px; } }
+
+    .balance { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .list-head { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .clean-list { list-style: none; display: grid; gap: 10px; }
+    .clean-list li { font-size: 14.5px; line-height: 1.48; padding-left: 16px; position: relative; }
+    .clean-list.plus li::before { content: "+"; position: absolute; left: 0; color: var(--up); font-weight: 700; }
+    .clean-list.minus li::before { content: "–"; position: absolute; left: 0; color: var(--down); font-weight: 700; }
+
+    /* Cards (Quiet Apple Surfaces) */
+    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 760px) { .cards-2 { grid-template-columns: 1fr; } }
+    .apple-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; display: flex; flex-direction: column; gap: 9px;
+      transition: border-color 0.15s ease;
+    }
+    .apple-card:hover { border-color: var(--line-strong); }
+    .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; }
+    .card-title { font-size: 17px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
+    .card-body { font-size: 14.5px; color: var(--text-2); line-height: 1.52; }
+    .card-foot {
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--muted); flex-wrap: wrap;
     }
 
-    .cols-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
-    .cols-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-    @media (max-width: 900px) { .cols-2, .cols-equal { grid-template-columns: 1fr; gap: 32px; } }
+    /* Filter Pills */
+    .filter-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .filter-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 0 11px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+      border-bottom: 1.5px solid transparent; margin-bottom: -1px;
+    }
+    .filter-btn.active { color: var(--text); border-bottom-color: var(--text); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 560px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-label { font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
-    .kpi-value { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    /* Rows for Filings & Govt Policy */
+    .feed-row {
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start;
+    }
+    .feed-row:last-child { border-bottom: none; }
+    .row-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; font-size: 12.5px; }
+    .row-sym { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    .row-title { font-size: 16.5px; font-weight: 600; letter-spacing: -0.016em; line-height: 1.32; margin-bottom: 5px; }
+    .row-desc { font-size: 14.5px; color: var(--text-2); line-height: 1.5; max-width: 780px; }
+    .row-sub { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+    .action-link { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .action-link:hover { text-decoration: underline; }
 
-    .breadth-bars { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    @media (max-width: 720px) { .breadth-bars { grid-template-columns: 1fr; gap: 16px; } }
-    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 7px; color: var(--text-secondary); }
+    /* KPIs, Bars, Charts & Tables */
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+    @media (max-width: 860px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 540px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-k { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .kpi-v { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+    .kpi-s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .bars { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    @media (max-width: 700px) { .bars { grid-template-columns: 1fr; gap: 16px; } }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 7px; color: var(--text-2); }
     .bar-track { height: 3px; background: var(--track); border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--text); border-radius: 99px; }
 
-    .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px 10px; }
-    #nifty-chart { width: 100%; height: 270px; }
-    #flow-chart { width: 100%; height: 190px; }
-    .flow-stats { display: flex; gap: 28px; margin-bottom: 16px; flex-wrap: wrap; }
-    .flow-num { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .chart-shell { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px 12px; }
+    #nifty-chart { width: 100%; height: 265px; }
+    #flow-chart { width: 100%; height: 185px; }
+    .flow-kpis { display: flex; gap: 28px; margin-bottom: 14px; flex-wrap: wrap; }
+    .flow-val { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 0 8px 10px 0; border-bottom: 1px solid var(--line); }
     th.num, td.num { text-align: right; padding-right: 0; padding-left: 10px; }
     td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
-    .sub-heading { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
-
-    .event-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .event-item:last-child { border-bottom: none; }
-    .event-title { font-size: 14px; font-weight: 500; }
-    .event-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .link-plain { color: var(--text); text-decoration: none; font-weight: 500; }
-    .link-plain:hover { color: var(--accent); }
-    .filing-link { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap; }
-    .filing-link:hover { text-decoration: underline; }
+    .sub-lbl { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
 
     footer { padding: 28px 0 48px; font-size: 12px; color: var(--muted); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <div class="brand">
-        Markets Corner
-        <span class="brand-sub" id="updated-at">Loading…</span>
-      </div>
-      <div class="controls">
-        <div class="segmented">
+    <div class="wrap nav-bar">
+      <div class="brand">Markets Corner</div>
+      <nav class="tab-nav" aria-label="Sections">
+        <button class="active" onclick="switchTab('overview', this)">Overview</button>
+        <button onclick="switchTab('tailwinds', this)">Tailwinds & Headwinds</button>
+        <button onclick="switchTab('filings', this)">Bullish Filings</button>
+        <button onclick="switchTab('govt', this)">Govt & Policy</button>
+      </nav>
+      <div class="right-tools">
+        <div class="seg">
           <button id="btn-daily" class="active" onclick="loadMode('daily')">Daily</button>
           <button id="btn-weekly" onclick="loadMode('weekly')">Weekly</button>
         </div>
-        <button class="theme-btn" id="theme-toggle" title="Switch appearance" onclick="toggleTheme()">☾</button>
+        <button class="icon-btn" id="theme-toggle" title="Switch appearance" onclick="toggleTheme()">☾</button>
       </div>
     </div>
   </header>
 
   <div class="tape"><div class="tape-inner" id="macro-tape"></div></div>
 
-  <!-- 1. Consensus Verdict + Bull vs Bear Balance Sheet -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <div class="verdict-kicker" id="verdict-kicker">—</div>
-        <div class="coverage-note" id="coverage-note">Synthesizing multi-source intelligence…</div>
-      </div>
-
-      <h1 class="hero-title" id="consensus-headline">Loading market consensus…</h1>
-      <p class="hero-summary" id="consensus-summary"></p>
-
-      <div class="meter-wrap">
-        <div class="meter-labels">
-          <span class="up" id="bull-label">Bullish —%</span>
-          <span class="down" id="bear-label">Bearish —%</span>
+  <!-- TAB 1: OVERVIEW -->
+  <div id="view-overview" class="view active">
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <strong id="verdict-kicker">—</strong>
+          <span style="color:var(--muted)" id="coverage-caption">Loading market data…</span>
         </div>
-        <div class="meter-bar">
-          <div class="meter-bull" id="bull-bar" style="width:50%"></div>
-          <div class="meter-bear" id="bear-bar" style="width:50%"></div>
-        </div>
-      </div>
+        <h1 id="ov-headline">Loading market brief…</h1>
+        <p class="lead" id="ov-summary"></p>
 
-      <div class="divergence-box">
-        <div class="div-lbl">Narrative vs tape check</div>
-        <div class="div-txt" id="narrative-vs-tape">—</div>
-      </div>
-
-      <div class="balance-grid">
-        <div>
-          <div class="bal-head up">Bullish drivers</div>
-          <ul class="bal-list bull" id="bull-case"></ul>
-        </div>
-        <div>
-          <div class="bal-head down">Bearish risks</div>
-          <ul class="bal-list bear" id="bear-case"></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Commoned-Out Cross-Source Themes -->
-  <section class="block tinted">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="sec-title">Consensus themes</h2>
-        <span class="sec-meta">Commoned out across news, newsletters, brokerages & filings</span>
-      </div>
-      <div class="themes-grid" id="themes-grid"></div>
-    </div>
-  </section>
-
-  <!-- 3. Sector Consensus & Performance -->
-  <section class="block">
-    <div class="container cols-equal">
-      <div>
-        <div class="sec-head" style="margin-bottom:16px">
-          <h2 class="sec-title">Sector consensus</h2>
-          <span class="sec-meta">Price trend + media sentiment</span>
-        </div>
-        <table>
-          <thead><tr><th>Sector</th><th>Call</th><th>Driver</th></tr></thead>
-          <tbody id="sector-verdict-body"></tbody>
-        </table>
-      </div>
-
-      <div>
-        <div class="sec-head" style="margin-bottom:16px">
-          <h2 class="sec-title">Sector performance</h2>
-          <span class="sec-meta">Relative to Nifty 50</span>
-        </div>
-        <table>
-          <thead><tr><th>Sector</th><th class="num">1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">Phase</th></tr></thead>
-          <tbody id="sector-perf-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Market Internals, Nifty Structure & Institutional Flows -->
-  <section class="block tinted">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="sec-title">Market internals</h2>
-        <span class="sec-meta" id="breadth-uni">—</span>
-      </div>
-      <div class="kpi-grid" id="kpi-grid"></div>
-      <div class="breadth-bars" id="breadth-bars"></div>
-
-      <div class="cols-2" style="margin-top:36px">
-        <div class="chart-box">
-          <div class="sec-head" style="margin-bottom:10px">
-            <span class="sub-heading" style="margin:0">Nifty 50 · 120 sessions + 50 DMA</span>
-            <span class="sec-meta" id="levels-note">—</span>
+        <div class="meter">
+          <div class="meter-top">
+            <span class="up" id="bull-lbl">Bullish —%</span>
+            <span class="down" id="bear-lbl">Bearish —%</span>
           </div>
-          <div id="nifty-chart"></div>
-        </div>
-        <div class="chart-box" style="padding:20px">
-          <div class="sec-head" style="margin-bottom:12px">
-            <span class="sub-heading" style="margin:0">FII & DII cash flows</span>
-            <span class="sec-meta" id="flow-date">—</span>
+          <div class="meter-bar">
+            <div class="meter-bull" id="bull-bar" style="width:50%"></div>
+            <div class="meter-bear" id="bear-bar" style="width:50%"></div>
           </div>
-          <div class="flow-stats" id="flow-kpi"></div>
-          <div id="flow-chart"></div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-lbl">Headlines vs real market action</div>
+          <div class="callout-txt" id="ov-tape-check">—</div>
+        </div>
+
+        <div class="split-2 balance">
+          <div>
+            <div class="list-head up">What is working (Bullish)</div>
+            <ul class="clean-list plus" id="ov-bull"></ul>
+          </div>
+          <div>
+            <div class="list-head down">What to watch out for (Bearish)</div>
+            <ul class="clean-list minus" id="ov-bear"></ul>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 5. Material Exchange Filings & Tape Movers -->
-  <section class="block">
-    <div class="container cols-equal">
-      <div>
-        <div class="sec-head" style="margin-bottom:14px">
-          <h2 class="sec-title">Material corporate filings</h2>
-          <span class="sec-meta">NSE / BSE orders, capex, M&A, USFDA, ratings</span>
+    <section class="band soft">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title">Big picture insights</h2>
+          <span class="band-sub">Noise removed across 200+ sites & newsletters</span>
         </div>
+        <div class="cards-2" id="ov-insights"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split-2">
+        <div>
+          <div class="band-head" style="margin-bottom:16px">
+            <h2 class="band-title">Sector mood</h2>
+            <span class="band-sub">Trend + news consensus</span>
+          </div>
+          <table><thead><tr><th>Sector</th><th>View</th><th>Why</th></tr></thead><tbody id="sec-verdicts"></tbody></table>
+        </div>
+        <div>
+          <div class="band-head" style="margin-bottom:16px">
+            <h2 class="band-title">Sector returns</h2>
+            <span class="band-sub">vs Nifty 50</span>
+          </div>
+          <table><thead><tr><th>Sector</th><th class="num">1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">Phase</th></tr></thead><tbody id="sec-perf"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band soft">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title">Market health & charts</h2>
+          <span class="band-sub" id="breadth-uni">—</span>
+        </div>
+        <div class="kpis" id="kpi-grid"></div>
+        <div class="bars" id="breadth-bars"></div>
+
+        <div class="split-chart" style="margin-top:34px">
+          <div class="chart-shell">
+            <div class="band-head" style="margin-bottom:10px">
+              <span class="sub-lbl" style="margin:0">Nifty 50 · 120 sessions + 50 DMA</span>
+              <span class="band-sub" id="ov-levels">—</span>
+            </div>
+            <div id="nifty-chart"></div>
+          </div>
+          <div class="chart-shell">
+            <div class="band-head" style="margin-bottom:10px">
+              <span class="sub-lbl" style="margin:0">FII & DII flows</span>
+              <span class="band-sub" id="flow-date">—</span>
+            </div>
+            <div class="flow-kpis" id="flow-kpis"></div>
+            <div id="flow-chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split-2">
+        <div>
+          <div class="band-head" style="margin-bottom:16px">
+            <h2 class="band-title">52-week breakouts & movers</h2>
+            <span class="band-sub">Weekly price leaders</span>
+          </div>
+          <div class="sub-lbl">Fresh 52W high breakouts</div>
+          <table style="margin-bottom:24px"><thead><tr><th>Stock</th><th class="num">Price</th><th class="num">1W</th></tr></thead><tbody id="breakout-body"></tbody></table>
+          <div class="split-2" style="gap:24px">
+            <div><div class="sub-lbl up">Top gainers (1W)</div><table><tbody id="gainers-body"></tbody></table></div>
+            <div><div class="sub-lbl down">Top losers (1W)</div><table><tbody id="losers-body"></tbody></table></div>
+          </div>
+        </div>
+        <div>
+          <div class="band-head" style="margin-bottom:16px">
+            <h2 class="band-title">Upcoming catalysts & IPOs</h2>
+            <span class="band-sub">Key dates ahead</span>
+          </div>
+          <div id="events-list" style="margin-bottom:28px"></div>
+          <div class="sub-lbl">IPO pipeline</div>
+          <table><thead><tr><th>Company</th><th>Window</th><th class="num">Band</th></tr></thead><tbody id="ipo-body"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: INDIA TAILWINDS & HEADWINDS -->
+  <div id="view-tailwinds" class="view">
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <strong style="color:var(--accent)">India Big Picture</strong>
+          <span style="color:var(--muted)" id="tw-meta">Scanned across 200+ sites</span>
+        </div>
+        <h1>Major Tailwinds & Headwinds in India</h1>
+        <p class="lead">The biggest growth drivers pushing Indian businesses forward—and the real risks holding them back—distilled into plain English.</p>
+      </div>
+    </section>
+
+    <section class="band soft">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title up">Major Tailwinds · What is lifting India</h2>
+          <span class="band-sub">Growth engines & winning themes</span>
+        </div>
+        <div class="cards-2" id="tailwinds-grid"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title down">Major Headwinds · What is dragging India</h2>
+          <span class="band-sub">Pressure points & risks to monitor</span>
+        </div>
+        <div class="cards-2" id="headwinds-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: TOP 15-20 HIGHLY BULLISH ACTIONABLE FILINGS -->
+  <div id="view-filings" class="view">
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <strong class="up">Exchange Filing Screener</strong>
+          <span style="color:var(--muted)" id="filings-meta">Reading 1,500+ raw filings…</span>
+        </div>
+        <h1>Top Bullish Actionable Filings</h1>
+        <p class="lead">Every routine compliance notice stripped away—only the strongest order wins, capex launches, USFDA approvals, and deals read directly from exchange filings.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="filter-row" id="filing-filters"></div>
         <div id="filings-list"></div>
       </div>
+    </section>
+  </div>
 
-      <div>
-        <div class="sec-head" style="margin-bottom:14px">
-          <h2 class="sec-title">52-week breakouts & movers</h2>
-          <span class="sec-meta">1-week momentum</span>
+  <!-- TAB 4: TOP 15 GOVERNMENT & POLICY UPDATES -->
+  <div id="view-govt" class="view">
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <strong style="color:var(--accent)">Official India Policy Radar</strong>
+          <span style="color:var(--muted)" id="govt-meta">Tracking 58 government & regulator portals</span>
         </div>
-        <div class="sub-heading">Fresh 52W high breakouts</div>
-        <table style="margin-bottom:24px"><thead><tr><th>Stock</th><th class="num">Price</th><th class="num">1W</th></tr></thead><tbody id="breakout-body"></tbody></table>
-        <div class="cols-equal" style="gap:24px">
-          <div>
-            <div class="sub-heading up">Weekly leaders</div>
-            <table><thead><tr><th>Stock</th><th class="num">1W</th></tr></thead><tbody id="gainers-body"></tbody></table>
-          </div>
-          <div>
-            <div class="sub-heading down">Weekly laggards</div>
-            <table><thead><tr><th>Stock</th><th class="num">1W</th></tr></thead><tbody id="losers-body"></tbody></table>
-          </div>
-        </div>
+        <h1>Top 15 Government & Policy Updates</h1>
+        <p class="lead" id="govt-summary">Key decisions, official macro data, and regulatory changes from ministries, RBI, and SEBI—deduplicated and explained simply.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 6. Upcoming Catalysts & IPO Pipeline -->
-  <section class="block tinted">
-    <div class="container cols-equal">
-      <div>
-        <div class="sec-head" style="margin-bottom:12px">
-          <h2 class="sec-title">Upcoming catalysts</h2>
-          <span class="sec-meta">India & global macro</span>
+    <section class="band">
+      <div class="wrap">
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterGovt('ALL', this)">All Top 15</button>
+          <button class="filter-btn" onclick="filterGovt('Bullish', this)">Bullish</button>
+          <button class="filter-btn" onclick="filterGovt('Bearish', this)">Bearish</button>
+          <button class="filter-btn" onclick="filterGovt('Neutral', this)">Neutral</button>
         </div>
-        <div id="events-list"></div>
+        <div id="govt-list"></div>
       </div>
-      <div>
-        <div class="sec-head" style="margin-bottom:12px">
-          <h2 class="sec-title">IPO pipeline</h2>
-          <span class="sec-meta">Mainboard & primary radar</span>
-        </div>
-        <table>
-          <thead><tr><th>Company</th><th>Window</th><th class="num">Band</th><th class="num">Size</th></tr></thead>
-          <tbody id="ipo-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <footer>
-    <div class="container footer-inner">
-      <span id="footer-sources">Markets Corner · Multi-Source Consensus Intelligence</span>
-      <span id="footer-engine">—</span>
+    <div class="wrap foot-inner">
+      <span id="foot-left">Markets Corner</span>
+      <span id="foot-right">—</span>
     </div>
   </footer>
 
   <script>
     let currentData = null, niftyChart = null, flowChart = null;
+    let filingTag = 'ALL', govtSent = 'ALL';
+
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const fmtNum = (v) => `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%</span>`;
-    const sentCls = (s) => /bull|lead/i.test(s) ? 'up' : /bear|lag/i.test(s) ? 'down' : 'warn';
+    const fmtPct = (v) => `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%</span>`;
+    const clsSent = (s) => /bull|lead|very high/i.test(s) ? 'up' : /bear|lag/i.test(s) ? 'down' : 'warn';
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(`view-${id}`).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (id === 'overview' && currentData) setTimeout(() => renderCharts(currentData), 30);
+    }
 
     function toggleTheme() {
       const root = document.documentElement;
@@ -386,47 +489,104 @@
     }
 
     function renderCharts(d) {
+      const nEl = document.getElementById('nifty-chart');
+      if (!nEl || nEl.clientWidth === 0) return;
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const gridCol = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
       const lineCol = isDark ? '#f5f5f7' : '#1d1d1f';
 
-      const nEl = document.getElementById('nifty-chart');
       nEl.innerHTML = '';
       niftyChart = LightweightCharts.createChart(nEl, {
-        width: nEl.clientWidth, height: 270,
+        width: nEl.clientWidth, height: 265,
         layout: { background: { color: 'transparent' }, textColor: '#86868b', fontFamily: '-apple-system, Inter, sans-serif' },
         grid: { vertLines: { visible: false }, horzLines: { color: gridCol } },
         rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false },
       });
       niftyChart.addAreaSeries({
-        lineColor: lineCol, topColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.07)', bottomColor: 'rgba(0,0,0,0)', lineWidth: 2,
+        lineColor: lineCol, topColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)', bottomColor: 'rgba(0,0,0,0)', lineWidth: 2,
       }).setData(d.charts?.nifty || []);
-      niftyChart.addLineSeries({ color: isDark ? '#2997ff' : '#0066cc', lineWidth: 1.5, lineStyle: 2 }).setData(d.charts?.dma50 || []);
+      niftyChart.addLineSeries({ color: isDark ? '#2997ff' : '#0071e3', lineWidth: 1.5, lineStyle: 2 }).setData(d.charts?.dma50 || []);
       niftyChart.timeScale().fitContent();
 
       const fEl = document.getElementById('flow-chart');
       fEl.innerHTML = '';
-      const validFlows = (d.history || []).filter(h => h.fii_net !== null && h.fii_net !== undefined);
-      if (!validFlows.length) {
-        fEl.innerHTML = `<div style="height:190px;display:grid;place-items:center;color:var(--muted);font-size:13px">FII/DII bars accumulate daily.</div>`;
+      const valid = (d.history || []).filter(h => h.fii_net !== null && h.fii_net !== undefined);
+      if (!valid.length) {
+        fEl.innerHTML = `<div style="height:185px;display:grid;place-items:center;color:var(--muted);font-size:13px">FII cash flow bars build daily.</div>`;
         return;
       }
       flowChart = LightweightCharts.createChart(fEl, {
-        width: fEl.clientWidth, height: 190,
+        width: fEl.clientWidth, height: 185,
         layout: { background: { color: 'transparent' }, textColor: '#86868b', fontFamily: '-apple-system, Inter, sans-serif' },
         grid: { vertLines: { visible: false }, horzLines: { color: gridCol } },
         rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false },
       });
-      flowChart.addHistogramSeries({ priceFormat: { type: 'volume' } }).setData(validFlows.map(h => ({
+      flowChart.addHistogramSeries({ priceFormat: { type: 'volume' } }).setData(valid.map(h => ({
         time: h.date, value: h.fii_net, color: h.fii_net >= 0 ? (isDark ? '#30d158' : '#15803d') : (isDark ? '#ff453a' : '#c81e1e'),
       })));
       flowChart.timeScale().fitContent();
     }
 
     window.addEventListener('resize', () => {
-      if (niftyChart) niftyChart.applyOptions({ width: document.getElementById('nifty-chart').clientWidth });
-      if (flowChart) flowChart.applyOptions({ width: document.getElementById('flow-chart').clientWidth });
+      const nEl = document.getElementById('nifty-chart');
+      const fEl = document.getElementById('flow-chart');
+      if (niftyChart && nEl.clientWidth) niftyChart.applyOptions({ width: nEl.clientWidth });
+      if (flowChart && fEl.clientWidth) flowChart.applyOptions({ width: fEl.clientWidth });
     });
+
+    function filterFilings(tag, btn) {
+      filingTag = tag;
+      document.querySelectorAll('#filing-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFilings();
+    }
+
+    function renderFilings() {
+      const bf = currentData?.bullish_filings || {};
+      const items = (bf.items || []).filter(x => filingTag === 'ALL' || x.tag === filingTag);
+      document.getElementById('filings-list').innerHTML = items.length ? items.map((f, i) => `
+        <div class="feed-row">
+          <div>
+            <div class="row-top">
+              <span class="row-sym">${esc(f.symbol)}</span>
+              <span class="up">${esc(f.tag)}</span>
+              <span style="color:var(--muted)">· ${esc(f.conviction)} conviction</span>
+              ${f.time ? `<span style="color:var(--muted)">· ${esc(f.time)}</span>` : ''}
+            </div>
+            <div class="row-title">${esc(f.headline)}</div>
+            <div class="row-desc">${esc(f.why_bullish)}</div>
+            <div class="row-sub">${esc(f.company)}</div>
+          </div>
+          ${f.pdf ? `<a class="action-link" href="${esc(f.pdf)}" target="_blank" rel="noopener">Filing PDF ↗</a>` : ''}
+        </div>
+      `).join('') : '<p style="color:var(--muted);padding:20px 0">No bullish filings match this filter.</p>';
+    }
+
+    function filterGovt(sent, btn) {
+      govtSent = sent;
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGovt();
+    }
+
+    function renderGovt() {
+      const gr = currentData?.govt_radar || {};
+      const items = (gr.items || []).filter(x => govtSent === 'ALL' || (x.sentiment || '').toLowerCase() === govtSent.toLowerCase());
+      document.getElementById('govt-list').innerHTML = items.length ? items.map(g => `
+        <div class="feed-row">
+          <div>
+            <div class="row-top">
+              <span class="row-sym">${esc(g.ministry)}</span>
+              <span class="${clsSent(g.sentiment)}">${esc(g.sentiment)}</span>
+            </div>
+            <div class="row-title">${esc(g.title)}</div>
+            <div class="row-desc">${esc(g.simple_summary)}</div>
+            <div class="row-sub"><strong>Impact:</strong> ${esc(g.impacted || 'Broad Economy')}</div>
+          </div>
+          ${g.link ? `<a class="action-link" href="${esc(g.link)}" target="_blank" rel="noopener">Read ↗</a>` : ''}
+        </div>
+      `).join('') : '<p style="color:var(--muted);padding:20px 0">No policy updates match this filter.</p>';
+    }
 
     async function loadMode(mode) {
       document.getElementById('btn-daily').classList.toggle('active', mode === 'daily');
@@ -438,130 +598,145 @@
       const d = await res.json();
       currentData = d;
 
-      const c = d.consensus || {};
+      const ov = d.overview || d.consensus || {};
       const cov = d.coverage || {};
-      document.getElementById('updated-at').textContent = d.updated_at;
+      const bf = d.bullish_filings || {};
+      const gr = d.govt_radar || {};
 
-      const vk = document.getElementById('verdict-kicker');
-      vk.textContent = c.verdict || d.breadth.regime;
-      vk.className = `verdict-kicker ${sentCls(c.verdict || '')}`;
-      document.getElementById('coverage-note').textContent = cov.unique_publishers
-        ? `${cov.unique_publishers} unique sources · ${cov.raw_items_scanned} items distilled`
-        : d.breadth.universe;
-
-      document.getElementById('consensus-headline').textContent = c.headline || '';
-      document.getElementById('consensus-summary').textContent = c.executive_summary || '';
-
-      const bullP = Number(c.bullish_pct ?? 50);
-      const bearP = Number(c.bearish_pct ?? (100 - bullP));
-      document.getElementById('bull-label').textContent = `Bullish ${bullP}%`;
-      document.getElementById('bear-label').textContent = `Bearish ${bearP}%`;
-      document.getElementById('bull-bar').style.width = `${bullP}%`;
-      document.getElementById('bear-bar').style.width = `${bearP}%`;
-
-      document.getElementById('narrative-vs-tape').textContent = c.narrative_vs_tape || '—';
-      document.getElementById('bull-case').innerHTML = (c.bull_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
-      document.getElementById('bear-case').innerHTML = (c.bear_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
-
-      document.getElementById('themes-grid').innerHTML = (c.common_themes || []).map(t => `
-        <div class="theme-card">
-          <div class="theme-top">
-            <span class="${sentCls(t.sentiment)}">${esc(t.sentiment)}</span>
-            <span style="color:var(--muted)">${t.source_count || 1}+ sources converged</span>
-          </div>
-          <div class="theme-title">${esc(t.theme)}</div>
-          <div class="theme-body">${esc(t.synthesis)}</div>
-          <div class="theme-foot">
-            <span><strong>Impact:</strong> ${esc(t.impacted || 'Broad Market')}</span>
-            <span>${esc((t.sources || []).slice(0, 3).join(' · '))}</span>
-          </div>
-        </div>
-      `).join('') || '<p style="color:var(--muted)">Run the pipeline to synthesize cross-source themes.</p>';
-
-      document.getElementById('macro-tape').innerHTML = d.macro.map(m => {
+      // Tape
+      document.getElementById('macro-tape').innerHTML = (d.macro || []).map(m => {
         const chg = mode === 'weekly' ? m.chg_1w : m.chg_1d;
-        return `<div class="tape-item"><span class="tape-name">${esc(m.name)}</span><span class="tape-val">${m.price.toLocaleString('en-IN')}</span>${fmtNum(chg)}</div>`;
+        return `<div class="tape-item"><span class="tape-name">${esc(m.name)}</span><span class="tape-val">${m.price.toLocaleString('en-IN')}</span>${fmtPct(chg)}</div>`;
       }).join('');
 
-      document.getElementById('sector-verdict-body').innerHTML = (c.sector_verdicts || []).map(s => `
-        <tr>
-          <td><strong>${esc(s.sector)}</strong></td>
-          <td class="${sentCls(s.sentiment)}">${esc(s.sentiment)}</td>
-          <td style="color:var(--text-secondary)">${esc(s.reason)}</td>
-        </tr>`).join('');
+      // Overview Hero
+      const vk = document.getElementById('verdict-kicker');
+      vk.textContent = ov.verdict || d.breadth.regime;
+      vk.className = clsSent(ov.verdict || '');
+      document.getElementById('coverage-caption').textContent =
+        `${d.updated_at} · ${cov.unique_publishers || 0} sites · ${bf.total_scanned || 0} filings · ${gr.portals_tracked || 58} govt portals`;
 
-      document.getElementById('sector-perf-body').innerHTML = d.sectors.map(s => `
-        <tr>
-          <td><strong>${esc(s.name)}</strong></td>
-          <td class="num">${fmtNum(s.chg_1d)}</td>
-          <td class="num">${fmtNum(s.chg_1w)}</td>
-          <td class="num">${fmtNum(s.chg_1m)}</td>
-          <td class="num ${sentCls(s.quadrant)}">${esc(s.quadrant)}</td>
-        </tr>`).join('');
+      document.getElementById('ov-headline').textContent = ov.headline || '';
+      document.getElementById('ov-summary').textContent = ov.simple_summary || ov.executive_summary || '';
 
+      const bp = Number(ov.bullish_pct ?? 50), brp = Number(ov.bearish_pct ?? (100 - bp));
+      document.getElementById('bull-lbl').textContent = `Bullish ${bp}%`;
+      document.getElementById('bear-lbl').textContent = `Bearish ${brp}%`;
+      document.getElementById('bull-bar').style.width = `${bp}%`;
+      document.getElementById('bear-bar').style.width = `${brp}%`;
+      document.getElementById('ov-tape-check').textContent = ov.tape_check || ov.narrative_vs_tape || '—';
+
+      document.getElementById('ov-bull').innerHTML = (ov.bull_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
+      document.getElementById('ov-bear').innerHTML = (ov.bear_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
+
+      // Major Insights
+      document.getElementById('ov-insights').innerHTML = (ov.major_insights || []).map(t => `
+        <div class="apple-card">
+          <div class="card-meta">
+            <span class="${clsSent(t.sentiment)}">${esc(t.sentiment)}</span>
+            <span style="color:var(--muted)">${t.source_count || 1}+ sites</span>
+          </div>
+          <div class="card-title">${esc(t.title)}</div>
+          <div class="card-body">${esc(t.summary)}</div>
+          <div class="card-foot"><span><strong>Impact:</strong> ${esc(t.impacted || 'Broad Market')}</span></div>
+        </div>
+      `).join('');
+
+      // Sectors
+      document.getElementById('sec-verdicts').innerHTML = (ov.sector_verdicts || []).map(s => `
+        <tr><td><strong>${esc(s.sector)}</strong></td><td class="${clsSent(s.sentiment)}">${esc(s.sentiment)}</td><td style="color:var(--text-2)">${esc(s.reason)}</td></tr>
+      `).join('');
+      document.getElementById('sec-perf').innerHTML = (d.sectors || []).map(s => `
+        <tr><td><strong>${esc(s.name)}</strong></td><td class="num">${fmtPct(s.chg_1d)}</td><td class="num">${fmtPct(s.chg_1w)}</td><td class="num">${fmtPct(s.chg_1m)}</td><td class="num ${clsSent(s.quadrant)}">${esc(s.quadrant)}</td></tr>
+      `).join('');
+
+      // Breadth & Charts
       const b = d.breadth, n50 = d.levels?.nifty50 || {};
       document.getElementById('breadth-uni').textContent = b.universe;
-      document.getElementById('levels-note').textContent = c.key_levels || '—';
+      document.getElementById('ov-levels').textContent = ov.key_levels || '—';
       document.getElementById('kpi-grid').innerHTML = `
-        <div><div class="kpi-label">Health score</div><div class="kpi-value">${b.health_score}<span style="font-size:15px;color:var(--muted);font-weight:400"> / 100</span></div><div class="kpi-sub">${esc(b.regime)}</div></div>
-        <div><div class="kpi-label">Advances / Declines</div><div class="kpi-value"><span class="up">${b.advances}</span> <span style="color:var(--muted);font-weight:400">/</span> <span class="down">${b.declines}</span></div><div class="kpi-sub">A/D ratio ${b.ad_ratio}</div></div>
-        <div><div class="kpi-label">52W High / Low</div><div class="kpi-value">${b.near_52w_high} <span style="color:var(--muted);font-weight:400">/</span> ${b.near_52w_low}</div><div class="kpi-sub">Within 5% of extremes</div></div>
-        <div><div class="kpi-label">Nifty RSI (14)</div><div class="kpi-value">${n50.rsi_14 ?? '—'}</div><div class="kpi-sub">${n50.pct_from_52w_high ?? '—'}% vs 52W high</div></div>
-        <div><div class="kpi-label">20D Range</div><div class="kpi-value" style="font-size:21px;padding-top:6px">${n50.support_20d ? n50.support_20d.toLocaleString('en-IN') + '–' + n50.resistance_20d.toLocaleString('en-IN') : '—'}</div><div class="kpi-sub">Support to resistance</div></div>
+        <div><div class="kpi-k">Health score</div><div class="kpi-v">${b.health_score}<span style="font-size:14px;color:var(--muted);font-weight:400"> / 100</span></div><div class="kpi-s">${esc(b.regime)}</div></div>
+        <div><div class="kpi-k">Advances / Declines</div><div class="kpi-v"><span class="up">${b.advances}</span> <span style="color:var(--muted);font-weight:400">/</span> <span class="down">${b.declines}</span></div><div class="kpi-s">Ratio ${b.ad_ratio}</div></div>
+        <div><div class="kpi-k">52W High / Low</div><div class="kpi-v">${b.near_52w_high} <span style="color:var(--muted);font-weight:400">/</span> ${b.near_52w_low}</div><div class="kpi-s">Near extremes</div></div>
+        <div><div class="kpi-k">Nifty RSI (14)</div><div class="kpi-v">${n50.rsi_14 ?? '—'}</div><div class="kpi-s">${n50.pct_from_52w_high ?? '—'}% vs 52W high</div></div>
+        <div><div class="kpi-k">20D Range</div><div class="kpi-v" style="font-size:20px;padding-top:6px">${n50.support_20d ? n50.support_20d.toLocaleString('en-IN') + '–' + n50.resistance_20d.toLocaleString('en-IN') : '—'}</div><div class="kpi-s">Support – Resistance</div></div>
       `;
       document.getElementById('breadth-bars').innerHTML = [
         ['Above 20 DMA · Short-term', b.pct_20dma],
         ['Above 50 DMA · Swing trend', b.pct_50dma],
-        ['Above 200 DMA · Structural', b.pct_200dma],
-      ].map(([lbl, v]) => `<div><div class="bar-head"><span>${lbl}</span><strong>${v}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div></div>`).join('');
+        ['Above 200 DMA · Long-term', b.pct_200dma],
+      ].map(([l, v]) => `<div><div class="bar-head"><span>${l}</span><strong>${v}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div></div>`).join('');
 
       if (d.fii_dii) {
         const fii = d.fii_dii.fii || { net: 0, date: '—' }, dii = d.fii_dii.dii || { net: 0 };
         document.getElementById('flow-date').textContent = `${fii.date} · ₹ Cr`;
-        document.getElementById('flow-kpi').innerHTML = `
-          <div><div class="kpi-label">FII / FPI net</div><div class="flow-num ${fii.net >= 0 ? 'up' : 'down'}">${fii.net >= 0 ? '+' : ''}₹${fii.net.toLocaleString('en-IN')} Cr</div></div>
-          <div><div class="kpi-label">DII net</div><div class="flow-num ${dii.net >= 0 ? 'up' : 'down'}">${dii.net >= 0 ? '+' : ''}₹${dii.net.toLocaleString('en-IN')} Cr</div></div>`;
+        document.getElementById('flow-kpis').innerHTML = `
+          <div><div class="kpi-k">FII / FPI net</div><div class="flow-val ${fii.net >= 0 ? 'up' : 'down'}">${fii.net >= 0 ? '+' : ''}₹${fii.net.toLocaleString('en-IN')} Cr</div></div>
+          <div><div class="kpi-k">DII net</div><div class="flow-val ${dii.net >= 0 ? 'up' : 'down'}">${dii.net >= 0 ? '+' : ''}₹${dii.net.toLocaleString('en-IN')} Cr</div></div>`;
       } else {
-        document.getElementById('flow-date').textContent = 'Pending next session';
-        document.getElementById('flow-kpi').innerHTML = '';
+        document.getElementById('flow-date').textContent = 'Awaiting session';
+        document.getElementById('flow-kpis').innerHTML = '';
       }
 
-      document.getElementById('filings-list').innerHTML = (d.filings || []).slice(0, 8).map(f => `
-        <div class="event-item">
-          <div>
-            <div class="event-title"><strong>${esc(f.symbol)}</strong> · ${esc(f.subject)}</div>
-            <div class="event-meta">${esc(f.detail)}</div>
-          </div>
-          ${f.pdf ? `<a class="filing-link" href="${esc(f.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}
-        </div>
-      `).join('') || '<p style="color:var(--muted);font-size:14px">No material exchange filings in the last 4 days.</p>';
-
+      // Movers, Catalysts, IPOs
       const mv = d.movers || {};
       document.getElementById('breakout-body').innerHTML = (mv.fresh_52w_breakouts || []).map(x => `
-        <tr><td><strong>${esc(x.stock)}</strong></td><td class="num">₹${x.price.toLocaleString('en-IN')}</td><td class="num">${fmtNum(x.chg_1w)}</td></tr>
+        <tr><td><strong>${esc(x.stock)}</strong></td><td class="num">₹${x.price.toLocaleString('en-IN')}</td><td class="num">${fmtPct(x.chg_1w)}</td></tr>
       `).join('') || '<tr><td colspan="3" style="color:var(--muted)">None today</td></tr>';
-      document.getElementById('gainers-body').innerHTML = (mv.top_gainers_1w || []).map(x => `<tr><td><strong>${esc(x.stock)}</strong></td><td class="num">${fmtNum(x.chg_1w)}</td></tr>`).join('');
-      document.getElementById('losers-body').innerHTML = (mv.top_losers_1w || []).map(x => `<tr><td><strong>${esc(x.stock)}</strong></td><td class="num">${fmtNum(x.chg_1w)}</td></tr>`).join('');
+      document.getElementById('gainers-body').innerHTML = (mv.top_gainers_1w || []).map(x => `<tr><td><strong>${esc(x.stock)}</strong></td><td class="num">${fmtPct(x.chg_1w)}</td></tr>`).join('');
+      document.getElementById('losers-body').innerHTML = (mv.top_losers_1w || []).map(x => `<tr><td><strong>${esc(x.stock)}</strong></td><td class="num">${fmtPct(x.chg_1w)}</td></tr>`).join('');
 
-      document.getElementById('events-list').innerHTML = (d.events || []).map(e => `
-        <div class="event-item">
-          <div><div class="event-title">${esc(e.title)}</div><div class="event-meta">${esc(e.date)}${e.time_ist ? ' · ' + esc(e.time_ist) : ''} · ${esc(e.region)} — ${esc(e.note)}</div></div>
-          <span class="${e.status === 'TODAY' ? 'down' : 'warn'}" style="font-size:12px;font-weight:600;white-space:nowrap">${esc(e.status)}</span>
-        </div>`).join('') || '<p style="color:var(--muted);font-size:14px">No upcoming high-impact events queued.</p>';
+      document.getElementById('events-list').innerHTML = (d.events || []).slice(0, 6).map(e => `
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)">
+          <div><div style="font-size:14px;font-weight:500">${esc(e.title)}</div><div style="font-size:12px;color:var(--muted)">${esc(e.date)} · ${esc(e.region)} — ${esc(e.note)}</div></div>
+          <span class="${e.status === 'TODAY' ? 'down' : 'warn'}" style="font-size:11.5px;font-weight:600;white-space:nowrap">${esc(e.status)}</span>
+        </div>
+      `).join('');
 
-      document.getElementById('ipo-body').innerHTML = (d.ipos || []).map(i => `
-        <tr>
-          <td>${i.link ? `<a class="link-plain" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.company)} ↗</a>` : `<strong>${esc(i.company)}</strong>`}</td>
-          <td style="color:var(--muted);font-size:12.5px">${esc(i.open)}${i.close && i.close !== 'Radar' ? ' – ' + esc(i.close) : ''}</td>
-          <td class="num">${esc(i.band)}</td>
-          <td class="num">${esc(i.size)}</td>
-        </tr>
-      `).join('') || '<tr><td colspan="4" style="color:var(--muted)">No active Mainboard IPOs.</td></tr>';
+      document.getElementById('ipo-body').innerHTML = (d.ipos || []).slice(0, 5).map(i => `
+        <tr><td>${i.link ? `<a class="action-link" style="color:var(--text)" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.company)} ↗</a>` : `<strong>${esc(i.company)}</strong>`}</td><td style="color:var(--muted);font-size:12px">${esc(i.open)}</td><td class="num">${esc(i.band)}</td></tr>
+      `).join('') || '<tr><td colspan="3" style="color:var(--muted)">No active IPOs</td></tr>';
 
-      document.getElementById('footer-sources').textContent = cov.sample_publishers?.length
-        ? `Sources include: ${cov.sample_publishers.slice(0, 8).join(', ')} & ${Math.max(0, cov.unique_publishers - 8)}+ more`
-        : 'Markets Corner · Multi-Source Consensus Intelligence';
-      document.getElementById('footer-engine').textContent = `${d.updated_at} · ${c.model || 'rule-based'}`;
+      // Tab 2: Tailwinds & Headwinds
+      document.getElementById('tw-meta').textContent = `Distilled from ${cov.unique_publishers || 0} websites & ${cov.raw_items_scanned || 0} stories`;
+      document.getElementById('tailwinds-grid').innerHTML = (ov.tailwinds || []).map(t => `
+        <div class="apple-card">
+          <div class="card-meta"><span class="up">${esc(t.horizon || 'Tailwind')}</span><span style="color:var(--muted)">${t.source_count || 1}+ sites</span></div>
+          <div class="card-title">${esc(t.title)}</div>
+          <div class="card-body">${esc(t.simple_explanation)}</div>
+          <div class="card-foot"><span><strong>Winners:</strong> ${esc(t.winners || '—')}</span></div>
+        </div>
+      `).join('') || '<p style="color:var(--muted)">Run the pipeline to generate India tailwinds.</p>';
+
+      document.getElementById('headwinds-grid').innerHTML = (ov.headwinds || []).map(h => `
+        <div class="apple-card">
+          <div class="card-meta"><span class="down">${esc(h.horizon || 'Headwind')}</span><span style="color:var(--muted)">${h.source_count || 1}+ sites</span></div>
+          <div class="card-title">${esc(h.title)}</div>
+          <div class="card-body">${esc(h.simple_explanation)}</div>
+          <div class="card-foot"><span><strong>Hurt:</strong> ${esc(h.losers || '—')}</span></div>
+        </div>
+      `).join('') || '<p style="color:var(--muted)">Run the pipeline to generate India headwinds.</p>';
+
+      // Tab 3: Bullish Filings
+      const tags = ['ALL', ...new Set((bf.items || []).map(x => x.tag).filter(Boolean))];
+      filingTag = 'ALL';
+      document.getElementById('filings-meta').textContent =
+        `Screened ${(bf.total_scanned || 0).toLocaleString('en-IN')} raw ${bf.exchange || 'exchange'} filings → Top ${(bf.items || []).length} highly bullish`;
+      document.getElementById('filing-filters').innerHTML = tags.map((t, i) => `
+        <button class="filter-btn ${i === 0 ? 'active' : ''}" onclick="filterFilings('${esc(t)}', this)">${t === 'ALL' ? 'All Picks' : esc(t)}</button>
+      `).join('');
+      renderFilings();
+
+      // Tab 4: Govt & Policy Top 15
+      document.getElementById('govt-meta').textContent =
+        `${gr.portals_tracked || 58} official portals · ${gr.releases_scanned || 0} releases deduplicated → Top ${(gr.items || []).length}`;
+      document.getElementById('govt-summary').textContent = gr.summary || '';
+      renderGovt();
+
+      // Quiet Footer
+      document.getElementById('foot-left').textContent =
+        `Markets Corner · ${cov.unique_publishers || 0} market sites · ${gr.portals_tracked || 58} govt portals · ${(bf.total_scanned || 0).toLocaleString('en-IN')} filings screened`;
+      document.getElementById('foot-right').textContent = d.updated_at;
 
       renderCharts(d);
     }
