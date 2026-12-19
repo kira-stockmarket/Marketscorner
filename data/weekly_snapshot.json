@@ -1,6 +1,6 @@
 {
-  "updated_at": "19 Dec 2026 \u00b7 08:39 PM IST",
-  "mode": "daily",
+  "updated_at": "19 Dec 2026 \u00b7 09:22 PM IST",
+  "mode": "weekly",
   "macro": [
     {
       "name": "NIFTY 50",
@@ -313,6 +313,38 @@
       ]
     }
   ],
+  "levels": {
+    "nifty50": {
+      "close": 25728.6,
+      "chg_1d": 0.27,
+      "chg_1w": -0.75,
+      "chg_1m": 1.98,
+      "rsi_14": 57.2,
+      "dma_20": 25793.6,
+      "dma_50": 24504.0,
+      "dma_200": 24012.7,
+      "dist_20dma_pct": -0.25,
+      "dist_50dma_pct": 5.0,
+      "support_20d": 25349.7,
+      "resistance_20d": 26150.6,
+      "pct_from_52w_high": -2.28
+    },
+    "banknifty": {
+      "close": 63909.6,
+      "chg_1d": 0.52,
+      "chg_1w": -1.0,
+      "chg_1m": 3.02,
+      "rsi_14": 58.8,
+      "dma_20": 63899.4,
+      "dma_50": 59748.4,
+      "dma_200": 57069.9,
+      "dist_20dma_pct": 0.02,
+      "dist_50dma_pct": 6.96,
+      "support_20d": 62585.4,
+      "resistance_20d": 64787.1,
+      "pct_from_52w_high": -1.35
+    }
+  },
   "sectors": [
     {
       "name": "Pharma",
@@ -393,6 +425,15 @@
       "chg_1m": -2.11,
       "rs_ratio": 98.74,
       "rs_mom": -4.01,
+      "quadrant": "Lagging"
+    },
+    {
+      "name": "Metal",
+      "chg_1d": 0.41,
+      "chg_1w": -0.03,
+      "chg_1m": -4.78,
+      "rs_ratio": 98.8,
+      "rs_mom": -6.63,
       "quadrant": "Lagging"
     }
   ],
@@ -1363,126 +1404,231 @@
     ]
   },
   "breadth": {
-    "universe": "Nifty Liquid 74",
-    "valid_stocks": 72,
-    "advances": 45,
-    "declines": 27,
-    "ad_ratio": 1.67,
-    "pct_20dma": 43.1,
-    "pct_50dma": 76.4,
-    "pct_200dma": 70.8,
-    "near_52w_high": 20,
-    "near_52w_low": 5,
-    "health_score": 64,
+    "universe": "Nifty Liquid 100",
+    "valid_stocks": 98,
+    "advances": 59,
+    "declines": 39,
+    "ad_ratio": 1.51,
+    "pct_20dma": 42.9,
+    "pct_50dma": 71.4,
+    "pct_200dma": 67.3,
+    "spread_20_50": -28.5,
+    "near_52w_high": 26,
+    "near_52w_low": 11,
+    "health_score": 62,
     "regime": "Rotational \u00b7 Selective Stock Picker's Tape"
+  },
+  "movers": {
+    "top_gainers_1w": [
+      {
+        "stock": "SUNPHARMA",
+        "price": 2170.8,
+        "chg_1d": 4.62,
+        "chg_1w": 12.65,
+        "chg_1m": 15.99
+      },
+      {
+        "stock": "LUPIN",
+        "price": 2285.0,
+        "chg_1d": 3.76,
+        "chg_1w": 9.86,
+        "chg_1m": 15.88
+      },
+      {
+        "stock": "ZYDUSLIFE",
+        "price": 1339.3,
+        "chg_1d": 0.43,
+        "chg_1w": 6.73,
+        "chg_1m": 11.42
+      },
+      {
+        "stock": "CIPLA",
+        "price": 1589.5,
+        "chg_1d": 4.54,
+        "chg_1w": 6.25,
+        "chg_1m": 12.17
+      },
+      {
+        "stock": "MAXHEALTH",
+        "price": 1142.9,
+        "chg_1d": 1.41,
+        "chg_1w": 5.64,
+        "chg_1m": 11.74
+      }
+    ],
+    "top_losers_1w": [
+      {
+        "stock": "INFY",
+        "price": 1098.9,
+        "chg_1d": 0.34,
+        "chg_1w": -8.73,
+        "chg_1m": -0.89
+      },
+      {
+        "stock": "AMBUJACEM",
+        "price": 341.0,
+        "chg_1d": -1.12,
+        "chg_1w": -6.87,
+        "chg_1m": -11.38
+      },
+      {
+        "stock": "GAIL",
+        "price": 189.5,
+        "chg_1d": 1.35,
+        "chg_1w": -6.04,
+        "chg_1m": -0.25
+      },
+      {
+        "stock": "HCLTECH",
+        "price": 1446.1,
+        "chg_1d": 0.88,
+        "chg_1w": -5.86,
+        "chg_1m": 7.54
+      },
+      {
+        "stock": "PRESTIGE",
+        "price": 1659.7,
+        "chg_1d": -2.31,
+        "chg_1w": -5.65,
+        "chg_1m": 0.14
+      }
+    ],
+    "fresh_52w_breakouts": [
+      {
+        "stock": "SUNPHARMA",
+        "price": 2170.8,
+        "chg_1w": 12.65,
+        "chg_1m": 15.99
+      },
+      {
+        "stock": "ZYDUSLIFE",
+        "price": 1339.3,
+        "chg_1w": 6.73,
+        "chg_1m": 11.42
+      },
+      {
+        "stock": "CIPLA",
+        "price": 1589.5,
+        "chg_1w": 6.25,
+        "chg_1m": 12.17
+      },
+      {
+        "stock": "MAXHEALTH",
+        "price": 1142.9,
+        "chg_1w": 5.64,
+        "chg_1m": 11.74
+      },
+      {
+        "stock": "TORNTPHARM",
+        "price": 5264.0,
+        "chg_1w": 5.53,
+        "chg_1m": 14.17
+      },
+      {
+        "stock": "BHEL",
+        "price": 454.8,
+        "chg_1w": 4.84,
+        "chg_1m": 7.84
+      }
+    ]
   },
   "fii_dii": null,
   "history": [
     {
       "date": "2026-12-19",
       "nifty": 25728.55,
-      "health_score": 64,
-      "pct_50dma": 76.4,
+      "health_score": 62,
+      "pct_50dma": 71.4,
       "fii_net": null,
       "dii_net": null
     }
   ],
-  "events": [
-    {
-      "date": "2026-12-18",
-      "time_ist": "08:23 AM IST",
-      "title": "BOJ Policy Rate",
-      "region": "JPY",
-      "impact": "High",
-      "note": "Forecast: <1.50% \u00b7 Previous: <1.25%",
-      "status": "THIS WEEK"
-    },
-    {
-      "date": "2026-12-18",
-      "time_ist": "08:23 AM IST",
-      "title": "Monetary Policy Statement",
-      "region": "JPY",
-      "impact": "High",
-      "note": "Forecast: \u2014 \u00b7 Previous: \u2014",
-      "status": "THIS WEEK"
-    },
-    {
-      "date": "2026-12-18",
-      "time_ist": "12:00 PM IST",
-      "title": "BOJ Press Conference",
-      "region": "JPY",
-      "impact": "High",
-      "note": "Forecast: \u2014 \u00b7 Previous: \u2014",
-      "status": "THIS WEEK"
-    }
-  ],
+  "events": [],
   "ipos": [],
   "news": [
     {
-      "title": "Kotak Mahindra Bank Gets RBI Approval to Acquire Up to 9.99% Stake in IndusInd Bank Within One Year",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWU82TXo0dnEyYUdIRkJQbmhUWU1aazdBYWU0ZFJ5V1hrU3JONUlUdnpjMlZ0Yk12TFBTeEg2X0pTTGVlUXM4QVZwWjRfdjNlaWxhR0VjX3FONUkyN3pIZWs5RHVLWmxzOFFNTGF0RUJIUldSOHBCVmZlWXUweDVXc2lWQzBpOXlWc3U5S05IVEs0RlNsYzdZeVBtaDRTdDIwRzVOek5OeVJnY0pyd2FkTVRIYndFWHRjdEFtN0dpbkFFX01KRkdOMkhVTjdVZjdnRFNBLWFIVU9SdG1k?oc=5",
+      "title": "MSME sector contributes over 30% to India\u2019s GDP: MSME Secretary",
+      "snippet": "MSME sector contributes over 30% to India\u2019s GDP: MSME Secretary News On AIR",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdFJFUVd1YndSQklWZlVHRHp2czQwVjh1eE1RS3lZdnFYaHNLekl5RzNxQ0RlNTgwRFJFb3ZGZ2RBZWtsaE1DYTVLNDdmWkFjYjhwZTh6d3NBaUtYUmk3N3gxeVlOMDdBWFJhLXpLaEJQc01VNXRWbDhiOHRDcTc0eHUtbDhNc2dCZWNFVEN3MA?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 06:44"
+      "published": "Fri, 18 Dec 2026 21:35"
     },
     {
-      "title": "RBI Governor calls for \u2018firm and forceful\u2019 response to inflation; MPC minutes reveal 5-1 Vote for 50-bps Hike",
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSWh2c2E1U3N5ZXpfc3VIUVhyNkxZRC0za1RXSGw3YnBIZWpwbTllTndac3NWN0FiQ1g4X2lUc2RhVG56RGZHR0owaksxLVZlaF9GYkw1ejl6YUtlVXN4ak5PSUlyd3pmN0RGZUNmYWJzblFxZllSX3AzcUU5SDc4SUhWUW5jV29JLV9UbnJwODYzY0tFRUhjZ19sNUp2c1BnZ211WXZtU0tmenNVbXF4WTlkdVAtNkpwZXFKM29VeUlEb2lUUlVwTGVTeVRTSW9adFRiY2Jtdmk3UjBCLUdrcWdsVG1yYU9HSndZUzQ3eXdfZjdlaEpxOGJtVW3SAYMCQVVfeXFMUHFBcUE5ZWdUbFpzY2pCRjVfQjhPUm1iaGRTVWU2MG5TWFFOYXhFVFdSa0djTGxyTkx1TmUyNE0wN1Jwb3dnXzBOSTZHWW5MMmJ1N0llSkN4LUx6TjdWYXlEZ243UnBxeHhUNk1TRzZFcFQ3X2pfY0FFdDQzbFBoQ3B4UGJmUkpaOW9jVTNTb3d0Vy1id1VGZ2tmWHktcXFzbnBYV05UZ3doX1QxYk1nd0swVWZETVp6ZkJQQ1QwLW9nd1RvMkJNSi1ZZmVrT1h3dHp4Tjg1QTItTGttdEJCYkwyUVJiY2hwQWVtR25PdEU2R2FuQ25TYVNGdjRFZ181M19fNA?oc=5",
+      "title": "India\u2019s GDP Performance",
+      "snippet": "India\u2019s GDP Performance Press Information Bureau",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB2NkZFUndkakxwZ3plemJjbGh6bExzWTF5Q2p5ZG1ZeDRUTE1LOW04WkswT01TVjhXWHZYdEs0Nk1DRUlobHd1WlM3Smx4U09GSWlIcmx2UmpuUjlSOUFaZjhKQ3N0MEVFVlUtUE1WRDZEYmplWW93?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 09:50"
+      "published": "Fri, 18 Dec 2026 06:35"
     },
     {
-      "title": "RBI governor flags need to reach people outside formal financial system",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNlpCVDdaMVhIU3h1cHJCVmN2dWRRaDRGUW5ITXpBeHpVZ2VQRk9tWnBuc2VsbzhhbldHQ0FpOE1ZeVF3ZmhweERMMTNPa09pQW9QOVlFWnRyUzRJcHo1b2RmN0dCR25wTm5NaE1LckxEYWtQWkVYcDlfbDN1NDk5aEV2bXFpQXdMV2ZMNXQ4MjhZZWJCb0R1WEp2TWtBZjZzakQ5WS1OMFNFMjZCZ0ZFbGVmU0pCS3V2dE5jYTYyWnZfNThaWWhPU01WVjZieDZrLXo5Y9IB2gFBVV95cUxNLVpEZEZvVGVPOTNOaE8yZU56eTUzMXZ5U2g3XzF1MDBjb1FyYnNDZnBiWXI5T19OclVLRjAtc0xaVTRieWxjNVoyRWJaQktnUTNYcDVnLV9ibnhlUWhpczdpZzcyUER4cVVpTFg5RzQzcnQ3RjFJNWUtZjBUdzBhN1djUFlMdzhXZWFnSFVza2YxMjBxZ3MxMTVNVk1VZFpZcHotVkdGOEtXa0F3S3lhQV82bkpQcGVLWDVRS3JKV2lMdzV2N3p4R29iaGk4YjBEUmpCTENEbDFFZw?oc=5",
+      "title": "PM Modi Urges European Firms to Triple Investments in India Over Five Years",
+      "snippet": "PM Modi Urges European Firms to Triple Investments in India Over Five Years DD India",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNUZ1OHR4aUlrWkdnN2lFYUE3aWE3X3NIRVMxQmVoNl9lR0hhSGRyRk1yYk5ZLXhqZzdEQk5iNk9OV0lqTmJCa0ZLY0RQNmI2ZzRndE5sSktKdEt6OERiSGJ3aW5yS0lMaXVsU29pMElyTW1ic1pDZUQ0c1h3SHl4SENoNnotV3I2SWZjMXc1YlFXcFkwLURnNzlMaUdyNHR2XzVRSGRtQUt3dw?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 14:22"
+      "published": "Sat, 19 Dec 2026 09:54"
     },
     {
-      "title": "Central Board of RBI reviews global, domestic economic situation at 626th meet",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTDRkR3h2UTlobFFSUlNSaEt4cDBjdDFEZnpoNmNxd3dscnp6aTlITkwzOGo3VjFqNXYyYmlrTGxKd3J1SG1aVnZQaDRNMElLeFJQUGlramtvMmdiZFVTYkJsdGZnMmdZUlQ2c3ZaYkFjVmM1NnUwRXh3NzlNU2FGOFBxLXpLQ3RGWWx2VlVDMl9Dc1RWRXdnVDByWGJEalVaSHJ1SHp0azhjS21TeE5OVkhYa3NKTGJBZUo3WlNuZk80Q0YyeGR5c09kM2ZUaTRmRTFvdtIB2gFBVV95cUxQQ3BYV3pZaEk3cEJRYzdiNUtsTFkzMEFmY21QZHgwNzc4cjdBdGdaejZYQXc4NmhUSjcyUXpsU3ZPel82c25TUmhGWnZELVdsZjQ3YUZiUW94RHlEQTkzVWxpS25ZQnpKc05ieGtpX1U2MXBVaTVWY2VCLVdJcDhOaWZycGpZSWRIVnZ5MzVvM1ZTMzVhS01SSDVhYlhEWEJvSkZGOHdWczN4cWVCakdfeDFfSnpyV1pjUkRKMFF6V3RIYVRMcm40N3p1c2dvY3VGbUYtS2gzbGJyUQ?oc=5",
+      "title": "Indian economy likely to grow at 7.2 pc in FY28: Report",
+      "snippet": "Indian economy likely to grow at 7.2 pc in FY28: Report bfsi.economictimes.indiatimes.com",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSmVwRFJsYlA0bVZBdDlRMk5makh1cllBZmFuUWlEYllDeExNdjRSSWVWcTZTMEhVU0lJT1FVZmhrZjY1TnpBeXZpaFkwUkJHamZ4b0VUVFhkdUpJcDAtZUVMSjJjdldZT3BELTlfTnhrZXZnZ0tNbUdZYWZYdnkwU0RKY19GejQ4cWJ3MEhVQnFjNDRMWmZLQmhkd1RwNkpXdjNnVVAweWNILVdTTVZsZmJ2Z1dqUdIBuwFBVV95cUxQQ2FLUlh5N2JvYXNvaGZRbVZfTThvYWR3S1JmamtDb3hqQTNiUUM1b2NjN3ZRQTlYb3VhVUtBcWNiN1BMVXN4SVlnMjJJNk5ob0xpUUNjX2lKeFhiS21nZUJsb205aDZxX1h5YVlSNmRRUElPME92OGtIWDQ5ZzQzT2FDeU5pMW1pNWt4Wi1JNWdsYlEtT182MU1QUGRoN2pvc0R6SERuWTRBZXEwZ0tLSVR4RnNQYWRvNHdZ?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 08:55"
+      "published": "Fri, 18 Dec 2026 02:39"
     },
     {
-      "title": "FII DII Data: FIIs Buy \u20b910,393 Crore in 5 Days, Yet Nifty Falls 0.8%",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVnhKMFpFS0R3RXdPQ2kzZmVxTjF4MU1rai1lQnJ1dHZZUjk1WEN6MWhNdS0yN2ptcVdpdUJQQ2tJaHFwV0FGSHFQb2FfVmFQYzNFX1hQTEZFeDRrT2F4WU9Wdk1PalF3eGY5MnFEcHItLWNXRGJhbFB6RW80ZmM3dl96RQ?oc=5",
+      "title": "Tourism to contribute 10pc of India\u2019s GDP by 2047: Shekhawat",
+      "snippet": "Tourism to contribute 10pc of India\u2019s GDP by 2047: Shekhawat ThePrint",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbWIyV2ltU0JSS1M3VGJrNFZ6Y2FQbksxQ0swY2dfLU1Ia2VnWTM2WG84RTV2RnM5QWx4aWp2Zm4yMTFCOWxNaDhOejRYWkNDMEZ3RTJKRnNXS2MzOXVDY2tXWDc2R0RMTjhpMk1KeC13TXdzU0ZzM293VEJtZEtXNS1QbWlkZ2t4c01tUWhUbUFtTnpuYjZqbTJZY9IBoAFBVV95cUxOUEVxQVhkbDVoMDA4dGY4UmxvSGlYeEJlazNpTVZhU1VDUmIzZkpyRWJVQnVoMVNoajFSUWxuWGlTN09SY1NRR0JuU2N6MUVnR0hNV1duUGJuQUFuZVNWbm1YN3BsZFhfZWQyOVZ2SUdIdVlSQ1FaSm9QQldEMkthLXlCaHJ6VFRvb3NOMVNRcENMYkRpLUxHNHRUWU9KZzlF?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 10:12"
+      "published": "Fri, 18 Dec 2026 10:48"
     },
     {
-      "title": "Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared",
-      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRlVEUXRpSElOejFzOW43WTZoX09LME1tZ3pISVhZam9qS1kyM0syWktlSUJKWTNEbW43QUN4NmVZWVQwT0ttNGFNOW1LeUR3QUR6c09qcTZZOGlpZmhxOXpWVGxtRzRfWnBnM3FQaWowdFVOY0ZEX2dXcEtjSnBUemtYWTZibV9sSkgtQW55Ry1ZaTltYVlfOGJ5SnltQ2RtR3FEcDV0MjZBVldJZkJ4U05GdjFBZC04WXZpUV9fcUgzT3l4Z3lfM3RtUDc4QkE4MHplYzhGSm5XeWhsUEEwM1Z1OEFubDBxTkFLNlROLWE1YU90TTBmeFpVTTIxT1h1YmhoTmJNb0VyX2tYd2w40gGUAkFVX3lxTE5HNk9QWkRnakNOV200RVl4b0pzaW9ueWxGMDQtdHFkbFRDN3NyUkdsSDBsZTZtejE3aVR3ZXRGWVdmeDRnQ05QeUQwVS1GQ0g3QVNmZFk1STd5dHhZdE80U2d1S3pKdE1xV2MzcVRYeG5VczhNdjREcGFrSW5sdzBLTUo3WmZvUlg0Z1NEQzJ2MWpaQ1dXZEhqcGRQT2VLZG1uOEJISFVpcVpMaGZBSFBQT1B2QmlTUDF6SWxJMFlZSTMycEdZUWVieHNBREFhWE42WFRQUUl5TEs3UWRWemc3Q3BPSzh4SmotVnZaR19tQXd3OHVJckQxZVZVVG82dkJCcnhVYWJyb2xUTnAxZU1XbmEyag?oc=5",
+      "title": "PM Modi hails historic week of three trade deals, says will take economy to new heights",
+      "snippet": "PM Modi hails historic week of three trade deals, says will take economy to new heights Organiser",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeTJ5Ri1VUnVVdlNJRnVfdjgzTHNTcTJJajNSWFEwMi1WazNuT0tYckl1Y1dZYXRXNFFaS3RHS1ZQaWs1X2d4MTBLek1wX1IzMjF1bjE4djJ1MmdFSHZwanRZcmFvU290a1VobjBTU2h0YnhBUlZSWnRTVmVWYURtcXpueTlIZ0NLc0FpTFVGQjlELXFmRzRQNXdJd2JWVzJTTVlLSURNb0hmcnNvUVAtOV9TOVNpVDBYWC11Nmd4Zm9Lb0hoZWh3VEFQR1YtaGvSAdQBQVVfeXFMT1BrZS1qckdYbTNvRVh0SU1kVDBFV3hTUjRBa2toME0wV2QyX1NxUUMxLTZCLW5uZF8wX0ZTWHI0Yk5MMmFMMmp5ZW9Od0RkZW85SVRZenVaRHRqNHBEVVVjTWNmN01Jc3JNWENtd1B3bF9EcWZRRi1QVGdmdmFSTEktN3hfQWhETkt2ZFU1SGxrRk9uTWluV2NfRDhQSFVKZDJCVnhmRjdLNmdHS2FrN01rc2VVNkR4Sm9mVWlUMUNWbEhjUkIxTFhDb1NHRmVIUHBDd2s?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 10:01"
+      "published": "Sat, 19 Dec 2026 12:33"
     },
     {
-      "title": "RBI Governor Sanjay Malhotra pushes banks to bring more people into formal financial system",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQLUx5ekMxbGtlU0FNQUo0bVZJbWltTWRjOG52UzgxWEhOVlIwRUJJRUxzemZIOGx2cTdxdXdLZmN4WDBzZ2dmTDRST1J4Z2Z4Tkd4RkxqUmZhS0IteF9FM0l4eElheEhyVWV5bFJONm9MTnA2dTBNbHZ3SnNJYWU1TTRHOUdIUXJJczVkeHg1LUVFNzBKcDFBeEZDNjRoZHNXZFVNcXliUE12YzBybmlhRVlnMjRNNGozUGkzU0RTTEhCdXo5OEx1OHBHWkgzWm12amE4WXd2OHZpNkk4MUVkSWxmbEE3Y0FXWjFrY0xsY1lUVzU5b1lVUGRmaG1RajUzQnhLVDNhQ3B5d9IBjwJBVV95cUxPaWRHR0lBS0c5TG4yamkxUldKREEtUm42dExmLTVGMGdlM2xmVUQ2Nnp4ZjFWLU1BeFA3ckpoVF9KTHN3SnFTd2lYRTVSVDB6SmgxNlZiWEsxekhYMEdGc21tdElYc004RUw1a0ZGVnVvWXZYSEhSQnNPc05CSWZzMzRJT1VLNkh2YzVvQ2I1X2NENk5tMlI3cGNBSkJqU0JNN0d3OV94VVZCdjlVWVNFU1A4b3pZN0RLR1dFSGN6SGhFU1hXRXNrdFVQSjRlV3hUNGJNS2djWV85cjhSTEI4Y2JRZ0xyVkhVVWo4aXk1OVZYSml5TFZZMlVYczBVa2xRZncyMFcyd0xRX2JlVm9Z?oc=5",
+      "title": "8th Pay Commission may hike salaries by 10-20%: 48.5 lakh central govt employees, 68.7 lakh pensioners to b...",
+      "snippet": "8th Pay Commission may hike salaries by 10-20%: 48.5 lakh central govt employees, 68.7 lakh pensioners to b... Bhaskar English",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQUNLY3FNVG5ZUTQycnR4Z2JqT1dPOGdwRjZwakFEakp3OTVLSWJGRDR4ZFFaYmhLTnZYb0tzbTVYOUxOb2FNUWJvQjFlMGJyc3RudE1qWWphS0dwWUtsWWV1eFdQZUdXWk9CN1pQMHR2TF81dkd0VDFHYy13alBMaE82SHZoOVY2RXBrN3lnWlpYQ0p2elZtWHM1TmFCYktobWFLb1NEc2dwd9IBrwFBVV95cUxNWXpnS1oxZXlhMXdYZVlHdkRBNEItU3JpaUNwS0dFZDczNjNZb1FRdEt2U25Cc1VnaUZ5UG5JdmZkVFA1RXpCN0NLSTNlMDJDMEQ3Y3B0QkI2UUpUX1ZNNU10elF3LWprckVHckFPRG1QT281U3RDOTBFMEI3QnF5MUw1WEtLN0tsWGh6anJKa1B2bE4tWHVGNGEyYXJpLXFlZGpmcHN2N2FnaUYwYlgw?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 13:58"
+      "published": "Sat, 19 Dec 2026 06:16"
     },
     {
-      "title": "Battery Smart files DRHP with SEBI for \u20b91,650 Crore IPO",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjJiTDJwSkNmNkV0MUZYemZUZkxqS1pOZ1F6VTB6R1VodlVlTmozV0dVT3ZJUHlhZUJIaWdZZmpueWFTU2JpckZlSTBWXzdoLVB2QnVCU2Jaa29YTWRUYWczbm1henZITFdMRS10RmVUbS0zMVo2dkhuT3BhblBDSXlOeHNuYnFzT1BUNmlVUGlybWtYZXhsU3lSOVk0Q2NLMzNBemluR3pHUm56TmRCMQ?oc=5",
+      "title": "India Economy 2026: Strong Growth Meets Inflation and Tariff Risks",
+      "snippet": "India Economy 2026: Strong Growth Meets Inflation and Tariff Risks Industry Odisha",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUmdoUmprX0xaYTdSLVpnTFczNEh2Q0pkanNjMXdqbEgtWHhiUXZwS0tQcmlLTDd0Y2xzdURmVTZ0bjNPcWp4eWRQVWVXUWRZRGFVOHRhNVhfNV9yUFhCQkdYekxKZ083dHR4bnFFMUlnUWRaRzNHMmFuei1XOFFVWjNWUWttdXkwaVE5Vml3RElCaTlybW1fVm5OVFZqbzRkSjI2VQ?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 13:35"
+      "published": "Sat, 19 Dec 2026 00:00"
     },
     {
-      "title": "Falling energy prices, reversal in global rate hikes could limit further RBI rate hikes: ICICI Bank",
-      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOSW80bjlid0hFWjk5QkZWcXpWZTd4S3hYUHJuQ1d1LVY1aTUxdEFISzV6YkNTRlBlZktmUjNneXhPM24yY1NKeEd2aWlQdWx4cGExaTRJYi1tWFhkcTFndWtCZFFCOVhxNkQtbXdlY3BmTGRnSm5OSkdUa0VLbTBwNTgwUHNNeFhud0stRnpvM25OanE4MDBlWTYwRDR4UXYycGNTLWNMS1piSFpZeEVaTWlnVWNJX3RVZjl1T2pTdi1FUW42S0lRdmMzVHA0aG15b2dGWXU0THZsSExrSkJKNGx0aw?oc=5",
+      "title": "Manufacturing Momentum:Building a Self-Reliant India",
+      "snippet": "Manufacturing Momentum:Building a Self-Reliant India Press Information Bureau",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBvRmtvLV9MbC1nX2RudWdiZ2xQUnpCRmtTTU0xNkF2eV96Zi1kUUhkVjlrMWNGUkVKZzZXRUdEQjN0eGZRS3AxSm1BWC0tbnVHOXU2LUJDNlR1eDVpY1B0N09Ga01xUG9XSzVRejNpOHRvREdBS3c?oc=5",
       "source": "Google News India Markets",
       "category": "Markets",
-      "published": "Sat, 19 Dec 2026 10:02"
+      "published": "Thu, 17 Dec 2026 17:27"
+    },
+    {
+      "title": "Market Minute: India will have strong growth in 2027",
+      "snippet": "Market Minute: India will have strong growth in 2027 The Real Economy Blog",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdEY4RUgwTEpwRTB1M0RaRmtlRElxb1lmakdjNjRCQ2xYRjJQSXNyeGxmRnhlMjI3Z1VyaHV4WXFZMUdyU0Y5N1pYMWlhc3B6ZHAxdzFMZXpxNVhBX1loUVM3LThKTml6aWV5UjMzal9VUHN6Yl90T2FWLURNWHdia3l4RmxJWl9lSVE?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Fri, 18 Dec 2026 11:00"
     },
     {
       "title": "Tech Mahindra beats Wipro market capitalisation, but IT stock wins on returns, revenue and profit? Check comparison",
+      "snippet": "Tech Mahindra overtook Wipro in market capitalisation, closing at \u20b91.88 lakh crore against Wipro\u2019s \u20b91.85 lakh crore. Tech Mahindra shares have outperformed over the past year, while the companies reported contrasting lat",
       "link": "https://www.livemint.com/market/stock-market-news/tech-mahindra-beats-wipro-market-capitalisation-but-it-stock-wins-on-returns-revenue-and-profit-check-comparison-11797683875380.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1490,6 +1636,7 @@
     },
     {
       "title": "Stock market holiday next week: Nifty, Sensex to remain closed on Christmas Day, Dec 25 \u2013 Check MCX holiday schedule",
+      "snippet": "Indian stock exchanges and MCX will be closed on Friday, December 25, 2026, for Christmas. The holiday affects equity, derivatives, currency and other market segments, while MCX will suspend both sessions.",
       "link": "https://www.livemint.com/market/stock-market-news/stock-market-holiday-next-week-nifty-sensex-to-remain-closed-on-christmas-day-dec-25-check-mcx-holiday-schedule-11797686760609.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1497,6 +1644,7 @@
     },
     {
       "title": "Nifty stuck in 700-point range for 17 sessions: Breakout or breakdown next? Sudeep Shah decodes chart, levels to watch",
+      "snippet": "Nifty prediction: Since the last 17 trading sessions, the benchmark Nifty index has been oscillating within a broader range of nearly 700 points. Sudeep Shah said that 26,100-26,150 zone remains immediate resistance for ",
       "link": "https://www.livemint.com/market/stock-market-news/nifty-stuck-in-700-point-range-for-17-sessions-breakout-or-breakdown-next-sudeep-shah-decodes-chart-levels-to-watch-11797684736967.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1504,6 +1652,7 @@
     },
     {
       "title": "RIL shareholding: Did you know Mukesh Ambani, Nita Ambani, children own just 0.12% stake each in Reliance Industries?",
+      "snippet": "RIL shareholding pattern shows that chairman Mukesh Ambani, his wife Nita Ambani and their three children individually own just 1.61 crore, representing 0.12% stake, each in the company. Reliance Industries is the countr",
       "link": "https://www.livemint.com/market/stock-market-news/ril-shareholding-did-you-know-mukesh-ambani-nita-ambani-children-own-just-0-12-stake-each-in-reliance-industries-11797682688793.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1511,6 +1660,7 @@
     },
     {
       "title": "Gold's biggest plot twist of 2026: Sharp rally, brutal crash and 3 lessons on momentum, volatility, geopolitics",
+      "snippet": "Gold\u2019s 2026 rally turned into a sharp reversal, leaving prices nearly 6% lower for the year after a roughly 30% fall from their January peak.&nbsp;",
       "link": "https://www.livemint.com/market/commodities/golds-biggest-plot-twist-of-2026-sharp-rally-brutal-crash-and-3-lessons-on-momentum-volatility-geopolitics-11797679430323.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1518,6 +1668,7 @@
     },
     {
       "title": "Can Nifty 50 climb to new peak amid Santa Claus rally 2026 buzz in Indian stock market? Top 3 factor, 10 stocks to watch",
+      "snippet": "Nifty 50 index is in 25,450 to 25,900 band. Breaking above 25,900 on a decisive basis may open the window for the key index to climb to a new peak in the near term, say experts",
       "link": "https://www.livemint.com/market/stock-market-news/can-nifty-50-climb-to-new-peak-amid-santa-claus-rally-2026-buzz-in-indian-stock-market-top-3-factor-10-stocks-to-watch-11797673783558.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1525,6 +1676,7 @@
     },
     {
       "title": "Patanjali Foods buyback shock:  \u20b9965-crore share repurchase put on hold",
+      "snippet": "Patanjali Foods has paused its proposed \u20b9965-crore share buyback and will reconsider its terms after its stock fell about 44% in 2026. The board said market volatility and minimum spending requirements could make the ori",
       "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1532,6 +1684,7 @@
     },
     {
       "title": "US stock market: Micron Technology dividend explained",
+      "snippet": "Micron Technology reported strong Q1FY27 results, with revenue rising to $63.61 billion and adjusted earnings per share of $39.93, but its weaker sales outlook sent shares down 6.22%. &nbsp;The US chipmaker firm has also",
       "link": "https://www.livemint.com/market/stock-market-news/us-stock-market-micron-technology-dividend-explained-check-amount-record-date-payment-date-eligibility-11797675030407.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1539,6 +1692,7 @@
     },
     {
       "title": "Greed and Fear: Don't fight the Fed! Jefferies' Chris Wood flags a big Wall Street trap that could hit stocks in 2027",
+      "snippet": "Jefferies strategist Christopher Wood warns investors not to count on a Federal Reserve rescue if markets fall in 2027. Fed Chair Kevin Warsh may keep rates higher to tackle persistent inflation, despite weakening stocks",
       "link": "https://www.livemint.com/market/stock-market-news/greed-and-fear-dont-fight-the-fed-jefferies-chris-wood-flags-a-big-wall-street-trap-that-could-hit-stocks-in-2027-11797670487129.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1546,6 +1700,7 @@
     },
     {
       "title": "Indian Oil dividend announcement next week: Check PSU stock dividend yield, past payout-record date trends, stock return",
+      "snippet": "Indian Oil\u2019s board is scheduled to consider an interim dividend for FY27 and announce a record date. The company paid \u20b93.25 per share over the past year, representing a 2.24% annual yield at the cited share price.&nbsp;",
       "link": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-announcement-next-week-check-psu-stock-dividend-yield-past-payout-record-date-trends-stock-return-11797669511382.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1553,6 +1708,7 @@
     },
     {
       "title": "ECB raises rates to 2.75%, signals another increase in March if inflation fears mount: What could trigger another hike?",
+      "snippet": "The ECB raised its benchmark deposit rate by 25 basis points to 2.75% and signalled another increase could follow in March 2027 if inflation pressures persist.&nbsp;",
       "link": "https://www.livemint.com/economy/ecb-raises-rates-to-2-75-signals-another-increase-in-march-if-inflation-fears-mount-what-could-trigger-another-hike-11797659377943.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1560,6 +1716,7 @@
     },
     {
       "title": "Eye on youth, Centre may double internship scheme outlay to over  \u20b910,000 crore",
+      "snippet": "Employability remains a challenge in India, where millions hold degrees and yet industry leaders frequently cite a shortage of skilled workers.",
       "link": "https://www.livemint.com/economy/union-budget-fy28-internship-scheme-jobs-scheme-india-employment-scheme-11797590952341.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1567,6 +1724,7 @@
     },
     {
       "title": "RBI minutes show governor Malhotra made strongest case for sharper rate hike",
+      "snippet": "RBI governor Sanjay Malhotra said that the changing balance between growth and inflation warranted not merely continuing the tightening initiated in the previous policy meeting but stepping it up.",
       "link": "https://www.livemint.com/economy/rbi-minutes-show-governor-malhotra-made-strongest-case-for-sharper-rate-hike-monetary-policy-committee-mpc-11797598155451.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1574,6 +1732,7 @@
     },
     {
       "title": "India to have lower tariffs than peers in US market at all times: Goyal",
+      "snippet": "Goyal also said the plan to buy American products worth $500 billion over the next five years, including energy, aircraft and aircraft engines and data centre goods, is an \u2018intention, and not a legally binding commitment",
       "link": "https://www.livemint.com/economy/india-to-have-lower-duty-access-to-us-market-than-peers-at-all-times-goyal-11797602922459.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1581,6 +1740,7 @@
     },
     {
       "title": "BOJ raises rates to 30-year high, third hike this year: Why Japan is struggling to control inflation",
+      "snippet": "The Bank of Japan raised its benchmark rate by 25 basis points to 1.5%, the highest in three decades, citing persistent inflation and a weak yen. The central bank signaled further hikes may follow as it gradually withdra",
       "link": "https://www.livemint.com/economy/boj-raises-rates-to-30-year-high-third-hike-this-year-why-japan-is-struggling-to-control-inflation-11797565505221.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1588,6 +1748,7 @@
     },
     {
       "title": "Ocean trade sights calmer waters as war worries ease",
+      "snippet": "Easing tensions in West Asia have brought shipping insurance premiums down to a fifth of their wartime peak. While freight rates remain elevated, hopes of cheaper shipping in 2027 offer relief to India\u2019s trade, with 95% ",
       "link": "https://www.livemint.com/economy/shipping-insurance-sea-trade-container-freight-premiums-indian-traders-11797506397056.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1595,6 +1756,7 @@
     },
     {
       "title": "India, EU trade deal signed: Key highlights, benefits and how tariffs would change after $25 trillion partnership",
+      "snippet": "Union minister Piyush Goyal called the India-EU trade deal \u201cthe 'Mother of All Trade Deals', forging a new economic bridge between two global powerhouses.\u201d Here's a look at how the landmark trade deal is set to transform",
       "link": "https://www.livemint.com/economy/india-eu-trade-deal-signed-key-highlights-benefits-and-how-tariffs-would-change-after-25-trillion-partnership-11797472380823.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1602,6 +1764,7 @@
     },
     {
       "title": "India seals 3 trade pacts with Canada, US, EU in 6 days, covering 50% of global GDP; eyes $30 trillion economy by 2047",
+      "snippet": "India has concluded three major trade pacts with Canada, the US and EU in six days, connecting 30 nations representing 50% of global GDP. Commerce Minister Piyush Goyal said India aims to become a $30 trillion economy by",
       "link": "https://www.livemint.com/economy/india-seals-3-trade-pacts-with-canada-us-eu-in-6-days-covering-50-of-global-gdp-eyes-30-trillion-economy-by-2047-11797471386650.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1609,6 +1772,7 @@
     },
     {
       "title": "Do India\u2019s biggest cities offer the best job conditions?",
+      "snippet": "Bigger cities are often expected to offer more job opportunities and higher earnings. But data from 46 million-plus-population cities shows bright spots can be found beyond Tier-I cities as well.",
       "link": "https://www.livemint.com/economy/india-unemployment-rate-mumbai-bengaluru-delhi-ncr-job-market-11797397972409.html",
       "source": "Livemint Economy",
       "category": "Macro",
@@ -1616,54 +1780,60 @@
     },
     {
       "title": "US bond market is flashing a weaker recession warning: Should the global economy be concerned? | Explained",
+      "snippet": "The US Treasury yield curve has flattened sharply, reviving concerns about a possible economic slowdown. However, questions over its predictive reliability, changing market dynamics and resilient economic indicators sugg",
       "link": "https://www.livemint.com/economy/us-bond-market-is-flashing-a-weaker-recession-warning-should-the-global-economy-be-concerned-explained-11797435710923.html",
       "source": "Livemint Economy",
       "category": "Macro",
       "published": "Wed, 16 Dec 2026 22:24"
-    },
-    {
-      "title": "Nifty stuck in 25,000-26,100 range; consolidation may likely continue",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/nifty-stuck-in-25000-26100-range-consolidation-may-likely-continue/articleshow/136873341.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 15:17"
     }
   ],
   "insights": {
-    "headline": "Selective Stock Picking Flourishes Amid Rangebound Nifty Consolidation",
-    "summary": "Nifty 50 closed up 0.27 percent at 25,728.55 while market breadth showed 45 advances against 27 declines, with FIIs buying \u20b910,393 crore over five days despite index headwinds. Global risk assets advanced strongly as the S&P 500 rose 1.46 percent and India VIX dropped 5.44 percent to 13.39.",
-    "bullets": [
-      "Price vs Breadth & Flows: Nifty 50 gained 0.27 percent with a health score of 64 in a rotational regime, supported by 76.4 percent of stocks above their 50dma despite being rangebound for 17 sessions.",
-      "Sectoral Rotation: Pharma and Bank sectors lead with relative strength ratios of 106.05 and 100.27 respectively, while Realty and Infra lag with RS ratios of 97.95 and 98.74.",
-      "Risk & Playbook Ahead: Key watch includes upcoming BOJ policy rate decisions on December 18 and Brent crude holding at 90.02 USD."
-    ],
+    "stance": "Selective Rotation",
+    "headline": "Selective Rotation Dominates as Pharma Surges and Crude Tests $90",
+    "summary": "While Nifty consolidates just below its 20 DMA of 25793.6, robust underlying medium-term breadth with 71.4% of stocks above their 50 DMA protects the 25349.7 support floor. A declining India VIX at 13.39 contrasts sharply with rising Brent Crude at $90.02, reinforcing a selective stock-picker's tape rather than index-level beta chasing.",
+    "hidden_signal": "A sharp -28.5% breadth spread exists between stocks above 20 DMA (42.9%) and 50 DMA (71.4%), revealing tactical momentum exhaustion beneath the surface even as India VIX dropped -9.83% this week to 13.39 against a 6.19% spike in Brent Crude.",
+    "playbook": {
+      "overweight": [
+        "Pharma & Healthcare \u2014 leading the RS quadrant (RS Ratio 106.05, RS Mom 10.2) with decisive 52-week breakouts in SUNPHARMA (\u20b92170.8) and CIPLA (\u20b91589.5)",
+        "FMCG \u2014 maintaining resilient quadrant leadership (RS Ratio 100.17) offering low-beta safety and domestic consumption support"
+      ],
+      "avoid": [
+        "Metals & Realty \u2014 severe deterioration in relative momentum with Metals lagging at RS Mom -6.63 and Realty at -0.77"
+      ],
+      "key_levels": "Support: 25349.7, 50 DMA: 24504.0, Resistance: 26150.6, RSI: 57.2",
+      "biggest_risk": "Brent Crude sustaining above $90.02 alongside US 10Y Yields at 4.98%, risking imported inflation and capping valuation multiples."
+    },
     "news_highlights": [
       {
         "tag": "Policy",
-        "title": "Kotak Mahindra Bank Secures RBI Approval for IndusInd Bank Stake",
-        "why_it_matters": "Allows Kotak Mahindra Bank to acquire up to a 9.99 percent stake within one year, driving consolidation plays in the banking sector.",
-        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWU82TXo0dnEyYUdIRkJQbmhUWU1aazdBYWU0ZFJ5V1hrU3JONUlUdnpjMlZ0Yk12TFBTeEg2X0pTTGVlUXM4QVZwWjRfdjNlaWxhR0VjX3FONUkyN3pIZWs5RHVLWmxzOFFNTGF0RUJIUldSOHBCVmZlWXUweDVXc2lWQzBpOXlWc3U5S05IVEs0RlNsYzdZeVBtaDRTdDIwRzVOek5OeVJnY0pyd2FkTVRIYndFWHRjdEFtN0dpbkFFX01KRkdOMkhVTjdVZjdnRFNBLWFIVU9SdG1k?oc=5"
+        "impact": "Bullish",
+        "title": "Eighth Pay Commission Salary Hike Proposals To Boost Domestic Consumption",
+        "why_it_matters": "A potential 10-20% salary increase across 1.17 Cr government employees and pensioners would inject durable purchasing power into auto and consumer staple sectors.",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQUNLY3FNVG5ZUTQycnR4Z2JqT1dPOGdwRjZwakFEakp3OTVLSWJGRDR4ZFFaYmhLTnZYb0tzbTVYOUxOb2FNUWJvQjFlMGJyc3RudE1qWWphS0dwWUtsWWV1eFdQZUdXWk9CN1pQMHR2TF81dkd0VDFHYy13alBMaE82SHZoOVY2RXBrN3lnWlpYQ0p2elZtWHM1TmFCYktobWFLb1NEc2dwd9IBrwFBVV95cUxNWXpnS1oxZXlhMXdYZVlHdkRBNEItU3JpaUNwS0dFZDczNjNZb1FRdEt2U25Cc1VnaUZ5UG5JdmZkVFA1RXpCN0NLSTNlMDJDMEQ3Y3B0QkI2UUpUX1ZNNU10elF3LWprckVHckFPRG1QT281U3RDOTBFMEI3QnF5MUw1WEtLN0tsWGh6anJKa1B2bE4tWHVGNGEyYXJpLXFlZGpmcHN2N2FnaUYwYlgw?oc=5"
       },
       {
         "tag": "Markets",
-        "title": "FIIs Buy \u20b910,393 Crore in Five Days Even as Nifty Dips",
-        "why_it_matters": "Highlights strong institutional accumulation beneath the surface despite a minor 0.8 percent weekly decline in the benchmark index.",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVnhKMFpFS0R3RXdPQ2kzZmVxTjF4MU1rai1lQnJ1dHZZUjk1WEN6MWhNdS0yN2ptcVdpdUJQQ2tJaHFwV0FGSHFQb2FfVmFQYzNFX1hQTEZFeDRrT2F4WU9Wdk1PalF3eGY5MnFEcHItLWNXRGJhbFB6RW80ZmM3dl96RQ?oc=5"
+        "impact": "Watch",
+        "title": "Indian Exchanges Scheduled Closed For Christmas Holiday On December 25",
+        "why_it_matters": "A truncated trading week ahead will compress trading volumes and heighten weekly options expiry volatility around key technical pivots.",
+        "link": "https://www.livemint.com/market/stock-market-news/stock-market-holiday-next-week-nifty-sensex-to-remain-closed-on-christmas-day-dec-25-check-mcx-holiday-schedule-11797686760609.html"
       },
       {
-        "tag": "Policy",
-        "title": "RBI Governor Demands Firm Response to Inflation Amid Rate Hike",
-        "why_it_matters": "MPC minutes revealing a 5-1 vote for a 50-bps hike underscore continued monetary tightness impacting lending and fixed deposit rates.",
-        "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSWh2c2E1U3N5ZXpfc3VIUVhyNkxZRC0za1RXSGw3YnBIZWpwbTllTndac3NWN0FiQ1g4X2lUc2RhVG56RGZHR0owaksxLVZlaF9GYkw1ejl6YUtlVXN4ak5PSUlyd3pmN0RGZUNmYWJzblFxZllSX3AzcUU5SDc4SUhWUW5jV29JLV9UbnJwODYzY0tFRUhjZ19sNUp2c1BnZ211WXZtU0tmenNVbXF4WTlkdVAtNkpwZXFKM29VeUlEb2lUUlVwTGVTeVRTSW9adFRiY2Jtdmk3UjBCLUdrcWdsVG1yYU9HSndZUzQ3eXdfZjdlaEpxOGJtVW3SAYMCQVVfeXFMUHFBcUE5ZWdUbFpzY2pCRjVfQjhPUm1iaGRTVWU2MG5TWFFOYXhFVFdSa0djTGxyTkx1TmUyNE0wN1Jwb3dnXzBOSTZHWW5MMmJ1N0llSkN4LUx6TjdWYXlEZ243UnBxeHhUNk1TRzZFcFQ3X2pfY0FFdDQzbFBoQ3B4UGJmUkpaOW9jVTNTb3d0Vy1id1VGZ2tmWHktcXFzbnBYV05UZ3doX1QxYk1nd0swVWZETVp6ZkJQQ1QwLW9nd1RvMkJNSi1ZZmVrT1h3dHp4Tjg1QTItTGttdEJCYkwyUVJiY2hwQWVtR25PdEU2R2FuQ25TYVNGdjRFZ181M19fNA?oc=5"
+        "tag": "Macro",
+        "impact": "Bullish",
+        "title": "Historic Week Of Three Trade Deals Enhances Indian Export Potential",
+        "why_it_matters": "Closing multiple international trade pacts strengthens structural foreign direct investment and broadens long-term global market access for domestic manufacturing.",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeTJ5Ri1VUnVVdlNJRnVfdjgzTHNTcTJJajNSWFEwMi1WazNuT0tYckl1Y1dZYXRXNFFaS3RHS1ZQaWs1X2d4MTBLek1wX1IzMjF1bjE4djJ1MmdFSHZwanRZcmFvU290a1VobjBTU2h0YnhBUlZSWnRTVmVWYURtcXpueTlIZ0NLc0FpTFVGQjlELXFmRzRQNXdJd2JWVzJTTVlLSURNb0hmcnNvUVAtOV9TOVNpVDBYWC11Nmd4Zm9Lb0hoZWh3VEFQR1YtaGvSAdQBQVVfeXFMT1BrZS1qckdYbTNvRVh0SU1kVDBFV3hTUjRBa2toME0wV2QyX1NxUUMxLTZCLW5uZF8wX0ZTWHI0Yk5MMmFMMmp5ZW9Od0RkZW85SVRZenVaRHRqNHBEVVVjTWNmN01Jc3JNWENtd1B3bF9EcWZRRi1QVGdmdmFSTEktN3hfQWhETkt2ZFU1SGxrRk9uTWluV2NfRDhQSFVKZDJCVnhmRjdLNmdHS2FrN01rc2VVNkR4Sm9mVWlUMUNWbEhjUkIxTFhDb1NHRmVIUHBDd2s?oc=5"
       },
       {
-        "tag": "Earnings",
-        "title": "Battery Smart Files DRHP with SEBI for \u20b91,650 Crore IPO",
-        "why_it_matters": "Demonstrates sustained primary market activity and investor appetite for green energy and EV infrastructure plays.",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjJiTDJwSkNmNkV0MUZYemZUZkxqS1pOZ1F6VTB6R1VodlVlTmozV0dVT3ZJUHlhZUJIaWdZZmpueWFTU2JpckZlSTBWXzdoLVB2QnVCU2Jaa29YTWRUYWczbm1henZITFdMRS10RmVUbS0zMVo2dkhuT3BhblBDSXlOeHNuYnFzT1BUNmlVUGlybWtYZXhsU3lSOVk0Q2NLMzNBemluR3pHUm56TmRCMQ?oc=5"
+        "tag": "Markets",
+        "impact": "Watch",
+        "title": "Nifty Consolidates Within Defined Range As Key Levels Face Critical Test",
+        "why_it_matters": "Index trajectory hinges on a decisive resolution outside the 25349.7 support and 26150.6 resistance boundaries before directional institutional leverage re-engages.",
+        "link": "https://www.livemint.com/market/stock-market-news/nifty-stuck-in-700-point-range-for-17-sessions-breakout-or-breakdown-next-sudeep-shah-decodes-chart-levels-to-watch-11797684736967.html"
       }
     ],
     "ai_powered": true,
-    "model": "gemini-3.5-flash-lite"
+    "model": "gemini-3.8-flash"
   }
 }
