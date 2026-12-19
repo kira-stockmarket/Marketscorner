@@ -13,7 +13,7 @@
       --text: #1d1d1f;
       --muted: #6e6e73;
       --border: rgba(0, 0, 0, 0.08);
-      --glass: rgba(245, 245, 247, 0.8);
+      --glass: rgba(245, 245, 247, 0.82);
       --accent: #0071e3;
       --green: #16a34a;
       --green-bg: rgba(22, 163, 74, 0.12);
@@ -51,7 +51,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Sticky Frosted Navigation */
     header {
       position: sticky; top: 0; z-index: 100;
       backdrop-filter: saturate(180%) blur(24px);
@@ -84,7 +83,6 @@
       display: grid; place-items: center;
     }
 
-    /* Ticker Strip */
     .tape {
       border-bottom: 1px solid var(--border); background: var(--surface);
       overflow-x: auto; scrollbar-width: none;
@@ -98,7 +96,6 @@
     .tape-name { color: var(--muted); font-weight: 500; font-size: 12px; }
     .tape-val { font-weight: 600; }
 
-    /* Bento Grid */
     main { max-width: 1340px; margin: 28px auto 72px; padding: 0 24px; display: grid; gap: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -107,20 +104,24 @@
     .eyebrow {
       font-size: 11px; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
-    /* Hero Executive Brief */
     .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 20px; }
     @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
     .hero-card {
       background: radial-gradient(circle at top right, rgba(41, 151, 255, 0.14), transparent 55%), var(--surface);
     }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .regime-badge {
       display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;
       padding: 5px 13px; border-radius: 999px; background: rgba(41, 151, 255, 0.15); color: var(--accent);
-      margin-bottom: 14px;
     }
+    .ai-pill {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .ai-pill.active { color: var(--green); border-color: rgba(48, 209, 88, 0.35); background: var(--green-bg); }
     .hero-card h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; margin-bottom: 10px; }
     .hero-sub { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
     .brief-list { list-style: none; display: grid; gap: 11px; }
@@ -130,7 +131,6 @@
       border-radius: 50%; background: var(--accent);
     }
 
-    /* Health Ring Card */
     .ring-wrap { display: flex; align-items: center; gap: 22px; margin: 10px 0 18px; }
     .ring-svg { width: 112px; height: 112px; transform: rotate(-90deg); flex-shrink: 0; }
     .ring-bg { fill: none; stroke: var(--border); stroke-width: 10; }
@@ -142,33 +142,40 @@
     .bar-track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.6s ease; }
 
-    /* Charts & Two-Col Layouts */
+    .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+    .highlight-card {
+      text-decoration: none; color: inherit; padding: 18px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .highlight-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .highlight-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .highlight-title { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .highlight-why { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
     .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
     .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 980px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
     #nifty-chart, #flow-chart { width: 100%; height: 290px; }
 
-    /* Pills & Badges */
     .chg { font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; display: inline-block; }
     .up { color: var(--green); background: var(--green-bg); }
     .down { color: var(--red); background: var(--red-bg); }
     .warn { color: var(--amber); background: var(--amber-bg); }
     .q-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
 
-    /* Sector Quadrant Pills */
     .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .quad-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .quad-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
     .quad-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { font-size: 12px; padding: 3px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-weight: 500; }
 
-    /* Tables */
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 8px 6px; border-bottom: 1px solid var(--border); }
     td { padding: 11px 6px; border-bottom: 1px solid var(--border); }
     tr:last-child td { border-bottom: none; }
 
-    /* Events & News */
     .event-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .event-row:last-child { border-bottom: none; }
     .news-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -214,10 +221,13 @@
   <div class="tape"><div class="tape-inner" id="macro-tape"></div></div>
 
   <main>
-    <!-- Row 1: Executive Brief + Market Health Gauge -->
+    <!-- Row 1: AI Executive Brief + Market Health Gauge -->
     <section class="hero-grid">
       <div class="card hero-card">
-        <div class="regime-badge" id="regime-pill">Market Regime</div>
+        <div class="hero-top">
+          <div class="regime-badge" id="regime-pill">Market Regime</div>
+          <div class="ai-pill" id="ai-status-badge">Checking AI engine…</div>
+        </div>
         <h1 id="insight-headline">Loading Market Intelligence…</h1>
         <p class="hero-sub" id="insight-summary"></p>
         <ul class="brief-list" id="insight-bullets"></ul>
@@ -240,7 +250,16 @@
       </div>
     </section>
 
-    <!-- Row 2: Nifty 50 Interactive Chart + Institutional FII/DII Flows -->
+    <!-- Row 2: Top News Highlights (AI Distilled) -->
+    <section class="card">
+      <div class="eyebrow">
+        <span>Top News Highlights · Key Market Drivers</span>
+        <span style="color:var(--accent)">Distilled Signal</span>
+      </div>
+      <div class="highlights-grid" id="highlights-grid"></div>
+    </section>
+
+    <!-- Row 3: Nifty 50 Interactive Chart + Institutional FII/DII Flows -->
     <section class="grid-2">
       <div class="card">
         <div class="eyebrow">
@@ -257,7 +276,7 @@
       </div>
     </section>
 
-    <!-- Row 3: 4-Quadrant Sector Rotation + Macro Performance -->
+    <!-- Row 4: 4-Quadrant Sector Rotation + Macro Performance -->
     <section class="grid-equal">
       <div class="card">
         <div class="eyebrow"><span>Sectoral Relative Rotation (vs Nifty 50)</span><span>RS Momentum</span></div>
@@ -277,7 +296,7 @@
       </div>
     </section>
 
-    <!-- Row 4: Major Catalysts + IPO Desk -->
+    <!-- Row 5: Major Catalysts + IPO Desk -->
     <section class="grid-equal">
       <div class="card">
         <div class="eyebrow"><span>Catalyst Radar · India & Global High-Impact</span><span>Auto-Synced</span></div>
@@ -293,7 +312,7 @@
       </div>
     </section>
 
-    <!-- Row 5: Filterable Signal Newsroom -->
+    <!-- Row 6: Filterable Signal Newsroom -->
     <section class="card">
       <div class="eyebrow"><span>Signal-Only Newsroom (Clickbait Filtered)</span><span id="news-count">0 stories</span></div>
       <div class="news-bar">
@@ -314,6 +333,7 @@
     let currentCategory = 'ALL';
     let niftyChart = null, flowChart = null;
 
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const fmtPct = (v) => `<span class="chg ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%</span>`;
     const quadClass = (q) => q === 'Leading' ? 'up' : q === 'Lagging' ? 'down' : 'warn';
 
@@ -330,15 +350,15 @@
       const textCol = isDark ? '#8e8e93' : '#6e6e73';
       const gridCol = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
 
-      // 1. Nifty 50 + 50 DMA Chart
       const nEl = document.getElementById('nifty-chart');
       nEl.innerHTML = '';
       niftyChart = LightweightCharts.createChart(nEl, {
+        width: nEl.clientWidth,
+        height: 290,
         layout: { background: { color: 'transparent' }, textColor: textCol },
         grid: { vertLines: { color: gridCol }, horzLines: { color: gridCol } },
         rightPriceScale: { borderVisible: false },
         timeScale: { borderVisible: false },
-        height: 290,
       });
       const area = niftyChart.addAreaSeries({
         lineColor: isDark ? '#2997ff' : '#0071e3',
@@ -346,28 +366,28 @@
         bottomColor: 'rgba(41,151,255,0.0)',
         lineWidth: 2,
       });
-      area.setData(d.charts.nifty || []);
+      area.setData(d.charts?.nifty || []);
 
       const dma = niftyChart.addLineSeries({ color: '#ffd60a', lineWidth: 1.5, lineStyle: 2 });
-      dma.setData(d.charts.dma50 || []);
+      dma.setData(d.charts?.dma50 || []);
       niftyChart.timeScale().fitContent();
 
-      // 2. FII / DII Net Flow Histogram
       const fEl = document.getElementById('flow-chart');
       fEl.innerHTML = '';
       const validFlows = (d.history || []).filter(h => h.fii_net !== null && h.fii_net !== undefined);
       if (!validFlows.length) {
-        fEl.innerHTML = `<div style="height:220px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:16px">
-          Deploy the free Cloudflare Worker relay and add <code>NSE_RELAY_URL</code> in GitHub Secrets to unlock daily FII/DII cash flow charts.
+        fEl.innerHTML = `<div style="height:210px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:16px">
+          FII/DII daily bars will populate automatically once NSE_RELAY_URL returns provisional flows.
         </div>`;
         return;
       }
       flowChart = LightweightCharts.createChart(fEl, {
+        width: fEl.clientWidth,
+        height: 210,
         layout: { background: { color: 'transparent' }, textColor: textCol },
         grid: { vertLines: { visible: false }, horzLines: { color: gridCol } },
         rightPriceScale: { borderVisible: false },
         timeScale: { borderVisible: false },
-        height: 210,
       });
       const hist = flowChart.addHistogramSeries({ priceFormat: { type: 'volume' } });
       hist.setData(validFlows.map(h => ({
@@ -377,6 +397,11 @@
       })));
       flowChart.timeScale().fitContent();
     }
+
+    window.addEventListener('resize', () => {
+      if (niftyChart) niftyChart.applyOptions({ width: document.getElementById('nifty-chart').clientWidth });
+      if (flowChart) flowChart.applyOptions({ width: document.getElementById('flow-chart').clientWidth });
+    });
 
     function filterNews(cat, btn) {
       currentCategory = cat;
@@ -394,9 +419,9 @@
       );
       document.getElementById('news-count').textContent = `${filtered.length} stories`;
       document.getElementById('news-grid').innerHTML = filtered.map(n => `
-        <a class="news-card" href="${n.link}" target="_blank" rel="noopener">
-          <div class="news-meta">${n.category} · ${n.source}</div>
-          <div class="news-title">${n.title}</div>
+        <a class="news-card" href="${esc(n.link)}" target="_blank" rel="noopener">
+          <div class="news-meta">${esc(n.category)} · ${esc(n.source)}</div>
+          <div class="news-title">${esc(n.title)}</div>
         </a>`).join('') || '<p style="color:var(--muted);font-size:14px">No matching stories.</p>';
     }
 
@@ -412,21 +437,39 @@
 
       document.getElementById('updated-at').textContent = d.updated_at;
       document.getElementById('regime-pill').textContent = d.breadth.regime;
+
+      const aiPill = document.getElementById('ai-status-badge');
+      if (d.insights?.ai_powered) {
+        aiPill.textContent = `AI Synthesized · ${d.insights.model}`;
+        aiPill.classList.add('active');
+      } else {
+        aiPill.textContent = 'Rule-Based Summary (Check GEMINI_API_KEY)';
+        aiPill.classList.remove('active');
+      }
+
       document.getElementById('insight-headline').textContent = d.insights.headline;
       document.getElementById('insight-summary').textContent = d.insights.summary || '';
-      document.getElementById('insight-bullets').innerHTML = d.insights.bullets.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('insight-bullets').innerHTML = (d.insights.bullets || []).map(b => `<li>${esc(b)}</li>`).join('');
 
-      // Live Tape
+      const highlights = d.insights.news_highlights || [];
+      document.getElementById('highlights-grid').innerHTML = highlights.length
+        ? highlights.map(h => `
+          <a class="highlight-card" href="${esc(h.link || '#')}" target="_blank" rel="noopener">
+            <div class="highlight-tag">${esc(h.tag || 'Highlight')}</div>
+            <div class="highlight-title">${esc(h.title)}</div>
+            <div class="highlight-why">${esc(h.why_it_matters || '')}</div>
+          </a>`).join('')
+        : '<p style="color:var(--muted);font-size:14px">Run the pipeline once to populate AI news highlights.</p>';
+
       document.getElementById('macro-tape').innerHTML = d.macro.map(m => {
         const chg = mode === 'weekly' ? m.chg_1w : m.chg_1d;
         return `<div class="tape-item">
-          <span class="tape-name">${m.name}</span>
+          <span class="tape-name">${esc(m.name)}</span>
           <span class="tape-val">${m.price.toLocaleString('en-IN')}</span>
           <span style="color:${chg >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:600;font-size:12px">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>
         </div>`;
       }).join('');
 
-      // Health Ring & Breadth Bars
       const b = d.breadth;
       document.getElementById('breadth-uni').textContent = b.universe;
       document.getElementById('health-score').textContent = b.health_score;
@@ -446,7 +489,6 @@
           <div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div>
         </div>`).join('');
 
-      // FII / DII KPIs
       if (d.fii_dii) {
         const fii = d.fii_dii.fii || { net: 0, date: '—' };
         const dii = d.fii_dii.dii || { net: 0 };
@@ -461,53 +503,49 @@
         document.getElementById('flow-kpi').innerHTML = '';
       }
 
-      // Sector Quadrants & Table
       const quads = ['Leading', 'Improving', 'Weakening', 'Lagging'];
       document.getElementById('quad-grid').innerHTML = quads.map(q => {
         const list = d.sectors.filter(s => s.quadrant === q);
         const col = q === 'Leading' ? 'var(--green)' : q === 'Lagging' ? 'var(--red)' : 'var(--amber)';
         return `<div class="quad-box">
           <div class="quad-title" style="color:${col}">${q}</div>
-          <div class="quad-chips">${list.map(s => `<span class="chip">${s.name}</span>`).join('') || '<span style="color:var(--muted);font-size:12px">—</span>'}</div>
+          <div class="quad-chips">${list.map(s => `<span class="chip">${esc(s.name)}</span>`).join('') || '<span style="color:var(--muted);font-size:12px">—</span>'}</div>
         </div>`;
       }).join('');
 
       document.getElementById('sector-body').innerHTML = d.sectors.map(s => `
         <tr>
-          <td><strong>${s.name}</strong></td>
+          <td><strong>${esc(s.name)}</strong></td>
           <td>${fmtPct(s.chg_1d)}</td>
           <td>${fmtPct(s.chg_1w)}</td>
           <td>${fmtPct(s.chg_1m)}</td>
-          <td><span class="q-badge ${quadClass(s.quadrant)}">${s.quadrant}</span></td>
+          <td><span class="q-badge ${quadClass(s.quadrant)}">${esc(s.quadrant)}</span></td>
         </tr>`).join('');
 
-      // Macro Matrix
       document.getElementById('macro-table').innerHTML = d.macro.map(m => `
         <tr>
-          <td><strong>${m.name}</strong></td>
+          <td><strong>${esc(m.name)}</strong></td>
           <td>${m.price.toLocaleString('en-IN')}</td>
           <td>${fmtPct(m.chg_1d)}</td>
           <td>${fmtPct(m.chg_1w)}</td>
           <td>${fmtPct(m.chg_1m)}</td>
         </tr>`).join('');
 
-      // Events
       document.getElementById('events-list').innerHTML = (d.events || []).map(e => `
         <div class="event-row">
           <div>
-            <div style="font-weight:600;font-size:14px">${e.title}</div>
-            <div style="font-size:12px;color:var(--muted)">${e.date} ${e.time_ist ? '· ' + e.time_ist : ''} · ${e.region} — ${e.note}</div>
+            <div style="font-weight:600;font-size:14px">${esc(e.title)}</div>
+            <div style="font-size:12px;color:var(--muted)">${esc(e.date)} ${e.time_ist ? '· ' + esc(e.time_ist) : ''} · ${esc(e.region)} — ${esc(e.note)}</div>
           </div>
-          <span class="q-badge ${e.status === 'TODAY' ? 'down' : 'warn'}">${e.status}</span>
+          <span class="q-badge ${e.status === 'TODAY' ? 'down' : 'warn'}">${esc(e.status)}</span>
         </div>`).join('') || '<p style="color:var(--muted);font-size:14px">No high-impact catalysts scheduled.</p>';
 
-      // IPOs
       document.getElementById('ipo-body').innerHTML = (d.ipos || []).map(i => `
         <tr>
-          <td><strong>${i.company}</strong></td>
-          <td style="font-size:12px;color:var(--muted)">${i.open} – ${i.close}</td>
-          <td>${i.band}</td>
-          <td>${i.size}</td>
+          <td><strong>${esc(i.company)}</strong></td>
+          <td style="font-size:12px;color:var(--muted)">${esc(i.open)} – ${esc(i.close)}</td>
+          <td>${esc(i.band)}</td>
+          <td>${esc(i.size)}</td>
         </tr>`).join('') || '<tr><td colspan="4" style="color:var(--muted)">No active Mainboard IPOs right now.</td></tr>';
 
       renderCharts(d);
