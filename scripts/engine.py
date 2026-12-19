@@ -69,18 +69,23 @@ SECTOR_TICKERS = {
     "Infra": "^CNXINFRA",
 }
 
-# Multi-tier intelligence sources covering 100-150+ unique named publications,
-# newsletters, official regulators, brokerage notes, and market platforms.
+BUILTIN_MACRO_EVENTS = [
+    {"date": "2026-12-31", "title": "India Core Sector & Fiscal Deficit Data", "region": "India", "note": "Tracks government capex pace & industrial output"},
+    {"date": "2027-01-12", "title": "India CPI Inflation & IIP Print (Dec)", "region": "India", "note": "Key input following RBI's 50 bps Dec hike to 6.00%"},
+    {"date": "2027-01-27", "title": "US FOMC Policy Rate Decision", "region": "US", "note": "Jan 26–27 meeting (Fed range 4.00%–4.25%); drives 10Y yields & FII flows"},
+    {"date": "2027-02-01", "title": "Union Budget 2027–28", "region": "India", "note": "Fiscal deficit path, capex outlays & capital gains watch"},
+    {"date": "2027-02-05", "title": "RBI MPC Policy Decision", "region": "India", "note": "Feb 3–5 meeting; repo at 6.00% under calibrated tightening stance"},
+    {"date": "2027-03-17", "title": "US FOMC Policy Decision", "region": "US", "note": "Mar 16–17 meeting; major global rates & FX catalyst"},
+    {"date": "2027-04-28", "title": "US FOMC Policy Decision", "region": "US", "note": "Apr 27–28 meeting"},
+]
+
 DIRECT_FEEDS = [
-    # Tier 1: Official Regulatory & Central Bank
     ("RBI Press Releases", "https://www.rbi.org.in/pressreleases_rss.xml", "Policy", 3),
     ("SEBI Circulars", "https://www.sebi.gov.in/sebirss.xml", "Policy", 3),
-    # Tier 2: High-Signal Indian Newsletters & Deep Research
     ("The Daily Brief by Zerodha", "https://thedailybrief.zerodha.com/feed", "Newsletter", 3),
     ("Zerodha Varsity Mind Over Markets", "https://zerodhavarsity.substack.com/feed", "Newsletter", 3),
     ("Zerodha Z-Connect", "https://zerodha.com/z-connect/feed", "Newsletter", 2),
     ("Finshots", "https://finshots.in/archive/rss/", "Newsletter", 3),
-    # Tier 3: Direct Indian Financial Press
     ("Livemint Markets", "https://www.livemint.com/rss/markets", "Markets", 2),
     ("Livemint Economy", "https://www.livemint.com/rss/economy", "Macro", 2),
     ("Livemint Companies", "https://www.livemint.com/rss/companies", "Corporate", 2),
@@ -95,30 +100,27 @@ DIRECT_FEEDS = [
     ("CNBC-TV18 Markets", "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml", "Markets", 2),
 ]
 
-# Tier 4: Wide-Net Multi-Publisher Intelligence Queries (dynamically pulls from 100+ Indian & global outlets,
-# including Trendlyne, brokerage reports, NDTV Profit, Reuters, Bloomberg, FT, Value Research, etc.)
+
 def build_wide_feeds(is_weekly: bool):
     w = "7d" if is_weekly else "2d"
     queries = [
-        ("India Equities Consensus", f"(Nifty OR Sensex OR \"Indian equities\" OR \"Dalal Street\") when:{w}", "Markets"),
+        ("India Equities Consensus", f'(Nifty OR Sensex OR "Indian equities" OR "Dalal Street") when:{w}', "Markets"),
         ("Brokerage & Platform Calls", f"(Trendlyne OR Jefferies OR CLSA OR Motilal OR Kotak OR Nomura OR Goldman) India stocks when:{w}", "Brokerage"),
-        ("FII DII & Institutional Flows", f"(FII OR FPI OR DII OR \"bulk deal\" OR \"block deal\" OR \"mutual fund inflows\") India when:{w}", "Flows"),
-        ("RBI Policy & India Macro", f"(RBI OR \"India CPI\" OR \"India GDP\" OR \"GST collection\" OR \"rupee\" OR \"bond yield\") when:{w}", "Macro"),
-        ("Corporate Earnings & Guidance", f"(Q1 OR Q2 OR Q3 OR Q4 OR \"order win\" OR capex OR acquisition OR USFDA) India NSE stocks when:{w}", "Corporate"),
-        ("IPO & Primary Markets", f"(IPO OR DRHP OR RHP OR \"listing gains\" OR QIP OR OFS) India SEBI when:{w}", "IPO"),
-        ("Banking & Financials Pulse", f"(\"Nifty Bank\" OR \"credit growth\" OR NIM OR NBFC OR HDFC OR ICICI OR SBI) when:{w}", "Sectors"),
-        ("IT & Pharma Export Pulse", f"(\"Nifty IT\" OR \"Nifty Pharma\" OR TCS OR Infosys OR USFDA OR \"US tech\") India when:{w}", "Sectors"),
-        ("Energy Infra & Defence", f"(\"Brent crude\" OR \"defence order\" OR \"power demand\" OR \"real estate\" OR auto sales) India when:{w}", "Sectors"),
-        ("Global Central Banks & Rates", f"(Fed OR FOMC OR BOJ OR ECB OR \"US 10-year\" OR \"dollar index\" OR \"S&P 500\" OR China stimulus) when:{w}", "Global"),
-        ("SEBI & Regulatory Shifts", f"(SEBI OR F&O OR \"derivatives\" OR \"capital gains\" OR \"margin rules\" OR \"Ministry of Finance\") India when:{w}", "Policy"),
-        ("Commodities & FX Risk", f"(\"Brent crude\" OR gold OR copper OR steel OR \"USD INR\" OR tariff) markets when:{w}", "Global"),
+        ("FII DII & Institutional Flows", f'(FII OR FPI OR DII OR "bulk deal" OR "block deal" OR "mutual fund inflows") India when:{w}', "Flows"),
+        ("RBI Policy & India Macro", f'(RBI OR "India CPI" OR "India GDP" OR "GST collection" OR rupee OR "bond yield") when:{w}', "Macro"),
+        ("Corporate Earnings & Guidance", f'(Q1 OR Q2 OR Q3 OR Q4 OR "order win" OR capex OR acquisition OR USFDA) India NSE stocks when:{w}', "Corporate"),
+        ("IPO & Primary Markets", f'(IPO OR DRHP OR RHP OR "listing gains" OR QIP OR OFS) India SEBI when:{w}', "IPO"),
+        ("Banking & Financials Pulse", f'("Nifty Bank" OR "credit growth" OR NIM OR NBFC OR HDFC OR ICICI OR SBI) when:{w}', "Sectors"),
+        ("IT & Pharma Export Pulse", f'("Nifty IT" OR "Nifty Pharma" OR TCS OR Infosys OR USFDA OR "US tech") India when:{w}', "Sectors"),
+        ("Energy Infra & Defence", f'("Brent crude" OR "defence order" OR "power demand" OR "real estate" OR "auto sales") India when:{w}', "Sectors"),
+        ("Global Central Banks & Rates", f'(Fed OR FOMC OR BOJ OR ECB OR "US 10-year" OR "dollar index" OR "S&P 500" OR "China stimulus") when:{w}', "Global"),
+        ("SEBI & Regulatory Shifts", f'(SEBI OR F&O OR derivatives OR "capital gains" OR "margin rules" OR "Ministry of Finance") India when:{w}', "Policy"),
+        ("Commodities & FX Risk", f'("Brent crude" OR gold OR copper OR steel OR "USD INR" OR tariff) markets when:{w}', "Global"),
     ]
-    out = []
-    for label, q, cat in queries:
-        enc = requests.utils.quote(q)
-        url = f"https://news.google.com/rss/search?q={enc}&hl=en-IN&gl=IN&ceid=IN:en"
-        out.append((label, url, cat, 1))
-    return out
+    return [
+        (label, f"https://news.google.com/rss/search?q={requests.utils.quote(q)}&hl=en-IN&gl=IN&ceid=IN:en", cat, 1)
+        for label, q, cat in queries
+    ]
 
 
 NOISE_REGEX = re.compile(
@@ -201,6 +203,7 @@ def load_breadth_universe():
                         if "DUMMY" not in str(s).upper() and str(s).strip()
                     ]
                     if len(syms) >= 200:
+                        print(f"Loaded {len(syms)} symbols from NSE Nifty 500 relay (using top 250).")
                         return syms[:250], f"Nifty Top {min(len(syms), 250)}"
         except Exception as e:
             print(f"Nifty 500 relay fallback: {e}")
@@ -318,63 +321,116 @@ def fetch_breadth_and_movers(vix_val: float):
 
 
 def fetch_fii_dii():
-    if not RELAY_URL:
-        return None
-    try:
-        r = requests.get(f"{RELAY_URL}?route=fiidii", timeout=15)
-        if r.status_code != 200:
-            return None
-        out = {}
-        for row in r.json():
-            cat = row.get("category", "").upper()
-            key = "fii" if "FII" in cat or "FPI" in cat else "dii" if "DII" in cat else None
-            if key:
-                out[key] = {
-                    "date": row.get("date", ""),
-                    "buy": round(float(row.get("buyValue", 0)), 2),
-                    "sell": round(float(row.get("sellValue", 0)), 2),
-                    "net": round(float(row.get("netValue", 0)), 2),
+    if RELAY_URL:
+        try:
+            r = requests.get(f"{RELAY_URL}?route=fiidii", timeout=15)
+            if r.status_code == 200 and r.text.strip().startswith("["):
+                out = {}
+                for row in r.json():
+                    cat = row.get("category", "").upper()
+                    key = "fii" if "FII" in cat or "FPI" in cat else "dii" if "DII" in cat else None
+                    if key:
+                        out[key] = {
+                            "date": row.get("date", ""),
+                            "buy": round(float(row.get("buyValue", 0)), 2),
+                            "sell": round(float(row.get("sellValue", 0)), 2),
+                            "net": round(float(row.get("netValue", 0)), 2),
+                        }
+                if out:
+                    print(f"FII/DII loaded via NSE relay: {out}")
+                    return out
+            else:
+                print(f"NSE FII/DII relay returned HTTP {r.status_code}")
+        except Exception as e:
+            print(f"NSE FII/DII relay error: {e}")
+
+    hist_path = DATA_DIR / "history.json"
+    if hist_path.exists():
+        for row in reversed(json.loads(hist_path.read_text())):
+            if row.get("fii_net") is not None:
+                return {
+                    "fii": {"date": row["date"], "buy": 0, "sell": 0, "net": row["fii_net"]},
+                    "dii": {"date": row["date"], "buy": 0, "sell": 0, "net": row.get("dii_net", 0)},
                 }
-        return out or None
-    except Exception as e:
-        print(f"FII/DII skipped: {e}")
-        return None
+    return None
 
 
 def fetch_nse_announcements():
-    if not RELAY_URL:
-        return []
+    filings, seen = [], set()
+
+    # Tier 1: NSE Corporate Announcements via Cloudflare Worker
+    if RELAY_URL:
+        try:
+            r = requests.get(f"{RELAY_URL}?route=announcements", timeout=15)
+            if r.status_code == 200 and r.text.strip().startswith("["):
+                for item in r.json()[:250]:
+                    sym = str(item.get("symbol", "")).strip()
+                    desc = str(item.get("desc", "")).strip()
+                    att = str(item.get("attchmntText", "")).strip()
+                    if not sym or sym in seen or not MATERIAL_FILING_REGEX.search(f"{desc} {att}"):
+                        continue
+                    seen.add(sym)
+                    filings.append({
+                        "symbol": sym,
+                        "company": str(item.get("sm_name", sym)).strip(),
+                        "subject": desc[:100],
+                        "detail": re.sub(r"\s+", " ", att)[:200],
+                        "time": str(item.get("an_dt", "")).strip(),
+                        "pdf": str(item.get("attchmntFile", "")).strip(),
+                    })
+                    if len(filings) >= 15:
+                        break
+                if filings:
+                    print(f"Loaded {len(filings)} material filings from NSE relay.")
+                    return filings
+            else:
+                print(f"NSE announcements relay HTTP {r.status_code} — switching to BSE official API.")
+        except Exception as e:
+            print(f"NSE announcements error: {e}")
+
+    # Tier 2: BSE India Official Corporate Filings API
     try:
-        r = requests.get(f"{RELAY_URL}?route=announcements", timeout=15)
-        if r.status_code != 200:
-            return []
-        raw = r.json()
-        if not isinstance(raw, list):
-            return []
-        filings, seen = [], set()
-        for item in raw[:250]:
-            sym = str(item.get("symbol", "")).strip()
-            desc = str(item.get("desc", "")).strip()
-            att_text = str(item.get("attchmntText", "")).strip()
-            combined = f"{desc} {att_text}"
-            if not sym or sym in seen or not MATERIAL_FILING_REGEX.search(combined):
-                continue
-            seen.add(sym)
-            filings.append({
-                "symbol": sym,
-                "company": str(item.get("sm_name", sym)).strip(),
-                "subject": desc[:100],
-                "detail": re.sub(r"\s+", " ", att_text)[:200],
-                "time": str(item.get("an_dt", "")).strip(),
-                "pdf": str(item.get("attchmntFile", "")).strip(),
-            })
-            if len(filings) >= 18:
-                break
-        print(f"Extracted {len(filings)} material NSE corporate filings.")
-        return filings
+        today_ist = datetime.now(IST).date()
+        to_dt = today_ist.strftime("%Y%m%d")
+        from_dt = (today_ist - timedelta(days=4)).strftime("%Y%m%d")
+        bse_url = (
+            "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
+            f"?pageno=1&strCat=-1&strPrevDate={from_dt}&strScrip=&strSearch=P&strToDate={to_dt}&strType=C"
+        )
+        bse_headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Referer": "https://www.bseindia.com/",
+            "Origin": "https://www.bseindia.com",
+            "Accept": "application/json, text/plain, */*",
+        }
+        r = requests.get(bse_url, headers=bse_headers, timeout=15)
+        if r.status_code == 200:
+            for item in r.json().get("Table", []):
+                comp = str(item.get("SLONGNAME", "")).strip()
+                subj = str(item.get("NEWSSUB", "")).strip()
+                head = str(item.get("HEADLINE", "")).strip()
+                if not comp or comp in seen or not MATERIAL_FILING_REGEX.search(f"{subj} {head}"):
+                    continue
+                seen.add(comp)
+                att_name = str(item.get("ATTACHMENTNAME", "")).strip()
+                pdf_url = f"https://www.bseindia.com/xml-data/corpfiling/AttachLive/{att_name}" if att_name else ""
+                filings.append({
+                    "symbol": comp.split()[0].upper()[:14],
+                    "company": comp,
+                    "subject": subj[:110],
+                    "detail": re.sub(r"\s+", " ", head)[:200],
+                    "time": str(item.get("NEWS_DT", ""))[:16],
+                    "pdf": pdf_url,
+                })
+                if len(filings) >= 12:
+                    break
+            if filings:
+                print(f"Loaded {len(filings)} material filings from BSE official API.")
+                return filings
     except Exception as e:
-        print(f"NSE announcements skipped: {e}")
-        return []
+        print(f"BSE filings fallback error: {e}")
+
+    return filings
 
 
 def _fetch_single_feed(feed_tuple):
@@ -394,8 +450,6 @@ def _fetch_single_feed(feed_tuple):
             raw_title = e.get("title", "").strip()
             if not raw_title or NOISE_REGEX.search(raw_title):
                 continue
-
-            # Extract real publisher name from Google News entries (e.g. "Headline - Moneycontrol")
             publisher = src_label
             if "news.google.com" in url:
                 src_obj = e.get("source")
@@ -423,8 +477,7 @@ def _fetch_single_feed(feed_tuple):
 
 
 def tokenize(text: str) -> set:
-    words = re.findall(r"[a-z0-9]{3,}", text.lower())
-    return {w for w in words if w not in STOPWORDS}
+    return {w for w in re.findall(r"[a-z0-9]{3,}", text.lower()) if w not in STOPWORDS}
 
 
 def ingest_and_cluster_sources(is_weekly: bool):
@@ -432,13 +485,11 @@ def ingest_and_cluster_sources(is_weekly: bool):
     raw_items = []
 
     with ThreadPoolExecutor(max_workers=16) as pool:
-        futures = [pool.submit(_fetch_single_feed, f) for f in all_feeds]
-        for fut in as_completed(futures):
+        for fut in as_completed([pool.submit(_fetch_single_feed, f) for f in all_feeds]):
             raw_items.extend(fut.result())
 
     unique_publishers = sorted({item["publisher"] for item in raw_items if item["publisher"]})
 
-    # Cluster overlapping stories across publishers to find true cross-source consensus
     clusters = []
     for item in raw_items:
         toks = tokenize(item["title"])
@@ -496,10 +547,15 @@ def fetch_events():
     events, seen = [], set()
     today = datetime.now(IST).date()
 
-    for cal_url in (
-        "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-        "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
-    ):
+    cal_urls = (
+        [f"{RELAY_URL}?route=calendar", f"{RELAY_URL}?route=calendar_next"]
+        if RELAY_URL
+        else [
+            "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+            "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
+        ]
+    )
+    for cal_url in cal_urls:
         try:
             r = requests.get(cal_url, timeout=12)
             if r.status_code == 200 and r.text.strip().startswith("["):
@@ -522,33 +578,100 @@ def fetch_events():
                         "note": f"Forecast: {item.get('forecast') or '—'} · Prev: {item.get('previous') or '—'}",
                         "status": "TODAY" if ev_date == today else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "NEXT WEEK"),
                     })
+        except Exception as e:
+            print(f"Global calendar skipped ({cal_url}): {e}")
+
+    custom_events = list(BUILTIN_MACRO_EVENTS)
+    india_file = DATA_DIR / "india_events.json"
+    if india_file.exists():
+        try:
+            custom_events.extend(json.loads(india_file.read_text()))
         except Exception:
             pass
 
-    india_file = DATA_DIR / "india_events.json"
-    if india_file.exists():
-        for ev in json.loads(india_file.read_text()):
+    for ev in custom_events:
+        try:
             ev_date = datetime.strptime(ev["date"], "%Y-%m-%d").date()
-            if today <= ev_date <= today + timedelta(days=25):
-                ev["status"] = "TODAY" if ev_date == today else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "UPCOMING")
-                events.append(ev)
+            if today <= ev_date <= today + timedelta(days=75):
+                key = (ev_date.isoformat(), ev["title"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                events.append({
+                    "date": ev["date"],
+                    "time_ist": ev.get("time_ist", ""),
+                    "title": ev["title"],
+                    "region": ev.get("region", "India"),
+                    "note": ev.get("note", ""),
+                    "status": (
+                        "TODAY" if ev_date == today
+                        else ("THIS WEEK" if ev_date <= today + timedelta(days=7) else "UPCOMING")
+                    ),
+                })
+        except Exception:
+            pass
 
-    return sorted(events, key=lambda x: x["date"])[:12]
+    print(f"Queued {len(events)} upcoming macro catalysts.")
+    return sorted(events, key=lambda x: x["date"])[:10]
 
 
 def fetch_ipos():
-    url = "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/"
-    ipos = []
+    ipos, seen = [], set()
+
+    # Tier 1: NSE Official Current & Upcoming IPO APIs via Cloudflare Worker
+    if RELAY_URL:
+        for route in ("ipos", "upcoming_ipos"):
+            try:
+                r = requests.get(f"{RELAY_URL}?route={route}", timeout=15)
+                if r.status_code == 200 and r.text.strip().startswith("["):
+                    for row in r.json():
+                        if str(row.get("series", "")).upper() in {"DEBT", "NCD"}:
+                            continue
+                        name = str(row.get("companyName") or row.get("symbol") or "").strip()
+                        if not name or name in seen:
+                            continue
+                        seen.add(name)
+                        ipos.append({
+                            "company": name,
+                            "open": str(row.get("issueStartDate") or "TBA"),
+                            "close": str(row.get("issueEndDate") or "TBA"),
+                            "band": str(row.get("issuePrice") or "TBA"),
+                            "size": str(row.get("issueSize") or row.get("noOfSharesOffered") or "—"),
+                            "link": "",
+                        })
+            except Exception as e:
+                print(f"NSE IPO route {route} skipped: {e}")
+        if ipos:
+            print(f"Loaded {len(ipos)} IPOs from NSE relay.")
+            return ipos[:8]
+
+    # Tier 2: Live Mainboard IPO Radar from Google News India
     try:
-        res = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
-        table = BeautifulSoup(res.text, "html.parser").find("table")
-        if table:
-            for row in table.find_all("tr")[1:10]:
-                cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
-                if len(cols) >= 6:
-                    ipos.append({"company": cols[0], "open": cols[1], "close": cols[2], "band": cols[4], "size": cols[5]})
-    except Exception:
-        pass
+        q = requests.utils.quote('(IPO AND ("price band" OR "opens" OR "listing" OR "DRHP" OR "SEBI approval")) India when:7d')
+        url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+        if r.status_code == 200:
+            feed = feedparser.parse(r.content)
+            for e in feed.entries[:10]:
+                title = re.sub(r"\s+-\s+[^-]+$", "", e.get("title", "").strip())
+                if not title or title in seen or NOISE_REGEX.search(title):
+                    continue
+                seen.add(title)
+                pub = e.get("published", "")[5:16] or "Recent"
+                ipos.append({
+                    "company": title[:72] + ("…" if len(title) > 72 else ""),
+                    "open": pub,
+                    "close": "Radar",
+                    "band": "Watch",
+                    "size": "Mainboard",
+                    "link": e.get("link", ""),
+                })
+                if len(ipos) >= 6:
+                    break
+            print(f"Loaded {len(ipos)} IPO radar items from fallback feed.")
+    except Exception as e:
+        print(f"IPO fallback skipped: {e}")
+
     return ipos[:7]
 
 
@@ -584,8 +707,13 @@ def build_consensus_intelligence(snapshot: dict, clusters: list, mode: str, now_
         "headline": b["regime"],
         "executive_summary": f"Nifty 50 sits at {n50.get('close', '—')} (RSI {n50.get('rsi_14', '—')}) with {b['pct_50dma']}% of stocks above 50 DMA.",
         "narrative_vs_tape": f"Short-term breadth ({b['pct_20dma']}% > 20 DMA) vs swing trend ({b['pct_50dma']}% > 50 DMA) shows a {b['spread_20_50']:+.1f} pt spread.",
-        "bull_case": [f"{b['pct_50dma']}% of tracked stocks hold above 50 DMA", f"Leading sectors: {', '.join(s['name'] for s in snapshot['sectors'] if s['quadrant'] == 'Leading') or 'Selective'}"],
-        "bear_case": [f"Lagging sectors: {', '.join(s['name'] for s in snapshot['sectors'] if s['quadrant'] == 'Lagging') or 'Broad laggards'}"],
+        "bull_case": [
+            f"{b['pct_50dma']}% of tracked stocks hold above 50 DMA",
+            f"Leading sectors: {', '.join(s['name'] for s in snapshot['sectors'] if s['quadrant'] == 'Leading') or 'Selective'}",
+        ],
+        "bear_case": [
+            f"Lagging sectors: {', '.join(s['name'] for s in snapshot['sectors'] if s['quadrant'] == 'Lagging') or 'Broad laggards'}",
+        ],
         "common_themes": [
             {
                 "theme": c["title"],
@@ -610,6 +738,7 @@ def build_consensus_intelligence(snapshot: dict, clusters: list, mode: str, now_
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
+        print("GEMINI_API_KEY not set — using rule-based synthesis.")
         return fallback
 
     client = genai.Client(api_key=api_key)
@@ -617,13 +746,13 @@ def build_consensus_intelligence(snapshot: dict, clusters: list, mode: str, now_
 You are Chief Market Strategist synthesizing a ONE-PAGE {mode.upper()} CONSENSUS INTELLIGENCE REPORT for Indian markets.
 CURRENT DATE: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
 
-You have been given {snapshot['coverage']['raw_items_scanned']} items gathered from {snapshot['coverage']['unique_publishers']} unique publishers (including Zerodha Daily Brief, Finshots, RBI/SEBI, Indian financial press, brokerage coverage, global macro) ALREADY clustered by cross-source convergence, PLUS live NSE corporate announcements and hard quantitative tape data.
+You have {snapshot['coverage']['raw_items_scanned']} items gathered from {snapshot['coverage']['unique_publishers']} unique publishers (Zerodha Daily Brief, Finshots, RBI/SEBI, Indian financial press, brokerage coverage, global macro) ALREADY clustered by cross-source convergence, PLUS live corporate filings and hard quantitative tape data.
 
 ANTI-SLOP RULES:
 1. COMMON OUT the signal: Merge related clusters into 6 high-conviction themes. Do NOT copy headlines verbatim—explain WHAT IS HAPPENING and WHETHER IT IS BULLISH OR BEARISH for Indian equities.
 2. NEVER invent numbers, session counts, or past events as upcoming. Only cite events strictly >= {now_ist.strftime("%Y-%m-%d")}.
 3. ALWAYS check Narrative vs Tape: explicitly state whether news sentiment agrees or disagrees with Nifty Breadth (20/50/200 DMA), VIX, FII/DII flows, Crude, and US 10Y.
-4. Use crisp institutional phrasing ("%", "₹", "Cr"). Zero fluff ("markets remain cautious", "investors should stay vigilant").
+4. Use crisp institutional phrasing ("%", "₹", "Cr"). Zero filler clichés.
 
 HARD QUANTITATIVE DATA:
 - Technicals: {json.dumps(snapshot['levels'])}
@@ -633,7 +762,7 @@ HARD QUANTITATIVE DATA:
 - Top Movers & 52W Breakouts: {json.dumps(snapshot['movers'])}
 - Macro: {json.dumps(snapshot['macro'])}
 - Upcoming Catalysts (>= Today): {json.dumps(snapshot['events'][:6])}
-- Material NSE Corporate Filings: {json.dumps([{'sym': f['symbol'], 'subj': f['subject'], 'detail': f['detail']} for f in snapshot['filings'][:12]])}
+- Material Corporate Filings: {json.dumps([{'sym': f['symbol'], 'subj': f['subject'], 'detail': f['detail']} for f in snapshot['filings'][:12]])}
 
 CLUSTERED CROSS-SOURCE INTELLIGENCE (Sorted by source convergence):
 {json.dumps([{'title': c['title'], 'sources_n': c['source_count'], 'pubs': c['publishers'], 'cat': c['category'], 'snippet': c['snippet']} for c in clusters[:65]])}
