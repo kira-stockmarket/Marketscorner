@@ -2,13 +2,13 @@ name: Markets Corner Automated Pipeline
 
 on:
   schedule:
-    # Mon-Fri 08:25 AM IST (02:55 UTC) - Pre-market global cues & calendar
+    # Mon-Fri 08:25 AM IST (02:55 UTC) - Pre-market global cues & consensus
     - cron: '55 2 * * 1-5'
-    # Mon-Fri 04:10 PM IST (10:40 UTC) - Post-close Nifty breadth, RRG sectors, charts
+    # Mon-Fri 04:10 PM IST (10:40 UTC) - Post-close Nifty breadth, RRG sectors, filings
     - cron: '40 10 * * 1-5'
-    # Mon-Fri 07:10 PM IST (13:40 UTC) - Post FII/DII provisional release & RBI/SEBI updates
+    # Mon-Fri 07:10 PM IST (13:40 UTC) - Post FII/DII provisional release & evening synthesis
     - cron: '40 13 * * 1-5'
-    # Saturday 08:30 AM IST (03:00 UTC) - Institutional Weekly Review
+    # Saturday 08:30 AM IST (03:00 UTC) - Weekly Consensus Review
     - cron: '0 3 * * 6'
   workflow_dispatch:
     inputs:
@@ -42,9 +42,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: 'scripts/requirements.txt'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r scripts/requirements.txt
 
       - name: Execute Institutional Market Engine
         env:
@@ -62,6 +63,6 @@ jobs:
             echo "No changes detected."
           else
             git commit -m "data: refresh markets snapshot [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git pull --rebase --autostash -X theirs origin main
-            git push origin main
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+            git push
           fi
