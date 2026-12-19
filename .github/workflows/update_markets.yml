@@ -2,14 +2,10 @@ name: Markets Corner Automated Pipeline
 
 on:
   schedule:
-    # Mon-Fri 08:25 AM IST (02:55 UTC) - Pre-market global cues & consensus
-    - cron: '55 2 * * 1-5'
-    # Mon-Fri 04:10 PM IST (10:40 UTC) - Post-close Nifty breadth, RRG sectors, filings
-    - cron: '40 10 * * 1-5'
-    # Mon-Fri 07:10 PM IST (13:40 UTC) - Post FII/DII provisional release & evening synthesis
-    - cron: '40 13 * * 1-5'
-    # Saturday 08:30 AM IST (03:00 UTC) - Weekly Consensus Review
-    - cron: '0 3 * * 6'
+    - cron: '55 2 * * 1-5'   # 08:25 AM IST Mon-Fri
+    - cron: '40 10 * * 1-5'  # 04:10 PM IST Mon-Fri
+    - cron: '40 13 * * 1-5'  # 07:10 PM IST Mon-Fri
+    - cron: '0 3 * * 6'      # 08:30 AM IST Saturday (Weekly)
   workflow_dispatch:
     inputs:
       mode:
@@ -42,19 +38,19 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-          cache-dependency-path: 'scripts/requirements.txt'
+          cache-dependency-path: 'requirements.txt'
 
       - name: Install dependencies
-        run: pip install -r scripts/requirements.txt
+        run: pip install -r requirements.txt
 
-      - name: Execute Institutional Market Engine
+      - name: Execute Market Intelligence Engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NSE_RELAY_URL: ${{ secrets.NSE_RELAY_URL }}
           RUN_MODE: ${{ github.event.inputs.mode || '' }}
         run: python scripts/engine.py
 
-      - name: Commit updated snapshots & time-series history
+      - name: Commit updated snapshots & history
         run: |
           git config --local user.name "Markets Corner Bot"
           git config --local user.email "bot@users.noreply.github.com"
