@@ -51,7 +51,6 @@
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Global Nav */
     header {
       position: sticky; top: 0; z-index: 100;
       backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -74,7 +73,6 @@
       width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 13px; display: grid; place-items: center;
     }
 
-    /* Tape */
     .tape { border-bottom: 1px solid var(--line); background: var(--bg-subtle); overflow-x: auto; scrollbar-width: none; }
     .tape::-webkit-scrollbar { display: none; }
     .tape-inner { max-width: 1120px; margin: 0 auto; padding: 9px 24px; display: flex; gap: 26px; white-space: nowrap; }
@@ -82,7 +80,6 @@
     .tape-name { color: var(--muted); font-weight: 500; }
     .tape-val { font-weight: 600; }
 
-    /* Sections */
     section.block { padding: 48px 0; border-bottom: 1px solid var(--line); }
     section.block.tinted { background: var(--bg-subtle); }
     .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -93,7 +90,6 @@
     .down { color: var(--down); font-weight: 500; }
     .warn { color: var(--warn); font-weight: 500; }
 
-    /* Hero Consensus Sheet */
     .hero { padding: 52px 0 48px; border-bottom: 1px solid var(--line); }
     .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .verdict-kicker { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
@@ -104,7 +100,6 @@
     }
     .hero-summary { font-size: 17.5px; line-height: 1.52; color: var(--text-secondary); max-width: 800px; }
 
-    /* Bullish vs Bearish Meter */
     .meter-wrap { margin-top: 28px; max-width: 560px; }
     .meter-labels { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
     .meter-bar { height: 6px; border-radius: 99px; overflow: hidden; display: flex; background: var(--track); }
@@ -118,7 +113,6 @@
     .div-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
     .div-txt { font-size: 14.5px; color: var(--text); }
 
-    /* Bull vs Bear Balance Sheet */
     .balance-grid {
       margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line);
       display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
@@ -126,14 +120,10 @@
     @media (max-width: 760px) { .balance-grid { grid-template-columns: 1fr; gap: 28px; } }
     .bal-head { font-size: 13px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
     .bal-list { list-style: none; display: grid; gap: 10px; }
-    .bal-list li {
-      font-size: 14px; color: var(--text); line-height: 1.48;
-      padding-left: 16px; position: relative;
-    }
+    .bal-list li { font-size: 14px; color: var(--text); line-height: 1.48; padding-left: 16px; position: relative; }
     .bal-list.bull li::before { content: "+"; position: absolute; left: 0; color: var(--up); font-weight: 700; }
     .bal-list.bear li::before { content: "–"; position: absolute; left: 0; color: var(--down); font-weight: 700; }
 
-    /* Commoned-Out Themes */
     .themes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     @media (max-width: 780px) { .themes-grid { grid-template-columns: 1fr; } }
     .theme-card {
@@ -149,11 +139,9 @@
       font-size: 12px; color: var(--muted);
     }
 
-    /* Grids & Tables */
     .cols-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
     .cols-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
-    @media (max-width: 900px) { .cols-2, .cols-equal, .cols-3 { grid-template-columns: 1fr; gap: 32px; } }
+    @media (max-width: 900px) { .cols-2, .cols-equal { grid-template-columns: 1fr; gap: 32px; } }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
     @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -185,7 +173,9 @@
     .event-item:last-child { border-bottom: none; }
     .event-title { font-size: 14px; font-weight: 500; }
     .event-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .filing-link { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 500; }
+    .link-plain { color: var(--text); text-decoration: none; font-weight: 500; }
+    .link-plain:hover { color: var(--accent); }
+    .filing-link { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap; }
     .filing-link:hover { text-decoration: underline; }
 
     footer { padding: 28px 0 48px; font-size: 12px; color: var(--muted); }
@@ -256,13 +246,13 @@
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title">Consensus themes</h2>
-        <span class="sec-meta" id="themes-meta">Commoned out across news, newsletters, brokerages & filings</span>
+        <span class="sec-meta">Commoned out across news, newsletters, brokerages & filings</span>
       </div>
       <div class="themes-grid" id="themes-grid"></div>
     </div>
   </section>
 
-  <!-- 3. Sector Sentiment & Relative Strength Matrix -->
+  <!-- 3. Sector Consensus & Performance -->
   <section class="block">
     <div class="container cols-equal">
       <div>
@@ -319,13 +309,13 @@
     </div>
   </section>
 
-  <!-- 5. Material NSE Corporate Filings & Tape Movers -->
+  <!-- 5. Material Exchange Filings & Tape Movers -->
   <section class="block">
     <div class="container cols-equal">
       <div>
         <div class="sec-head" style="margin-bottom:14px">
-          <h2 class="sec-title">Material NSE filings</h2>
-          <span class="sec-meta">Orders, capex, M&A, USFDA, ratings</span>
+          <h2 class="sec-title">Material corporate filings</h2>
+          <span class="sec-meta">NSE / BSE orders, capex, M&A, USFDA, ratings</span>
         </div>
         <div id="filings-list"></div>
       </div>
@@ -364,7 +354,7 @@
       <div>
         <div class="sec-head" style="margin-bottom:12px">
           <h2 class="sec-title">IPO pipeline</h2>
-          <span class="sec-meta">Mainboard issues</span>
+          <span class="sec-meta">Mainboard & primary radar</span>
         </div>
         <table>
           <thead><tr><th>Company</th><th>Window</th><th class="num">Band</th><th class="num">Size</th></tr></thead>
@@ -452,7 +442,6 @@
       const cov = d.coverage || {};
       document.getElementById('updated-at').textContent = d.updated_at;
 
-      // Verdict & Coverage
       const vk = document.getElementById('verdict-kicker');
       vk.textContent = c.verdict || d.breadth.regime;
       vk.className = `verdict-kicker ${sentCls(c.verdict || '')}`;
@@ -474,7 +463,6 @@
       document.getElementById('bull-case').innerHTML = (c.bull_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
       document.getElementById('bear-case').innerHTML = (c.bear_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
 
-      // Commoned-Out Themes
       document.getElementById('themes-grid').innerHTML = (c.common_themes || []).map(t => `
         <div class="theme-card">
           <div class="theme-top">
@@ -488,15 +476,13 @@
             <span>${esc((t.sources || []).slice(0, 3).join(' · '))}</span>
           </div>
         </div>
-      `).join('') || '<p style="color:var(--muted)">Run the updated pipeline to synthesize cross-source themes.</p>';
+      `).join('') || '<p style="color:var(--muted)">Run the pipeline to synthesize cross-source themes.</p>';
 
-      // Tape
       document.getElementById('macro-tape').innerHTML = d.macro.map(m => {
         const chg = mode === 'weekly' ? m.chg_1w : m.chg_1d;
         return `<div class="tape-item"><span class="tape-name">${esc(m.name)}</span><span class="tape-val">${m.price.toLocaleString('en-IN')}</span>${fmtNum(chg)}</div>`;
       }).join('');
 
-      // Sector Consensus + Performance
       document.getElementById('sector-verdict-body').innerHTML = (c.sector_verdicts || []).map(s => `
         <tr>
           <td><strong>${esc(s.sector)}</strong></td>
@@ -513,7 +499,6 @@
           <td class="num ${sentCls(s.quadrant)}">${esc(s.quadrant)}</td>
         </tr>`).join('');
 
-      // Market Internals
       const b = d.breadth, n50 = d.levels?.nifty50 || {};
       document.getElementById('breadth-uni').textContent = b.universe;
       document.getElementById('levels-note').textContent = c.key_levels || '—';
@@ -530,7 +515,6 @@
         ['Above 200 DMA · Structural', b.pct_200dma],
       ].map(([lbl, v]) => `<div><div class="bar-head"><span>${lbl}</span><strong>${v}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div></div>`).join('');
 
-      // Flows
       if (d.fii_dii) {
         const fii = d.fii_dii.fii || { net: 0, date: '—' }, dii = d.fii_dii.dii || { net: 0 };
         document.getElementById('flow-date').textContent = `${fii.date} · ₹ Cr`;
@@ -538,11 +522,10 @@
           <div><div class="kpi-label">FII / FPI net</div><div class="flow-num ${fii.net >= 0 ? 'up' : 'down'}">${fii.net >= 0 ? '+' : ''}₹${fii.net.toLocaleString('en-IN')} Cr</div></div>
           <div><div class="kpi-label">DII net</div><div class="flow-num ${dii.net >= 0 ? 'up' : 'down'}">${dii.net >= 0 ? '+' : ''}₹${dii.net.toLocaleString('en-IN')} Cr</div></div>`;
       } else {
-        document.getElementById('flow-date').textContent = 'Relay pending';
+        document.getElementById('flow-date').textContent = 'Pending next session';
         document.getElementById('flow-kpi').innerHTML = '';
       }
 
-      // Material NSE Filings
       document.getElementById('filings-list').innerHTML = (d.filings || []).slice(0, 8).map(f => `
         <div class="event-item">
           <div>
@@ -551,9 +534,8 @@
           </div>
           ${f.pdf ? `<a class="filing-link" href="${esc(f.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}
         </div>
-      `).join('') || '<p style="color:var(--muted);font-size:14px">Deploy the updated worker.js (?route=announcements) to stream live NSE filings.</p>';
+      `).join('') || '<p style="color:var(--muted);font-size:14px">No material exchange filings in the last 4 days.</p>';
 
-      // Movers
       const mv = d.movers || {};
       document.getElementById('breakout-body').innerHTML = (mv.fresh_52w_breakouts || []).map(x => `
         <tr><td><strong>${esc(x.stock)}</strong></td><td class="num">₹${x.price.toLocaleString('en-IN')}</td><td class="num">${fmtNum(x.chg_1w)}</td></tr>
@@ -561,7 +543,6 @@
       document.getElementById('gainers-body').innerHTML = (mv.top_gainers_1w || []).map(x => `<tr><td><strong>${esc(x.stock)}</strong></td><td class="num">${fmtNum(x.chg_1w)}</td></tr>`).join('');
       document.getElementById('losers-body').innerHTML = (mv.top_losers_1w || []).map(x => `<tr><td><strong>${esc(x.stock)}</strong></td><td class="num">${fmtNum(x.chg_1w)}</td></tr>`).join('');
 
-      // Events & IPOs
       document.getElementById('events-list').innerHTML = (d.events || []).map(e => `
         <div class="event-item">
           <div><div class="event-title">${esc(e.title)}</div><div class="event-meta">${esc(e.date)}${e.time_ist ? ' · ' + esc(e.time_ist) : ''} · ${esc(e.region)} — ${esc(e.note)}</div></div>
@@ -569,7 +550,12 @@
         </div>`).join('') || '<p style="color:var(--muted);font-size:14px">No upcoming high-impact events queued.</p>';
 
       document.getElementById('ipo-body').innerHTML = (d.ipos || []).map(i => `
-        <tr><td><strong>${esc(i.company)}</strong></td><td style="color:var(--muted);font-size:12.5px">${esc(i.open)} – ${esc(i.close)}</td><td class="num">${esc(i.band)}</td><td class="num">${esc(i.size)}</td></tr>
+        <tr>
+          <td>${i.link ? `<a class="link-plain" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.company)} ↗</a>` : `<strong>${esc(i.company)}</strong>`}</td>
+          <td style="color:var(--muted);font-size:12.5px">${esc(i.open)}${i.close && i.close !== 'Radar' ? ' – ' + esc(i.close) : ''}</td>
+          <td class="num">${esc(i.band)}</td>
+          <td class="num">${esc(i.size)}</td>
+        </tr>
       `).join('') || '<tr><td colspan="4" style="color:var(--muted)">No active Mainboard IPOs.</td></tr>';
 
       document.getElementById('footer-sources').textContent = cov.sample_publishers?.length
