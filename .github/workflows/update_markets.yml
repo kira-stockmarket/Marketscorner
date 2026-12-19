@@ -24,12 +24,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: markets-corner-pipeline
+  cancel-in-progress: false
+
 jobs:
   build-market-intelligence:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -56,5 +62,6 @@ jobs:
             echo "No changes detected."
           else
             git commit -m "data: refresh markets snapshot [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git push
+            git pull --rebase --autostash -X theirs origin main
+            git push origin main
           fi
