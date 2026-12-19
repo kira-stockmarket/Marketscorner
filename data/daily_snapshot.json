@@ -1,5 +1,5 @@
 {
-  "updated_at": "19 Dec 2026 \u00b7 08:31 PM IST",
+  "updated_at": "19 Dec 2026 \u00b7 08:39 PM IST",
   "mode": "daily",
   "macro": [
     {
@@ -360,15 +360,6 @@
       "quadrant": "Leading"
     },
     {
-      "name": "Media",
-      "chg_1d": 0.0,
-      "chg_1w": 0.0,
-      "chg_1m": 0.0,
-      "rs_ratio": 100.0,
-      "rs_mom": 0.0,
-      "quadrant": "Leading"
-    },
-    {
       "name": "Realty",
       "chg_1d": -1.83,
       "chg_1w": -1.78,
@@ -396,12 +387,12 @@
       "quadrant": "Lagging"
     },
     {
-      "name": "Metal",
-      "chg_1d": 0.41,
-      "chg_1w": -0.03,
-      "chg_1m": -4.78,
-      "rs_ratio": 98.8,
-      "rs_mom": -6.63,
+      "name": "Infra",
+      "chg_1d": -0.14,
+      "chg_1w": -0.56,
+      "chg_1m": -2.11,
+      "rs_ratio": 98.74,
+      "rs_mom": -4.01,
       "quadrant": "Lagging"
     }
   ],
@@ -1372,7 +1363,7 @@
     ]
   },
   "breadth": {
-    "universe": "Nifty Liquid 75",
+    "universe": "Nifty Liquid 74",
     "valid_stocks": 72,
     "advances": 45,
     "declines": 27,
@@ -1428,6 +1419,69 @@
   "ipos": [],
   "news": [
     {
+      "title": "Kotak Mahindra Bank Gets RBI Approval to Acquire Up to 9.99% Stake in IndusInd Bank Within One Year",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWU82TXo0dnEyYUdIRkJQbmhUWU1aazdBYWU0ZFJ5V1hrU3JONUlUdnpjMlZ0Yk12TFBTeEg2X0pTTGVlUXM4QVZwWjRfdjNlaWxhR0VjX3FONUkyN3pIZWs5RHVLWmxzOFFNTGF0RUJIUldSOHBCVmZlWXUweDVXc2lWQzBpOXlWc3U5S05IVEs0RlNsYzdZeVBtaDRTdDIwRzVOek5OeVJnY0pyd2FkTVRIYndFWHRjdEFtN0dpbkFFX01KRkdOMkhVTjdVZjdnRFNBLWFIVU9SdG1k?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 06:44"
+    },
+    {
+      "title": "RBI Governor calls for \u2018firm and forceful\u2019 response to inflation; MPC minutes reveal 5-1 Vote for 50-bps Hike",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSWh2c2E1U3N5ZXpfc3VIUVhyNkxZRC0za1RXSGw3YnBIZWpwbTllTndac3NWN0FiQ1g4X2lUc2RhVG56RGZHR0owaksxLVZlaF9GYkw1ejl6YUtlVXN4ak5PSUlyd3pmN0RGZUNmYWJzblFxZllSX3AzcUU5SDc4SUhWUW5jV29JLV9UbnJwODYzY0tFRUhjZ19sNUp2c1BnZ211WXZtU0tmenNVbXF4WTlkdVAtNkpwZXFKM29VeUlEb2lUUlVwTGVTeVRTSW9adFRiY2Jtdmk3UjBCLUdrcWdsVG1yYU9HSndZUzQ3eXdfZjdlaEpxOGJtVW3SAYMCQVVfeXFMUHFBcUE5ZWdUbFpzY2pCRjVfQjhPUm1iaGRTVWU2MG5TWFFOYXhFVFdSa0djTGxyTkx1TmUyNE0wN1Jwb3dnXzBOSTZHWW5MMmJ1N0llSkN4LUx6TjdWYXlEZ243UnBxeHhUNk1TRzZFcFQ3X2pfY0FFdDQzbFBoQ3B4UGJmUkpaOW9jVTNTb3d0Vy1id1VGZ2tmWHktcXFzbnBYV05UZ3doX1QxYk1nd0swVWZETVp6ZkJQQ1QwLW9nd1RvMkJNSi1ZZmVrT1h3dHp4Tjg1QTItTGttdEJCYkwyUVJiY2hwQWVtR25PdEU2R2FuQ25TYVNGdjRFZ181M19fNA?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 09:50"
+    },
+    {
+      "title": "RBI governor flags need to reach people outside formal financial system",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNlpCVDdaMVhIU3h1cHJCVmN2dWRRaDRGUW5ITXpBeHpVZ2VQRk9tWnBuc2VsbzhhbldHQ0FpOE1ZeVF3ZmhweERMMTNPa09pQW9QOVlFWnRyUzRJcHo1b2RmN0dCR25wTm5NaE1LckxEYWtQWkVYcDlfbDN1NDk5aEV2bXFpQXdMV2ZMNXQ4MjhZZWJCb0R1WEp2TWtBZjZzakQ5WS1OMFNFMjZCZ0ZFbGVmU0pCS3V2dE5jYTYyWnZfNThaWWhPU01WVjZieDZrLXo5Y9IB2gFBVV95cUxNLVpEZEZvVGVPOTNOaE8yZU56eTUzMXZ5U2g3XzF1MDBjb1FyYnNDZnBiWXI5T19OclVLRjAtc0xaVTRieWxjNVoyRWJaQktnUTNYcDVnLV9ibnhlUWhpczdpZzcyUER4cVVpTFg5RzQzcnQ3RjFJNWUtZjBUdzBhN1djUFlMdzhXZWFnSFVza2YxMjBxZ3MxMTVNVk1VZFpZcHotVkdGOEtXa0F3S3lhQV82bkpQcGVLWDVRS3JKV2lMdzV2N3p4R29iaGk4YjBEUmpCTENEbDFFZw?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 14:22"
+    },
+    {
+      "title": "Central Board of RBI reviews global, domestic economic situation at 626th meet",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTDRkR3h2UTlobFFSUlNSaEt4cDBjdDFEZnpoNmNxd3dscnp6aTlITkwzOGo3VjFqNXYyYmlrTGxKd3J1SG1aVnZQaDRNMElLeFJQUGlramtvMmdiZFVTYkJsdGZnMmdZUlQ2c3ZaYkFjVmM1NnUwRXh3NzlNU2FGOFBxLXpLQ3RGWWx2VlVDMl9Dc1RWRXdnVDByWGJEalVaSHJ1SHp0azhjS21TeE5OVkhYa3NKTGJBZUo3WlNuZk80Q0YyeGR5c09kM2ZUaTRmRTFvdtIB2gFBVV95cUxQQ3BYV3pZaEk3cEJRYzdiNUtsTFkzMEFmY21QZHgwNzc4cjdBdGdaejZYQXc4NmhUSjcyUXpsU3ZPel82c25TUmhGWnZELVdsZjQ3YUZiUW94RHlEQTkzVWxpS25ZQnpKc05ieGtpX1U2MXBVaTVWY2VCLVdJcDhOaWZycGpZSWRIVnZ5MzVvM1ZTMzVhS01SSDVhYlhEWEJvSkZGOHdWczN4cWVCakdfeDFfSnpyV1pjUkRKMFF6V3RIYVRMcm40N3p1c2dvY3VGbUYtS2gzbGJyUQ?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 08:55"
+    },
+    {
+      "title": "FII DII Data: FIIs Buy \u20b910,393 Crore in 5 Days, Yet Nifty Falls 0.8%",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVnhKMFpFS0R3RXdPQ2kzZmVxTjF4MU1rai1lQnJ1dHZZUjk1WEN6MWhNdS0yN2ptcVdpdUJQQ2tJaHFwV0FGSHFQb2FfVmFQYzNFX1hQTEZFeDRrT2F4WU9Wdk1PalF3eGY5MnFEcHItLWNXRGJhbFB6RW80ZmM3dl96RQ?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 10:12"
+    },
+    {
+      "title": "Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared",
+      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRlVEUXRpSElOejFzOW43WTZoX09LME1tZ3pISVhZam9qS1kyM0syWktlSUJKWTNEbW43QUN4NmVZWVQwT0ttNGFNOW1LeUR3QUR6c09qcTZZOGlpZmhxOXpWVGxtRzRfWnBnM3FQaWowdFVOY0ZEX2dXcEtjSnBUemtYWTZibV9sSkgtQW55Ry1ZaTltYVlfOGJ5SnltQ2RtR3FEcDV0MjZBVldJZkJ4U05GdjFBZC04WXZpUV9fcUgzT3l4Z3lfM3RtUDc4QkE4MHplYzhGSm5XeWhsUEEwM1Z1OEFubDBxTkFLNlROLWE1YU90TTBmeFpVTTIxT1h1YmhoTmJNb0VyX2tYd2w40gGUAkFVX3lxTE5HNk9QWkRnakNOV200RVl4b0pzaW9ueWxGMDQtdHFkbFRDN3NyUkdsSDBsZTZtejE3aVR3ZXRGWVdmeDRnQ05QeUQwVS1GQ0g3QVNmZFk1STd5dHhZdE80U2d1S3pKdE1xV2MzcVRYeG5VczhNdjREcGFrSW5sdzBLTUo3WmZvUlg0Z1NEQzJ2MWpaQ1dXZEhqcGRQT2VLZG1uOEJISFVpcVpMaGZBSFBQT1B2QmlTUDF6SWxJMFlZSTMycEdZUWVieHNBREFhWE42WFRQUUl5TEs3UWRWemc3Q3BPSzh4SmotVnZaR19tQXd3OHVJckQxZVZVVG82dkJCcnhVYWJyb2xUTnAxZU1XbmEyag?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 10:01"
+    },
+    {
+      "title": "RBI Governor Sanjay Malhotra pushes banks to bring more people into formal financial system",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQLUx5ekMxbGtlU0FNQUo0bVZJbWltTWRjOG52UzgxWEhOVlIwRUJJRUxzemZIOGx2cTdxdXdLZmN4WDBzZ2dmTDRST1J4Z2Z4Tkd4RkxqUmZhS0IteF9FM0l4eElheEhyVWV5bFJONm9MTnA2dTBNbHZ3SnNJYWU1TTRHOUdIUXJJczVkeHg1LUVFNzBKcDFBeEZDNjRoZHNXZFVNcXliUE12YzBybmlhRVlnMjRNNGozUGkzU0RTTEhCdXo5OEx1OHBHWkgzWm12amE4WXd2OHZpNkk4MUVkSWxmbEE3Y0FXWjFrY0xsY1lUVzU5b1lVUGRmaG1RajUzQnhLVDNhQ3B5d9IBjwJBVV95cUxPaWRHR0lBS0c5TG4yamkxUldKREEtUm42dExmLTVGMGdlM2xmVUQ2Nnp4ZjFWLU1BeFA3ckpoVF9KTHN3SnFTd2lYRTVSVDB6SmgxNlZiWEsxekhYMEdGc21tdElYc004RUw1a0ZGVnVvWXZYSEhSQnNPc05CSWZzMzRJT1VLNkh2YzVvQ2I1X2NENk5tMlI3cGNBSkJqU0JNN0d3OV94VVZCdjlVWVNFU1A4b3pZN0RLR1dFSGN6SGhFU1hXRXNrdFVQSjRlV3hUNGJNS2djWV85cjhSTEI4Y2JRZ0xyVkhVVWo4aXk1OVZYSml5TFZZMlVYczBVa2xRZncyMFcyd0xRX2JlVm9Z?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 13:58"
+    },
+    {
+      "title": "Battery Smart files DRHP with SEBI for \u20b91,650 Crore IPO",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjJiTDJwSkNmNkV0MUZYemZUZkxqS1pOZ1F6VTB6R1VodlVlTmozV0dVT3ZJUHlhZUJIaWdZZmpueWFTU2JpckZlSTBWXzdoLVB2QnVCU2Jaa29YTWRUYWczbm1henZITFdMRS10RmVUbS0zMVo2dkhuT3BhblBDSXlOeHNuYnFzT1BUNmlVUGlybWtYZXhsU3lSOVk0Q2NLMzNBemluR3pHUm56TmRCMQ?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 13:35"
+    },
+    {
+      "title": "Falling energy prices, reversal in global rate hikes could limit further RBI rate hikes: ICICI Bank",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOSW80bjlid0hFWjk5QkZWcXpWZTd4S3hYUHJuQ1d1LVY1aTUxdEFISzV6YkNTRlBlZktmUjNneXhPM24yY1NKeEd2aWlQdWx4cGExaTRJYi1tWFhkcTFndWtCZFFCOVhxNkQtbXdlY3BmTGRnSm5OSkdUa0VLbTBwNTgwUHNNeFhud0stRnpvM25OanE4MDBlWTYwRDR4UXYycGNTLWNMS1piSFpZeEVaTWlnVWNJX3RVZjl1T2pTdi1FUW42S0lRdmMzVHA0aG15b2dGWXU0THZsSExrSkJKNGx0aw?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 10:02"
+    },
+    {
       "title": "Tech Mahindra beats Wipro market capitalisation, but IT stock wins on returns, revenue and profit? Check comparison",
       "link": "https://www.livemint.com/market/stock-market-news/tech-mahindra-beats-wipro-market-capitalisation-but-it-stock-wins-on-returns-revenue-and-profit-check-comparison-11797683875380.html",
       "source": "Livemint Markets",
@@ -1470,14 +1524,14 @@
       "published": "Sat, 19 Dec 2026 16:53"
     },
     {
-      "title": "Patanjali Foods buyback shock:  \u20b9965-crore share repurchase put on hold - What went wrong? Stock down 42% in 2026 YTD",
+      "title": "Patanjali Foods buyback shock:  \u20b9965-crore share repurchase put on hold",
       "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html",
       "source": "Livemint Markets",
       "category": "Markets",
       "published": "Sat, 19 Dec 2026 16:44"
     },
     {
-      "title": "US stock market: Micron Technology dividend explained - Check amount, record date, payment date, eligibility",
+      "title": "US stock market: Micron Technology dividend explained",
       "link": "https://www.livemint.com/market/stock-market-news/us-stock-market-micron-technology-dividend-explained-check-amount-record-date-payment-date-eligibility-11797675030407.html",
       "source": "Livemint Markets",
       "category": "Markets",
@@ -1496,13 +1550,6 @@
       "source": "Livemint Markets",
       "category": "Markets",
       "published": "Sat, 19 Dec 2026 15:08"
-    },
-    {
-      "title": "US Market Today: Micron shares crash 6% post Q1 results but Wall St rally extends to 3rd day: How Nvidia, AMD performed?",
-      "link": "https://www.livemint.com/market/stock-market-news/micron-shares-crash-6-after-q1-results-but-us-stock-market-rally-extends-to-3rd-day-how-nvidia-amd-performed-11797668605959.html",
-      "source": "Livemint Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 14:44"
     },
     {
       "title": "ECB raises rates to 2.75%, signals another increase in March if inflation fears mount: What could trigger another hike?",
@@ -1575,76 +1622,48 @@
       "published": "Wed, 16 Dec 2026 22:24"
     },
     {
-      "title": "The 17% edge: EU trade deal has a leg-up for labour-intensive exports from India",
-      "link": "https://www.livemint.com/economy/indiaeu-fta-to-boost-textiles-gems-and-jewellery-leather-exports-11797428291024.html",
-      "source": "Livemint Economy",
-      "category": "Macro",
-      "published": "Wed, 16 Dec 2026 22:05"
-    },
-    {
-      "title": "India, EU sign free trade agreement to reduce dependence on China, US",
-      "link": "https://www.livemint.com/economy/india-eu-free-trade-agreement-fta-11797434422580.html",
-      "source": "Livemint Economy",
-      "category": "Macro",
-      "published": "Wed, 16 Dec 2026 20:56"
-    },
-    {
       "title": "Nifty stuck in 25,000-26,100 range; consolidation may likely continue",
       "link": "https://economictimes.indiatimes.com/markets/stocks/news/nifty-stuck-in-25000-26100-range-consolidation-may-likely-continue/articleshow/136873341.cms",
       "source": "ET Markets",
       "category": "Markets",
       "published": "Sat, 19 Dec 2026 15:17"
-    },
-    {
-      "title": "India's future growth hinges on effective mobilisation of savings, investments: NSE CEO",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/indias-future-growth-hinges-on-effective-mobilisation-of-savings-investments-nse-ceo/articleshow/136873324.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 15:12"
-    },
-    {
-      "title": "Bitcoin\u2019s world of peril deepens as safe bonds offer nearly 5%",
-      "link": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/bitcoins-world-of-peril-deepens-as-safe-bonds-offer-nearly-5/articleshow/136873197.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 15:02"
-    },
-    {
-      "title": "Weight loss drug boom sends these 5 pharma stocks surging up to 145% in 2026. What lies ahead for the sector?",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/weight-loss-drug-boom-sends-these-5-pharma-stocks-surging-up-to-145-in-2026-what-lies-ahead-for-the-sector/slideshow/136873033.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 14:37"
-    },
-    {
-      "title": "Concurrent Gainers: 9 stocks gained for 5 days in a row",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/concurrent-gainers-9-stocks-gained-for-5-days-in-a-row/slideshow/136871497.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 12:50"
-    },
-    {
-      "title": "Best smallcap stocks of 2026! HFCL, Honasa Consumer, and 8 others make the list. Own any?",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/best-smallcap-stocks-of-2026-hfcl-honasa-consumer-and-8-others-make-the-list-own-any/slideshow/136871344.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 12:35"
-    },
-    {
-      "title": "\u200bRadhakishan Damani\u2019s portfolio: Top 5 laggards of 2026 and stocks that bucked the trend",
-      "link": "https://economictimes.indiatimes.com/markets/stocks/news/radhakishan-damanis-portfolio-top-5-laggards-of-2026-and-stocks-that-bucked-the-trend/slideshow/136871169.cms",
-      "source": "ET Markets",
-      "category": "Markets",
-      "published": "Sat, 19 Dec 2026 12:24"
     }
   ],
   "insights": {
-    "headline": "Rotational \u00b7 Selective Stock Picker's Tape",
-    "summary": "Market Health sits at 64/100 with 76.4% of Nifty Liquid 75 stocks holding above their 50 DMA.",
+    "headline": "Selective Stock Picking Flourishes Amid Rangebound Nifty Consolidation",
+    "summary": "Nifty 50 closed up 0.27 percent at 25,728.55 while market breadth showed 45 advances against 27 declines, with FIIs buying \u20b910,393 crore over five days despite index headwinds. Global risk assets advanced strongly as the S&P 500 rose 1.46 percent and India VIX dropped 5.44 percent to 13.39.",
     "bullets": [
-      "Breadth & Structure: 45 advances vs 27 declines; 70.8% remain in long-term uptrends (>200 DMA).",
-      "Relative Rotation: Leadership concentrated in Pharma, Auto, FMCG, while Realty, PSU Bank trail Nifty 50.",
-      "Catalyst Radar: 3 high-impact domestic and global macro events queued over the next 21 days."
-    ]
+      "Price vs Breadth & Flows: Nifty 50 gained 0.27 percent with a health score of 64 in a rotational regime, supported by 76.4 percent of stocks above their 50dma despite being rangebound for 17 sessions.",
+      "Sectoral Rotation: Pharma and Bank sectors lead with relative strength ratios of 106.05 and 100.27 respectively, while Realty and Infra lag with RS ratios of 97.95 and 98.74.",
+      "Risk & Playbook Ahead: Key watch includes upcoming BOJ policy rate decisions on December 18 and Brent crude holding at 90.02 USD."
+    ],
+    "news_highlights": [
+      {
+        "tag": "Policy",
+        "title": "Kotak Mahindra Bank Secures RBI Approval for IndusInd Bank Stake",
+        "why_it_matters": "Allows Kotak Mahindra Bank to acquire up to a 9.99 percent stake within one year, driving consolidation plays in the banking sector.",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWU82TXo0dnEyYUdIRkJQbmhUWU1aazdBYWU0ZFJ5V1hrU3JONUlUdnpjMlZ0Yk12TFBTeEg2X0pTTGVlUXM4QVZwWjRfdjNlaWxhR0VjX3FONUkyN3pIZWs5RHVLWmxzOFFNTGF0RUJIUldSOHBCVmZlWXUweDVXc2lWQzBpOXlWc3U5S05IVEs0RlNsYzdZeVBtaDRTdDIwRzVOek5OeVJnY0pyd2FkTVRIYndFWHRjdEFtN0dpbkFFX01KRkdOMkhVTjdVZjdnRFNBLWFIVU9SdG1k?oc=5"
+      },
+      {
+        "tag": "Markets",
+        "title": "FIIs Buy \u20b910,393 Crore in Five Days Even as Nifty Dips",
+        "why_it_matters": "Highlights strong institutional accumulation beneath the surface despite a minor 0.8 percent weekly decline in the benchmark index.",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVnhKMFpFS0R3RXdPQ2kzZmVxTjF4MU1rai1lQnJ1dHZZUjk1WEN6MWhNdS0yN2ptcVdpdUJQQ2tJaHFwV0FGSHFQb2FfVmFQYzNFX1hQTEZFeDRrT2F4WU9Wdk1PalF3eGY5MnFEcHItLWNXRGJhbFB6RW80ZmM3dl96RQ?oc=5"
+      },
+      {
+        "tag": "Policy",
+        "title": "RBI Governor Demands Firm Response to Inflation Amid Rate Hike",
+        "why_it_matters": "MPC minutes revealing a 5-1 vote for a 50-bps hike underscore continued monetary tightness impacting lending and fixed deposit rates.",
+        "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSWh2c2E1U3N5ZXpfc3VIUVhyNkxZRC0za1RXSGw3YnBIZWpwbTllTndac3NWN0FiQ1g4X2lUc2RhVG56RGZHR0owaksxLVZlaF9GYkw1ejl6YUtlVXN4ak5PSUlyd3pmN0RGZUNmYWJzblFxZllSX3AzcUU5SDc4SUhWUW5jV29JLV9UbnJwODYzY0tFRUhjZ19sNUp2c1BnZ211WXZtU0tmenNVbXF4WTlkdVAtNkpwZXFKM29VeUlEb2lUUlVwTGVTeVRTSW9adFRiY2Jtdmk3UjBCLUdrcWdsVG1yYU9HSndZUzQ3eXdfZjdlaEpxOGJtVW3SAYMCQVVfeXFMUHFBcUE5ZWdUbFpzY2pCRjVfQjhPUm1iaGRTVWU2MG5TWFFOYXhFVFdSa0djTGxyTkx1TmUyNE0wN1Jwb3dnXzBOSTZHWW5MMmJ1N0llSkN4LUx6TjdWYXlEZ243UnBxeHhUNk1TRzZFcFQ3X2pfY0FFdDQzbFBoQ3B4UGJmUkpaOW9jVTNTb3d0Vy1id1VGZ2tmWHktcXFzbnBYV05UZ3doX1QxYk1nd0swVWZETVp6ZkJQQ1QwLW9nd1RvMkJNSi1ZZmVrT1h3dHp4Tjg1QTItTGttdEJCYkwyUVJiY2hwQWVtR25PdEU2R2FuQ25TYVNGdjRFZ181M19fNA?oc=5"
+      },
+      {
+        "tag": "Earnings",
+        "title": "Battery Smart Files DRHP with SEBI for \u20b91,650 Crore IPO",
+        "why_it_matters": "Demonstrates sustained primary market activity and investor appetite for green energy and EV infrastructure plays.",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjJiTDJwSkNmNkV0MUZYemZUZkxqS1pOZ1F6VTB6R1VodlVlTmozV0dVT3ZJUHlhZUJIaWdZZmpueWFTU2JpckZlSTBWXzdoLVB2QnVCU2Jaa29YTWRUYWczbm1henZITFdMRS10RmVUbS0zMVo2dkhuT3BhblBDSXlOeHNuYnFzT1BUNmlVUGlybWtYZXhsU3lSOVk0Q2NLMzNBemluR3pHUm56TmRCMQ?oc=5"
+      }
+    ],
+    "ai_powered": true,
+    "model": "gemini-3.5-flash-lite"
   }
 }

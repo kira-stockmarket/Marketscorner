@@ -1,0 +1,1669 @@
+{
+  "updated_at": "19 Dec 2026 \u00b7 08:39 PM IST",
+  "mode": "daily",
+  "macro": [
+    {
+      "name": "NIFTY 50",
+      "group": "India",
+      "price": 25728.55,
+      "chg_1d": 0.27,
+      "chg_1w": -0.75,
+      "chg_1m": 1.98,
+      "chg_3m": 10.81,
+      "sparkline": [
+        25800.6,
+        25349.65,
+        25819.25,
+        25884.5,
+        25607.2,
+        26150.55,
+        25893.25,
+        25670.0,
+        25648.5,
+        25698.9,
+        25921.2,
+        25935.35,
+        25963.35,
+        25719.45,
+        25921.8,
+        25931.5,
+        25900.6,
+        25666.7,
+        25660.25,
+        25728.55
+      ]
+    },
+    {
+      "name": "SENSEX",
+      "group": "India",
+      "price": 83654.4,
+      "chg_1d": 0.08,
+      "chg_1w": -1.12,
+      "chg_1m": 1.98,
+      "chg_3m": 12.53,
+      "sparkline": [
+        83919.71,
+        82435.99,
+        83938.28,
+        84328.59,
+        83339.26,
+        85021.02,
+        84483.08,
+        83630.69,
+        83367.37,
+        83796.94,
+        84478.13,
+        84406.94,
+        84512.45,
+        83839.77,
+        84605.19,
+        84602.55,
+        84459.91,
+        83537.32,
+        83586.55,
+        83654.4
+      ]
+    },
+    {
+      "name": "NIFTY BANK",
+      "group": "India",
+      "price": 63909.6,
+      "chg_1d": 0.52,
+      "chg_1w": -1.0,
+      "chg_1m": 3.02,
+      "chg_3m": 13.53,
+      "sparkline": [
+        64635.2,
+        62585.35,
+        63703.25,
+        63535.3,
+        63040.9,
+        64787.15,
+        64168.05,
+        63785.55,
+        63275.7,
+        64118.75,
+        64265.6,
+        64155.65,
+        64295.95,
+        63869.55,
+        64552.9,
+        64391.65,
+        64081.75,
+        63250.95,
+        63579.75,
+        63909.6
+      ]
+    },
+    {
+      "name": "INDIA VIX",
+      "group": "Volatility",
+      "price": 13.39,
+      "chg_1d": -5.44,
+      "chg_1w": -9.83,
+      "chg_1m": -14.0,
+      "chg_3m": 1.67,
+      "sparkline": [
+        17.32,
+        17.7,
+        17.67,
+        16.84,
+        16.55,
+        16.16,
+        15.77,
+        16.1,
+        15.31,
+        15.06,
+        14.96,
+        14.43,
+        14.45,
+        14.52,
+        14.85,
+        14.97,
+        14.25,
+        14.58,
+        14.16,
+        13.39
+      ]
+    },
+    {
+      "name": "S&P 500",
+      "group": "Global",
+      "price": 7301.33,
+      "chg_1d": 1.46,
+      "chg_1w": 3.33,
+      "chg_1m": -0.3,
+      "chg_3m": -5.97,
+      "sparkline": [
+        6910.39,
+        7237.17,
+        7201.09,
+        7182.78,
+        7297.49,
+        7344.73,
+        7404.2,
+        7401.26,
+        7405.98,
+        7297.07,
+        7222.54,
+        7257.08,
+        7258.07,
+        7046.57,
+        7066.17,
+        6984.58,
+        6893.46,
+        6974.08,
+        7196.6,
+        7301.33
+      ]
+    },
+    {
+      "name": "NASDAQ 100",
+      "group": "Global",
+      "price": 27826.76,
+      "chg_1d": 1.53,
+      "chg_1w": 5.75,
+      "chg_1m": 2.62,
+      "chg_3m": -8.71,
+      "sparkline": [
+        25028.98,
+        26746.1,
+        26214.17,
+        26046.9,
+        26726.39,
+        27065.43,
+        27523.77,
+        27367.56,
+        27610.99,
+        26895.39,
+        26454.18,
+        26691.38,
+        26852.44,
+        25980.12,
+        26312.85,
+        25951.63,
+        25728.48,
+        26252.68,
+        27406.29,
+        27826.76
+      ]
+    },
+    {
+      "name": "US 10Y YIELD",
+      "group": "Rates",
+      "price": 4.98,
+      "chg_1d": 0.16,
+      "chg_1w": 1.97,
+      "chg_1m": -1.72,
+      "chg_3m": 0.32,
+      "sparkline": [
+        4.91,
+        4.92,
+        4.9,
+        4.85,
+        4.94,
+        4.92,
+        5.05,
+        5.08,
+        5.08,
+        5.02,
+        5.0,
+        5.0,
+        4.94,
+        4.93,
+        4.88,
+        4.86,
+        4.84,
+        4.89,
+        4.97,
+        4.98
+      ]
+    },
+    {
+      "name": "BRENT CRUDE",
+      "group": "Commodities",
+      "price": 90.02,
+      "chg_1d": 0.4,
+      "chg_1w": 6.19,
+      "chg_1m": -2.1,
+      "chg_3m": -10.29,
+      "sparkline": [
+        92.57,
+        89.37,
+        91.4,
+        94.61,
+        95.44,
+        95.66,
+        94.79,
+        95.33,
+        92.94,
+        91.63,
+        89.89,
+        90.75,
+        89.7,
+        90.18,
+        84.77,
+        84.78,
+        83.17,
+        86.18,
+        89.66,
+        90.02
+      ]
+    },
+    {
+      "name": "GOLD",
+      "group": "Commodities",
+      "price": 3677.9,
+      "chg_1d": -1.52,
+      "chg_1w": -1.76,
+      "chg_1m": -1.71,
+      "chg_3m": -16.1,
+      "sparkline": [
+        3515.4,
+        3651.4,
+        3561.9,
+        3535.8,
+        3639.6,
+        3665.8,
+        3627.7,
+        3679.5,
+        3770.9,
+        3783.3,
+        3784.8,
+        3797.1,
+        3801.8,
+        3745.8,
+        3743.7,
+        3689.6,
+        3738.1,
+        3638.8,
+        3734.6,
+        3677.9
+      ]
+    },
+    {
+      "name": "USD / INR",
+      "group": "FX",
+      "price": 92.31,
+      "chg_1d": 0.02,
+      "chg_1w": -0.08,
+      "chg_1m": -1.06,
+      "chg_3m": -3.53,
+      "sparkline": [
+        92.92,
+        92.81,
+        92.24,
+        92.45,
+        92.99,
+        92.27,
+        92.53,
+        92.99,
+        92.25,
+        92.97,
+        92.73,
+        92.54,
+        92.5,
+        92.75,
+        92.38,
+        92.18,
+        92.01,
+        92.1,
+        92.3,
+        92.31
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Pharma",
+      "chg_1d": 1.48,
+      "chg_1w": 4.86,
+      "chg_1m": 12.39,
+      "rs_ratio": 106.05,
+      "rs_mom": 10.2,
+      "quadrant": "Leading"
+    },
+    {
+      "name": "IT",
+      "chg_1d": 1.35,
+      "chg_1w": -4.38,
+      "chg_1m": 4.58,
+      "rs_ratio": 98.63,
+      "rs_mom": 2.54,
+      "quadrant": "Improving"
+    },
+    {
+      "name": "Auto",
+      "chg_1d": -0.14,
+      "chg_1w": -1.06,
+      "chg_1m": 3.66,
+      "rs_ratio": 100.1,
+      "rs_mom": 1.64,
+      "quadrant": "Leading"
+    },
+    {
+      "name": "FMCG",
+      "chg_1d": 0.45,
+      "chg_1w": -0.09,
+      "chg_1m": 3.23,
+      "rs_ratio": 100.17,
+      "rs_mom": 1.22,
+      "quadrant": "Leading"
+    },
+    {
+      "name": "Bank",
+      "chg_1d": 0.52,
+      "chg_1w": -1.0,
+      "chg_1m": 3.02,
+      "rs_ratio": 100.27,
+      "rs_mom": 1.01,
+      "quadrant": "Leading"
+    },
+    {
+      "name": "Realty",
+      "chg_1d": -1.83,
+      "chg_1w": -1.78,
+      "chg_1m": 1.2,
+      "rs_ratio": 97.95,
+      "rs_mom": -0.77,
+      "quadrant": "Lagging"
+    },
+    {
+      "name": "PSU Bank",
+      "chg_1d": 3.13,
+      "chg_1w": -2.78,
+      "chg_1m": 0.34,
+      "rs_ratio": 99.94,
+      "rs_mom": -1.61,
+      "quadrant": "Lagging"
+    },
+    {
+      "name": "Energy",
+      "chg_1d": 0.31,
+      "chg_1w": -0.37,
+      "chg_1m": -1.12,
+      "rs_ratio": 99.38,
+      "rs_mom": -3.04,
+      "quadrant": "Lagging"
+    },
+    {
+      "name": "Infra",
+      "chg_1d": -0.14,
+      "chg_1w": -0.56,
+      "chg_1m": -2.11,
+      "rs_ratio": 98.74,
+      "rs_mom": -4.01,
+      "quadrant": "Lagging"
+    }
+  ],
+  "charts": {
+    "nifty": [
+      {
+        "time": "2026-06-29",
+        "value": 23946.25
+      },
+      {
+        "time": "2026-06-30",
+        "value": 23865.75
+      },
+      {
+        "time": "2026-07-01",
+        "value": 24005.85
+      },
+      {
+        "time": "2026-07-02",
+        "value": 24175.7
+      },
+      {
+        "time": "2026-07-03",
+        "value": 24270.85
+      },
+      {
+        "time": "2026-07-06",
+        "value": 24430.35
+      },
+      {
+        "time": "2026-07-07",
+        "value": 24398.7
+      },
+      {
+        "time": "2026-07-08",
+        "value": 23882.05
+      },
+      {
+        "time": "2026-07-09",
+        "value": 23962.8
+      },
+      {
+        "time": "2026-07-10",
+        "value": 24206.9
+      },
+      {
+        "time": "2026-07-13",
+        "value": 24211.0
+      },
+      {
+        "time": "2026-07-14",
+        "value": 24052.05
+      },
+      {
+        "time": "2026-07-15",
+        "value": 24078.5
+      },
+      {
+        "time": "2026-07-16",
+        "value": 24072.75
+      },
+      {
+        "time": "2026-07-17",
+        "value": 24334.3
+      },
+      {
+        "time": "2026-07-20",
+        "value": 24238.5
+      },
+      {
+        "time": "2026-07-21",
+        "value": 24187.7
+      },
+      {
+        "time": "2026-07-22",
+        "value": 23996.25
+      },
+      {
+        "time": "2026-07-23",
+        "value": 23869.6
+      },
+      {
+        "time": "2026-07-24",
+        "value": 23767.45
+      },
+      {
+        "time": "2026-07-27",
+        "value": 23995.95
+      },
+      {
+        "time": "2026-07-28",
+        "value": 23985.35
+      },
+      {
+        "time": "2026-07-29",
+        "value": 24250.2
+      },
+      {
+        "time": "2026-07-30",
+        "value": 24317.15
+      },
+      {
+        "time": "2026-07-31",
+        "value": 24383.6
+      },
+      {
+        "time": "2026-08-03",
+        "value": 24774.3
+      },
+      {
+        "time": "2026-08-04",
+        "value": 24614.9
+      },
+      {
+        "time": "2026-08-05",
+        "value": 24624.65
+      },
+      {
+        "time": "2026-08-06",
+        "value": 24636.0
+      },
+      {
+        "time": "2026-08-07",
+        "value": 24570.65
+      },
+      {
+        "time": "2026-08-10",
+        "value": 24583.8
+      },
+      {
+        "time": "2026-08-11",
+        "value": 24471.7
+      },
+      {
+        "time": "2026-08-12",
+        "value": 24435.95
+      },
+      {
+        "time": "2026-08-13",
+        "value": 24395.85
+      },
+      {
+        "time": "2026-08-14",
+        "value": 24366.0
+      },
+      {
+        "time": "2026-08-17",
+        "value": 24287.65
+      },
+      {
+        "time": "2026-08-18",
+        "value": 24154.9
+      },
+      {
+        "time": "2026-08-19",
+        "value": 24078.3
+      },
+      {
+        "time": "2026-08-20",
+        "value": 24231.85
+      },
+      {
+        "time": "2026-08-21",
+        "value": 24252.0
+      },
+      {
+        "time": "2026-08-24",
+        "value": 24219.05
+      },
+      {
+        "time": "2026-08-25",
+        "value": 24334.55
+      },
+      {
+        "time": "2026-08-26",
+        "value": 24207.75
+      },
+      {
+        "time": "2026-08-27",
+        "value": 24090.85
+      },
+      {
+        "time": "2026-08-28",
+        "value": 24175.65
+      },
+      {
+        "time": "2026-08-31",
+        "value": 24080.4
+      },
+      {
+        "time": "2026-09-01",
+        "value": 24055.8
+      },
+      {
+        "time": "2026-09-02",
+        "value": 23914.45
+      },
+      {
+        "time": "2026-09-03",
+        "value": 23873.45
+      },
+      {
+        "time": "2026-09-04",
+        "value": 23897.7
+      },
+      {
+        "time": "2026-09-07",
+        "value": 23779.15
+      },
+      {
+        "time": "2026-09-08",
+        "value": 23635.1
+      },
+      {
+        "time": "2026-09-09",
+        "value": 23431.5
+      },
+      {
+        "time": "2026-09-10",
+        "value": 23477.8
+      },
+      {
+        "time": "2026-09-11",
+        "value": 23398.1
+      },
+      {
+        "time": "2026-09-15",
+        "value": 23118.6
+      },
+      {
+        "time": "2026-09-16",
+        "value": 23217.6
+      },
+      {
+        "time": "2026-09-17",
+        "value": 23270.6
+      },
+      {
+        "time": "2026-09-18",
+        "value": 23346.4
+      },
+      {
+        "time": "2026-09-21",
+        "value": 23414.3
+      },
+      {
+        "time": "2026-09-22",
+        "value": 23329.0
+      },
+      {
+        "time": "2026-09-23",
+        "value": 23446.8
+      },
+      {
+        "time": "2026-09-24",
+        "value": 23063.1
+      },
+      {
+        "time": "2026-09-25",
+        "value": 23140.5
+      },
+      {
+        "time": "2026-09-28",
+        "value": 22780.25
+      },
+      {
+        "time": "2026-09-29",
+        "value": 22716.2
+      },
+      {
+        "time": "2026-09-30",
+        "value": 22620.45
+      },
+      {
+        "time": "2026-10-01",
+        "value": 22421.95
+      },
+      {
+        "time": "2026-10-05",
+        "value": 22555.75
+      },
+      {
+        "time": "2026-10-06",
+        "value": 22776.1
+      },
+      {
+        "time": "2026-10-07",
+        "value": 22603.05
+      },
+      {
+        "time": "2026-10-08",
+        "value": 22231.8
+      },
+      {
+        "time": "2026-10-09",
+        "value": 22520.45
+      },
+      {
+        "time": "2026-10-12",
+        "value": 22363.35
+      },
+      {
+        "time": "2026-10-13",
+        "value": 22721.95
+      },
+      {
+        "time": "2026-10-14",
+        "value": 22622.7
+      },
+      {
+        "time": "2026-10-15",
+        "value": 22997.35
+      },
+      {
+        "time": "2026-10-16",
+        "value": 23146.15
+      },
+      {
+        "time": "2026-10-19",
+        "value": 22888.95
+      },
+      {
+        "time": "2026-10-21",
+        "value": 22811.35
+      },
+      {
+        "time": "2026-10-22",
+        "value": 22687.65
+      },
+      {
+        "time": "2026-10-23",
+        "value": 22600.0
+      },
+      {
+        "time": "2026-10-26",
+        "value": 22753.2
+      },
+      {
+        "time": "2026-10-27",
+        "value": 22749.75
+      },
+      {
+        "time": "2026-10-28",
+        "value": 22698.85
+      },
+      {
+        "time": "2026-10-29",
+        "value": 22936.75
+      },
+      {
+        "time": "2026-10-30",
+        "value": 23053.1
+      },
+      {
+        "time": "2026-11-02",
+        "value": 23440.8
+      },
+      {
+        "time": "2026-11-03",
+        "value": 23810.85
+      },
+      {
+        "time": "2026-11-04",
+        "value": 23960.6
+      },
+      {
+        "time": "2026-11-05",
+        "value": 24536.6
+      },
+      {
+        "time": "2026-11-06",
+        "value": 25030.35
+      },
+      {
+        "time": "2026-11-09",
+        "value": 25044.65
+      },
+      {
+        "time": "2026-11-11",
+        "value": 25255.05
+      },
+      {
+        "time": "2026-11-12",
+        "value": 25299.35
+      },
+      {
+        "time": "2026-11-13",
+        "value": 25144.3
+      },
+      {
+        "time": "2026-11-16",
+        "value": 25291.1
+      },
+      {
+        "time": "2026-11-17",
+        "value": 25387.4
+      },
+      {
+        "time": "2026-11-18",
+        "value": 25227.95
+      },
+      {
+        "time": "2026-11-19",
+        "value": 25514.3
+      },
+      {
+        "time": "2026-11-20",
+        "value": 25800.6
+      },
+      {
+        "time": "2026-11-23",
+        "value": 25349.65
+      },
+      {
+        "time": "2026-11-25",
+        "value": 25819.25
+      },
+      {
+        "time": "2026-11-26",
+        "value": 25884.5
+      },
+      {
+        "time": "2026-11-27",
+        "value": 25607.2
+      },
+      {
+        "time": "2026-11-30",
+        "value": 26150.55
+      },
+      {
+        "time": "2026-12-01",
+        "value": 25893.25
+      },
+      {
+        "time": "2026-12-02",
+        "value": 25670.0
+      },
+      {
+        "time": "2026-12-03",
+        "value": 25648.5
+      },
+      {
+        "time": "2026-12-04",
+        "value": 25698.9
+      },
+      {
+        "time": "2026-12-07",
+        "value": 25921.2
+      },
+      {
+        "time": "2026-12-08",
+        "value": 25935.35
+      },
+      {
+        "time": "2026-12-09",
+        "value": 25963.35
+      },
+      {
+        "time": "2026-12-10",
+        "value": 25719.45
+      },
+      {
+        "time": "2026-12-11",
+        "value": 25921.8
+      },
+      {
+        "time": "2026-12-14",
+        "value": 25931.5
+      },
+      {
+        "time": "2026-12-15",
+        "value": 25900.6
+      },
+      {
+        "time": "2026-12-16",
+        "value": 25666.7
+      },
+      {
+        "time": "2026-12-17",
+        "value": 25660.25
+      },
+      {
+        "time": "2026-12-18",
+        "value": 25728.55
+      }
+    ],
+    "dma50": [
+      {
+        "time": "2026-06-29",
+        "value": 23846.26
+      },
+      {
+        "time": "2026-06-30",
+        "value": 23839.64
+      },
+      {
+        "time": "2026-07-01",
+        "value": 23832.68
+      },
+      {
+        "time": "2026-07-02",
+        "value": 23828.9
+      },
+      {
+        "time": "2026-07-03",
+        "value": 23822.79
+      },
+      {
+        "time": "2026-07-06",
+        "value": 23823.83
+      },
+      {
+        "time": "2026-07-07",
+        "value": 23828.34
+      },
+      {
+        "time": "2026-07-08",
+        "value": 23828.03
+      },
+      {
+        "time": "2026-07-09",
+        "value": 23825.43
+      },
+      {
+        "time": "2026-07-10",
+        "value": 23829.65
+      },
+      {
+        "time": "2026-07-13",
+        "value": 23830.32
+      },
+      {
+        "time": "2026-07-14",
+        "value": 23831.41
+      },
+      {
+        "time": "2026-07-15",
+        "value": 23830.59
+      },
+      {
+        "time": "2026-07-16",
+        "value": 23831.39
+      },
+      {
+        "time": "2026-07-17",
+        "value": 23831.46
+      },
+      {
+        "time": "2026-07-20",
+        "value": 23829.7
+      },
+      {
+        "time": "2026-07-21",
+        "value": 23829.93
+      },
+      {
+        "time": "2026-07-22",
+        "value": 23833.54
+      },
+      {
+        "time": "2026-07-23",
+        "value": 23843.34
+      },
+      {
+        "time": "2026-07-24",
+        "value": 23850.43
+      },
+      {
+        "time": "2026-07-27",
+        "value": 23856.56
+      },
+      {
+        "time": "2026-07-28",
+        "value": 23863.4
+      },
+      {
+        "time": "2026-07-29",
+        "value": 23875.4
+      },
+      {
+        "time": "2026-07-30",
+        "value": 23889.39
+      },
+      {
+        "time": "2026-07-31",
+        "value": 23903.88
+      },
+      {
+        "time": "2026-08-03",
+        "value": 23926.27
+      },
+      {
+        "time": "2026-08-04",
+        "value": 23944.18
+      },
+      {
+        "time": "2026-08-05",
+        "value": 23956.04
+      },
+      {
+        "time": "2026-08-06",
+        "value": 23970.49
+      },
+      {
+        "time": "2026-08-07",
+        "value": 23983.76
+      },
+      {
+        "time": "2026-08-10",
+        "value": 24004.48
+      },
+      {
+        "time": "2026-08-11",
+        "value": 24026.26
+      },
+      {
+        "time": "2026-08-12",
+        "value": 24045.31
+      },
+      {
+        "time": "2026-08-13",
+        "value": 24065.11
+      },
+      {
+        "time": "2026-08-14",
+        "value": 24084.1
+      },
+      {
+        "time": "2026-08-17",
+        "value": 24102.52
+      },
+      {
+        "time": "2026-08-18",
+        "value": 24123.16
+      },
+      {
+        "time": "2026-08-19",
+        "value": 24139.88
+      },
+      {
+        "time": "2026-08-20",
+        "value": 24160.22
+      },
+      {
+        "time": "2026-08-21",
+        "value": 24182.03
+      },
+      {
+        "time": "2026-08-24",
+        "value": 24193.95
+      },
+      {
+        "time": "2026-08-25",
+        "value": 24203.56
+      },
+      {
+        "time": "2026-08-26",
+        "value": 24207.94
+      },
+      {
+        "time": "2026-08-27",
+        "value": 24208.04
+      },
+      {
+        "time": "2026-08-28",
+        "value": 24208.19
+      },
+      {
+        "time": "2026-08-31",
+        "value": 24209.54
+      },
+      {
+        "time": "2026-09-01",
+        "value": 24208.6
+      },
+      {
+        "time": "2026-09-02",
+        "value": 24210.4
+      },
+      {
+        "time": "2026-09-03",
+        "value": 24207.44
+      },
+      {
+        "time": "2026-09-04",
+        "value": 24204.27
+      },
+      {
+        "time": "2026-09-07",
+        "value": 24200.93
+      },
+      {
+        "time": "2026-09-08",
+        "value": 24196.32
+      },
+      {
+        "time": "2026-09-09",
+        "value": 24184.83
+      },
+      {
+        "time": "2026-09-10",
+        "value": 24170.87
+      },
+      {
+        "time": "2026-09-11",
+        "value": 24153.42
+      },
+      {
+        "time": "2026-09-15",
+        "value": 24127.18
+      },
+      {
+        "time": "2026-09-16",
+        "value": 24103.56
+      },
+      {
+        "time": "2026-09-17",
+        "value": 24091.33
+      },
+      {
+        "time": "2026-09-18",
+        "value": 24079.01
+      },
+      {
+        "time": "2026-09-21",
+        "value": 24063.15
+      },
+      {
+        "time": "2026-09-22",
+        "value": 24045.51
+      },
+      {
+        "time": "2026-09-23",
+        "value": 24033.41
+      },
+      {
+        "time": "2026-09-24",
+        "value": 24013.1
+      },
+      {
+        "time": "2026-09-25",
+        "value": 23994.46
+      },
+      {
+        "time": "2026-09-28",
+        "value": 23963.37
+      },
+      {
+        "time": "2026-09-29",
+        "value": 23932.93
+      },
+      {
+        "time": "2026-09-30",
+        "value": 23901.58
+      },
+      {
+        "time": "2026-10-01",
+        "value": 23870.1
+      },
+      {
+        "time": "2026-10-05",
+        "value": 23843.82
+      },
+      {
+        "time": "2026-10-06",
+        "value": 23823.99
+      },
+      {
+        "time": "2026-10-07",
+        "value": 23796.13
+      },
+      {
+        "time": "2026-10-08",
+        "value": 23761.06
+      },
+      {
+        "time": "2026-10-09",
+        "value": 23726.47
+      },
+      {
+        "time": "2026-10-12",
+        "value": 23687.39
+      },
+      {
+        "time": "2026-10-13",
+        "value": 23654.16
+      },
+      {
+        "time": "2026-10-14",
+        "value": 23611.13
+      },
+      {
+        "time": "2026-10-15",
+        "value": 23578.78
+      },
+      {
+        "time": "2026-10-16",
+        "value": 23549.21
+      },
+      {
+        "time": "2026-10-19",
+        "value": 23514.27
+      },
+      {
+        "time": "2026-10-21",
+        "value": 23479.08
+      },
+      {
+        "time": "2026-10-22",
+        "value": 23441.16
+      },
+      {
+        "time": "2026-10-23",
+        "value": 23403.72
+      },
+      {
+        "time": "2026-10-26",
+        "value": 23370.07
+      },
+      {
+        "time": "2026-10-27",
+        "value": 23337.15
+      },
+      {
+        "time": "2026-10-28",
+        "value": 23303.8
+      },
+      {
+        "time": "2026-10-29",
+        "value": 23276.78
+      },
+      {
+        "time": "2026-10-30",
+        "value": 23254.75
+      },
+      {
+        "time": "2026-11-02",
+        "value": 23242.0
+      },
+      {
+        "time": "2026-11-03",
+        "value": 23233.58
+      },
+      {
+        "time": "2026-11-04",
+        "value": 23227.75
+      },
+      {
+        "time": "2026-11-05",
+        "value": 23234.1
+      },
+      {
+        "time": "2026-11-06",
+        "value": 23248.02
+      },
+      {
+        "time": "2026-11-09",
+        "value": 23264.76
+      },
+      {
+        "time": "2026-11-11",
+        "value": 23288.04
+      },
+      {
+        "time": "2026-11-12",
+        "value": 23310.51
+      },
+      {
+        "time": "2026-11-13",
+        "value": 23331.79
+      },
+      {
+        "time": "2026-11-16",
+        "value": 23356.5
+      },
+      {
+        "time": "2026-11-17",
+        "value": 23385.96
+      },
+      {
+        "time": "2026-11-18",
+        "value": 23413.05
+      },
+      {
+        "time": "2026-11-19",
+        "value": 23445.38
+      },
+      {
+        "time": "2026-11-20",
+        "value": 23485.81
+      },
+      {
+        "time": "2026-11-23",
+        "value": 23520.1
+      },
+      {
+        "time": "2026-11-25",
+        "value": 23567.85
+      },
+      {
+        "time": "2026-11-26",
+        "value": 23615.99
+      },
+      {
+        "time": "2026-11-27",
+        "value": 23660.17
+      },
+      {
+        "time": "2026-11-30",
+        "value": 23720.81
+      },
+      {
+        "time": "2026-12-01",
+        "value": 23774.32
+      },
+      {
+        "time": "2026-12-02",
+        "value": 23822.31
+      },
+      {
+        "time": "2026-12-03",
+        "value": 23868.35
+      },
+      {
+        "time": "2026-12-04",
+        "value": 23914.04
+      },
+      {
+        "time": "2026-12-07",
+        "value": 23965.89
+      },
+      {
+        "time": "2026-12-08",
+        "value": 24015.66
+      },
+      {
+        "time": "2026-12-09",
+        "value": 24073.66
+      },
+      {
+        "time": "2026-12-10",
+        "value": 24125.24
+      },
+      {
+        "time": "2026-12-11",
+        "value": 24188.07
+      },
+      {
+        "time": "2026-12-14",
+        "value": 24252.38
+      },
+      {
+        "time": "2026-12-15",
+        "value": 24317.98
+      },
+      {
+        "time": "2026-12-16",
+        "value": 24382.88
+      },
+      {
+        "time": "2026-12-17",
+        "value": 24444.97
+      },
+      {
+        "time": "2026-12-18",
+        "value": 24504.02
+      }
+    ]
+  },
+  "breadth": {
+    "universe": "Nifty Liquid 74",
+    "valid_stocks": 72,
+    "advances": 45,
+    "declines": 27,
+    "ad_ratio": 1.67,
+    "pct_20dma": 43.1,
+    "pct_50dma": 76.4,
+    "pct_200dma": 70.8,
+    "near_52w_high": 20,
+    "near_52w_low": 5,
+    "health_score": 64,
+    "regime": "Rotational \u00b7 Selective Stock Picker's Tape"
+  },
+  "fii_dii": null,
+  "history": [
+    {
+      "date": "2026-12-19",
+      "nifty": 25728.55,
+      "health_score": 64,
+      "pct_50dma": 76.4,
+      "fii_net": null,
+      "dii_net": null
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-18",
+      "time_ist": "08:23 AM IST",
+      "title": "BOJ Policy Rate",
+      "region": "JPY",
+      "impact": "High",
+      "note": "Forecast: <1.50% \u00b7 Previous: <1.25%",
+      "status": "THIS WEEK"
+    },
+    {
+      "date": "2026-12-18",
+      "time_ist": "08:23 AM IST",
+      "title": "Monetary Policy Statement",
+      "region": "JPY",
+      "impact": "High",
+      "note": "Forecast: \u2014 \u00b7 Previous: \u2014",
+      "status": "THIS WEEK"
+    },
+    {
+      "date": "2026-12-18",
+      "time_ist": "12:00 PM IST",
+      "title": "BOJ Press Conference",
+      "region": "JPY",
+      "impact": "High",
+      "note": "Forecast: \u2014 \u00b7 Previous: \u2014",
+      "status": "THIS WEEK"
+    }
+  ],
+  "ipos": [],
+  "news": [
+    {
+      "title": "Kotak Mahindra Bank Gets RBI Approval to Acquire Up to 9.99% Stake in IndusInd Bank Within One Year",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWU82TXo0dnEyYUdIRkJQbmhUWU1aazdBYWU0ZFJ5V1hrU3JONUlUdnpjMlZ0Yk12TFBTeEg2X0pTTGVlUXM4QVZwWjRfdjNlaWxhR0VjX3FONUkyN3pIZWs5RHVLWmxzOFFNTGF0RUJIUldSOHBCVmZlWXUweDVXc2lWQzBpOXlWc3U5S05IVEs0RlNsYzdZeVBtaDRTdDIwRzVOek5OeVJnY0pyd2FkTVRIYndFWHRjdEFtN0dpbkFFX01KRkdOMkhVTjdVZjdnRFNBLWFIVU9SdG1k?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 06:44"
+    },
+    {
+      "title": "RBI Governor calls for \u2018firm and forceful\u2019 response to inflation; MPC minutes reveal 5-1 Vote for 50-bps Hike",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSWh2c2E1U3N5ZXpfc3VIUVhyNkxZRC0za1RXSGw3YnBIZWpwbTllTndac3NWN0FiQ1g4X2lUc2RhVG56RGZHR0owaksxLVZlaF9GYkw1ejl6YUtlVXN4ak5PSUlyd3pmN0RGZUNmYWJzblFxZllSX3AzcUU5SDc4SUhWUW5jV29JLV9UbnJwODYzY0tFRUhjZ19sNUp2c1BnZ211WXZtU0tmenNVbXF4WTlkdVAtNkpwZXFKM29VeUlEb2lUUlVwTGVTeVRTSW9adFRiY2Jtdmk3UjBCLUdrcWdsVG1yYU9HSndZUzQ3eXdfZjdlaEpxOGJtVW3SAYMCQVVfeXFMUHFBcUE5ZWdUbFpzY2pCRjVfQjhPUm1iaGRTVWU2MG5TWFFOYXhFVFdSa0djTGxyTkx1TmUyNE0wN1Jwb3dnXzBOSTZHWW5MMmJ1N0llSkN4LUx6TjdWYXlEZ243UnBxeHhUNk1TRzZFcFQ3X2pfY0FFdDQzbFBoQ3B4UGJmUkpaOW9jVTNTb3d0Vy1id1VGZ2tmWHktcXFzbnBYV05UZ3doX1QxYk1nd0swVWZETVp6ZkJQQ1QwLW9nd1RvMkJNSi1ZZmVrT1h3dHp4Tjg1QTItTGttdEJCYkwyUVJiY2hwQWVtR25PdEU2R2FuQ25TYVNGdjRFZ181M19fNA?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 09:50"
+    },
+    {
+      "title": "RBI governor flags need to reach people outside formal financial system",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNlpCVDdaMVhIU3h1cHJCVmN2dWRRaDRGUW5ITXpBeHpVZ2VQRk9tWnBuc2VsbzhhbldHQ0FpOE1ZeVF3ZmhweERMMTNPa09pQW9QOVlFWnRyUzRJcHo1b2RmN0dCR25wTm5NaE1LckxEYWtQWkVYcDlfbDN1NDk5aEV2bXFpQXdMV2ZMNXQ4MjhZZWJCb0R1WEp2TWtBZjZzakQ5WS1OMFNFMjZCZ0ZFbGVmU0pCS3V2dE5jYTYyWnZfNThaWWhPU01WVjZieDZrLXo5Y9IB2gFBVV95cUxNLVpEZEZvVGVPOTNOaE8yZU56eTUzMXZ5U2g3XzF1MDBjb1FyYnNDZnBiWXI5T19OclVLRjAtc0xaVTRieWxjNVoyRWJaQktnUTNYcDVnLV9ibnhlUWhpczdpZzcyUER4cVVpTFg5RzQzcnQ3RjFJNWUtZjBUdzBhN1djUFlMdzhXZWFnSFVza2YxMjBxZ3MxMTVNVk1VZFpZcHotVkdGOEtXa0F3S3lhQV82bkpQcGVLWDVRS3JKV2lMdzV2N3p4R29iaGk4YjBEUmpCTENEbDFFZw?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 14:22"
+    },
+    {
+      "title": "Central Board of RBI reviews global, domestic economic situation at 626th meet",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTDRkR3h2UTlobFFSUlNSaEt4cDBjdDFEZnpoNmNxd3dscnp6aTlITkwzOGo3VjFqNXYyYmlrTGxKd3J1SG1aVnZQaDRNMElLeFJQUGlramtvMmdiZFVTYkJsdGZnMmdZUlQ2c3ZaYkFjVmM1NnUwRXh3NzlNU2FGOFBxLXpLQ3RGWWx2VlVDMl9Dc1RWRXdnVDByWGJEalVaSHJ1SHp0azhjS21TeE5OVkhYa3NKTGJBZUo3WlNuZk80Q0YyeGR5c09kM2ZUaTRmRTFvdtIB2gFBVV95cUxQQ3BYV3pZaEk3cEJRYzdiNUtsTFkzMEFmY21QZHgwNzc4cjdBdGdaejZYQXc4NmhUSjcyUXpsU3ZPel82c25TUmhGWnZELVdsZjQ3YUZiUW94RHlEQTkzVWxpS25ZQnpKc05ieGtpX1U2MXBVaTVWY2VCLVdJcDhOaWZycGpZSWRIVnZ5MzVvM1ZTMzVhS01SSDVhYlhEWEJvSkZGOHdWczN4cWVCakdfeDFfSnpyV1pjUkRKMFF6V3RIYVRMcm40N3p1c2dvY3VGbUYtS2gzbGJyUQ?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 08:55"
+    },
+    {
+      "title": "FII DII Data: FIIs Buy \u20b910,393 Crore in 5 Days, Yet Nifty Falls 0.8%",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVnhKMFpFS0R3RXdPQ2kzZmVxTjF4MU1rai1lQnJ1dHZZUjk1WEN6MWhNdS0yN2ptcVdpdUJQQ2tJaHFwV0FGSHFQb2FfVmFQYzNFX1hQTEZFeDRrT2F4WU9Wdk1PalF3eGY5MnFEcHItLWNXRGJhbFB6RW80ZmM3dl96RQ?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 10:12"
+    },
+    {
+      "title": "Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared",
+      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRlVEUXRpSElOejFzOW43WTZoX09LME1tZ3pISVhZam9qS1kyM0syWktlSUJKWTNEbW43QUN4NmVZWVQwT0ttNGFNOW1LeUR3QUR6c09qcTZZOGlpZmhxOXpWVGxtRzRfWnBnM3FQaWowdFVOY0ZEX2dXcEtjSnBUemtYWTZibV9sSkgtQW55Ry1ZaTltYVlfOGJ5SnltQ2RtR3FEcDV0MjZBVldJZkJ4U05GdjFBZC04WXZpUV9fcUgzT3l4Z3lfM3RtUDc4QkE4MHplYzhGSm5XeWhsUEEwM1Z1OEFubDBxTkFLNlROLWE1YU90TTBmeFpVTTIxT1h1YmhoTmJNb0VyX2tYd2w40gGUAkFVX3lxTE5HNk9QWkRnakNOV200RVl4b0pzaW9ueWxGMDQtdHFkbFRDN3NyUkdsSDBsZTZtejE3aVR3ZXRGWVdmeDRnQ05QeUQwVS1GQ0g3QVNmZFk1STd5dHhZdE80U2d1S3pKdE1xV2MzcVRYeG5VczhNdjREcGFrSW5sdzBLTUo3WmZvUlg0Z1NEQzJ2MWpaQ1dXZEhqcGRQT2VLZG1uOEJISFVpcVpMaGZBSFBQT1B2QmlTUDF6SWxJMFlZSTMycEdZUWVieHNBREFhWE42WFRQUUl5TEs3UWRWemc3Q3BPSzh4SmotVnZaR19tQXd3OHVJckQxZVZVVG82dkJCcnhVYWJyb2xUTnAxZU1XbmEyag?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 10:01"
+    },
+    {
+      "title": "RBI Governor Sanjay Malhotra pushes banks to bring more people into formal financial system",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQLUx5ekMxbGtlU0FNQUo0bVZJbWltTWRjOG52UzgxWEhOVlIwRUJJRUxzemZIOGx2cTdxdXdLZmN4WDBzZ2dmTDRST1J4Z2Z4Tkd4RkxqUmZhS0IteF9FM0l4eElheEhyVWV5bFJONm9MTnA2dTBNbHZ3SnNJYWU1TTRHOUdIUXJJczVkeHg1LUVFNzBKcDFBeEZDNjRoZHNXZFVNcXliUE12YzBybmlhRVlnMjRNNGozUGkzU0RTTEhCdXo5OEx1OHBHWkgzWm12amE4WXd2OHZpNkk4MUVkSWxmbEE3Y0FXWjFrY0xsY1lUVzU5b1lVUGRmaG1RajUzQnhLVDNhQ3B5d9IBjwJBVV95cUxPaWRHR0lBS0c5TG4yamkxUldKREEtUm42dExmLTVGMGdlM2xmVUQ2Nnp4ZjFWLU1BeFA3ckpoVF9KTHN3SnFTd2lYRTVSVDB6SmgxNlZiWEsxekhYMEdGc21tdElYc004RUw1a0ZGVnVvWXZYSEhSQnNPc05CSWZzMzRJT1VLNkh2YzVvQ2I1X2NENk5tMlI3cGNBSkJqU0JNN0d3OV94VVZCdjlVWVNFU1A4b3pZN0RLR1dFSGN6SGhFU1hXRXNrdFVQSjRlV3hUNGJNS2djWV85cjhSTEI4Y2JRZ0xyVkhVVWo4aXk1OVZYSml5TFZZMlVYczBVa2xRZncyMFcyd0xRX2JlVm9Z?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 13:58"
+    },
+    {
+      "title": "Battery Smart files DRHP with SEBI for \u20b91,650 Crore IPO",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjJiTDJwSkNmNkV0MUZYemZUZkxqS1pOZ1F6VTB6R1VodlVlTmozV0dVT3ZJUHlhZUJIaWdZZmpueWFTU2JpckZlSTBWXzdoLVB2QnVCU2Jaa29YTWRUYWczbm1henZITFdMRS10RmVUbS0zMVo2dkhuT3BhblBDSXlOeHNuYnFzT1BUNmlVUGlybWtYZXhsU3lSOVk0Q2NLMzNBemluR3pHUm56TmRCMQ?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 13:35"
+    },
+    {
+      "title": "Falling energy prices, reversal in global rate hikes could limit further RBI rate hikes: ICICI Bank",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOSW80bjlid0hFWjk5QkZWcXpWZTd4S3hYUHJuQ1d1LVY1aTUxdEFISzV6YkNTRlBlZktmUjNneXhPM24yY1NKeEd2aWlQdWx4cGExaTRJYi1tWFhkcTFndWtCZFFCOVhxNkQtbXdlY3BmTGRnSm5OSkdUa0VLbTBwNTgwUHNNeFhud0stRnpvM25OanE4MDBlWTYwRDR4UXYycGNTLWNMS1piSFpZeEVaTWlnVWNJX3RVZjl1T2pTdi1FUW42S0lRdmMzVHA0aG15b2dGWXU0THZsSExrSkJKNGx0aw?oc=5",
+      "source": "Google News India Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 10:02"
+    },
+    {
+      "title": "Tech Mahindra beats Wipro market capitalisation, but IT stock wins on returns, revenue and profit? Check comparison",
+      "link": "https://www.livemint.com/market/stock-market-news/tech-mahindra-beats-wipro-market-capitalisation-but-it-stock-wins-on-returns-revenue-and-profit-check-comparison-11797683875380.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 20:11"
+    },
+    {
+      "title": "Stock market holiday next week: Nifty, Sensex to remain closed on Christmas Day, Dec 25 \u2013 Check MCX holiday schedule",
+      "link": "https://www.livemint.com/market/stock-market-news/stock-market-holiday-next-week-nifty-sensex-to-remain-closed-on-christmas-day-dec-25-check-mcx-holiday-schedule-11797686760609.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 19:02"
+    },
+    {
+      "title": "Nifty stuck in 700-point range for 17 sessions: Breakout or breakdown next? Sudeep Shah decodes chart, levels to watch",
+      "link": "https://www.livemint.com/market/stock-market-news/nifty-stuck-in-700-point-range-for-17-sessions-breakout-or-breakdown-next-sudeep-shah-decodes-chart-levels-to-watch-11797684736967.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 18:36"
+    },
+    {
+      "title": "RIL shareholding: Did you know Mukesh Ambani, Nita Ambani, children own just 0.12% stake each in Reliance Industries?",
+      "link": "https://www.livemint.com/market/stock-market-news/ril-shareholding-did-you-know-mukesh-ambani-nita-ambani-children-own-just-0-12-stake-each-in-reliance-industries-11797682688793.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 18:00"
+    },
+    {
+      "title": "Gold's biggest plot twist of 2026: Sharp rally, brutal crash and 3 lessons on momentum, volatility, geopolitics",
+      "link": "https://www.livemint.com/market/commodities/golds-biggest-plot-twist-of-2026-sharp-rally-brutal-crash-and-3-lessons-on-momentum-volatility-geopolitics-11797679430323.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 17:48"
+    },
+    {
+      "title": "Can Nifty 50 climb to new peak amid Santa Claus rally 2026 buzz in Indian stock market? Top 3 factor, 10 stocks to watch",
+      "link": "https://www.livemint.com/market/stock-market-news/can-nifty-50-climb-to-new-peak-amid-santa-claus-rally-2026-buzz-in-indian-stock-market-top-3-factor-10-stocks-to-watch-11797673783558.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 16:53"
+    },
+    {
+      "title": "Patanjali Foods buyback shock:  \u20b9965-crore share repurchase put on hold",
+      "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 16:44"
+    },
+    {
+      "title": "US stock market: Micron Technology dividend explained",
+      "link": "https://www.livemint.com/market/stock-market-news/us-stock-market-micron-technology-dividend-explained-check-amount-record-date-payment-date-eligibility-11797675030407.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 16:28"
+    },
+    {
+      "title": "Greed and Fear: Don't fight the Fed! Jefferies' Chris Wood flags a big Wall Street trap that could hit stocks in 2027",
+      "link": "https://www.livemint.com/market/stock-market-news/greed-and-fear-dont-fight-the-fed-jefferies-chris-wood-flags-a-big-wall-street-trap-that-could-hit-stocks-in-2027-11797670487129.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 16:06"
+    },
+    {
+      "title": "Indian Oil dividend announcement next week: Check PSU stock dividend yield, past payout-record date trends, stock return",
+      "link": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-announcement-next-week-check-psu-stock-dividend-yield-past-payout-record-date-trends-stock-return-11797669511382.html",
+      "source": "Livemint Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 15:08"
+    },
+    {
+      "title": "ECB raises rates to 2.75%, signals another increase in March if inflation fears mount: What could trigger another hike?",
+      "link": "https://www.livemint.com/economy/ecb-raises-rates-to-2-75-signals-another-increase-in-march-if-inflation-fears-mount-what-could-trigger-another-hike-11797659377943.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Sat, 19 Dec 2026 12:59"
+    },
+    {
+      "title": "Eye on youth, Centre may double internship scheme outlay to over  \u20b910,000 crore",
+      "link": "https://www.livemint.com/economy/union-budget-fy28-internship-scheme-jobs-scheme-india-employment-scheme-11797590952341.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Sat, 19 Dec 2026 06:00"
+    },
+    {
+      "title": "RBI minutes show governor Malhotra made strongest case for sharper rate hike",
+      "link": "https://www.livemint.com/economy/rbi-minutes-show-governor-malhotra-made-strongest-case-for-sharper-rate-hike-monetary-policy-committee-mpc-11797598155451.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Fri, 18 Dec 2026 21:33"
+    },
+    {
+      "title": "India to have lower tariffs than peers in US market at all times: Goyal",
+      "link": "https://www.livemint.com/economy/india-to-have-lower-duty-access-to-us-market-than-peers-at-all-times-goyal-11797602922459.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Fri, 18 Dec 2026 21:17"
+    },
+    {
+      "title": "BOJ raises rates to 30-year high, third hike this year: Why Japan is struggling to control inflation",
+      "link": "https://www.livemint.com/economy/boj-raises-rates-to-30-year-high-third-hike-this-year-why-japan-is-struggling-to-control-inflation-11797565505221.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Fri, 18 Dec 2026 09:50"
+    },
+    {
+      "title": "Ocean trade sights calmer waters as war worries ease",
+      "link": "https://www.livemint.com/economy/shipping-insurance-sea-trade-container-freight-premiums-indian-traders-11797506397056.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Fri, 18 Dec 2026 05:31"
+    },
+    {
+      "title": "India, EU trade deal signed: Key highlights, benefits and how tariffs would change after $25 trillion partnership",
+      "link": "https://www.livemint.com/economy/india-eu-trade-deal-signed-key-highlights-benefits-and-how-tariffs-would-change-after-25-trillion-partnership-11797472380823.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Thu, 17 Dec 2026 09:40"
+    },
+    {
+      "title": "India seals 3 trade pacts with Canada, US, EU in 6 days, covering 50% of global GDP; eyes $30 trillion economy by 2047",
+      "link": "https://www.livemint.com/economy/india-seals-3-trade-pacts-with-canada-us-eu-in-6-days-covering-50-of-global-gdp-eyes-30-trillion-economy-by-2047-11797471386650.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Thu, 17 Dec 2026 07:18"
+    },
+    {
+      "title": "Do India\u2019s biggest cities offer the best job conditions?",
+      "link": "https://www.livemint.com/economy/india-unemployment-rate-mumbai-bengaluru-delhi-ncr-job-market-11797397972409.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Thu, 17 Dec 2026 06:00"
+    },
+    {
+      "title": "US bond market is flashing a weaker recession warning: Should the global economy be concerned? | Explained",
+      "link": "https://www.livemint.com/economy/us-bond-market-is-flashing-a-weaker-recession-warning-should-the-global-economy-be-concerned-explained-11797435710923.html",
+      "source": "Livemint Economy",
+      "category": "Macro",
+      "published": "Wed, 16 Dec 2026 22:24"
+    },
+    {
+      "title": "Nifty stuck in 25,000-26,100 range; consolidation may likely continue",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/nifty-stuck-in-25000-26100-range-consolidation-may-likely-continue/articleshow/136873341.cms",
+      "source": "ET Markets",
+      "category": "Markets",
+      "published": "Sat, 19 Dec 2026 15:17"
+    }
+  ],
+  "insights": {
+    "headline": "Selective Stock Picking Flourishes Amid Rangebound Nifty Consolidation",
+    "summary": "Nifty 50 closed up 0.27 percent at 25,728.55 while market breadth showed 45 advances against 27 declines, with FIIs buying \u20b910,393 crore over five days despite index headwinds. Global risk assets advanced strongly as the S&P 500 rose 1.46 percent and India VIX dropped 5.44 percent to 13.39.",
+    "bullets": [
+      "Price vs Breadth & Flows: Nifty 50 gained 0.27 percent with a health score of 64 in a rotational regime, supported by 76.4 percent of stocks above their 50dma despite being rangebound for 17 sessions.",
+      "Sectoral Rotation: Pharma and Bank sectors lead with relative strength ratios of 106.05 and 100.27 respectively, while Realty and Infra lag with RS ratios of 97.95 and 98.74.",
+      "Risk & Playbook Ahead: Key watch includes upcoming BOJ policy rate decisions on December 18 and Brent crude holding at 90.02 USD."
+    ],
+    "news_highlights": [
+      {
+        "tag": "Policy",
+        "title": "Kotak Mahindra Bank Secures RBI Approval for IndusInd Bank Stake",
+        "why_it_matters": "Allows Kotak Mahindra Bank to acquire up to a 9.99 percent stake within one year, driving consolidation plays in the banking sector.",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWU82TXo0dnEyYUdIRkJQbmhUWU1aazdBYWU0ZFJ5V1hrU3JONUlUdnpjMlZ0Yk12TFBTeEg2X0pTTGVlUXM4QVZwWjRfdjNlaWxhR0VjX3FONUkyN3pIZWs5RHVLWmxzOFFNTGF0RUJIUldSOHBCVmZlWXUweDVXc2lWQzBpOXlWc3U5S05IVEs0RlNsYzdZeVBtaDRTdDIwRzVOek5OeVJnY0pyd2FkTVRIYndFWHRjdEFtN0dpbkFFX01KRkdOMkhVTjdVZjdnRFNBLWFIVU9SdG1k?oc=5"
+      },
+      {
+        "tag": "Markets",
+        "title": "FIIs Buy \u20b910,393 Crore in Five Days Even as Nifty Dips",
+        "why_it_matters": "Highlights strong institutional accumulation beneath the surface despite a minor 0.8 percent weekly decline in the benchmark index.",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVnhKMFpFS0R3RXdPQ2kzZmVxTjF4MU1rai1lQnJ1dHZZUjk1WEN6MWhNdS0yN2ptcVdpdUJQQ2tJaHFwV0FGSHFQb2FfVmFQYzNFX1hQTEZFeDRrT2F4WU9Wdk1PalF3eGY5MnFEcHItLWNXRGJhbFB6RW80ZmM3dl96RQ?oc=5"
+      },
+      {
+        "tag": "Policy",
+        "title": "RBI Governor Demands Firm Response to Inflation Amid Rate Hike",
+        "why_it_matters": "MPC minutes revealing a 5-1 vote for a 50-bps hike underscore continued monetary tightness impacting lending and fixed deposit rates.",
+        "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSWh2c2E1U3N5ZXpfc3VIUVhyNkxZRC0za1RXSGw3YnBIZWpwbTllTndac3NWN0FiQ1g4X2lUc2RhVG56RGZHR0owaksxLVZlaF9GYkw1ejl6YUtlVXN4ak5PSUlyd3pmN0RGZUNmYWJzblFxZllSX3AzcUU5SDc4SUhWUW5jV29JLV9UbnJwODYzY0tFRUhjZ19sNUp2c1BnZ211WXZtU0tmenNVbXF4WTlkdVAtNkpwZXFKM29VeUlEb2lUUlVwTGVTeVRTSW9adFRiY2Jtdmk3UjBCLUdrcWdsVG1yYU9HSndZUzQ3eXdfZjdlaEpxOGJtVW3SAYMCQVVfeXFMUHFBcUE5ZWdUbFpzY2pCRjVfQjhPUm1iaGRTVWU2MG5TWFFOYXhFVFdSa0djTGxyTkx1TmUyNE0wN1Jwb3dnXzBOSTZHWW5MMmJ1N0llSkN4LUx6TjdWYXlEZ243UnBxeHhUNk1TRzZFcFQ3X2pfY0FFdDQzbFBoQ3B4UGJmUkpaOW9jVTNTb3d0Vy1id1VGZ2tmWHktcXFzbnBYV05UZ3doX1QxYk1nd0swVWZETVp6ZkJQQ1QwLW9nd1RvMkJNSi1ZZmVrT1h3dHp4Tjg1QTItTGttdEJCYkwyUVJiY2hwQWVtR25PdEU2R2FuQ25TYVNGdjRFZ181M19fNA?oc=5"
+      },
+      {
+        "tag": "Earnings",
+        "title": "Battery Smart Files DRHP with SEBI for \u20b91,650 Crore IPO",
+        "why_it_matters": "Demonstrates sustained primary market activity and investor appetite for green energy and EV infrastructure plays.",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjJiTDJwSkNmNkV0MUZYemZUZkxqS1pOZ1F6VTB6R1VodlVlTmozV0dVT3ZJUHlhZUJIaWdZZmpueWFTU2JpckZlSTBWXzdoLVB2QnVCU2Jaa29YTWRUYWczbm1henZITFdMRS10RmVUbS0zMVo2dkhuT3BhblBDSXlOeHNuYnFzT1BUNmlVUGlybWtYZXhsU3lSOVk0Q2NLMzNBemluR3pHUm56TmRCMQ?oc=5"
+      }
+    ],
+    "ai_powered": true,
+    "model": "gemini-3.5-flash-lite"
+  }
+}
