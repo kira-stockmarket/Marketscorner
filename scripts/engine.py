@@ -77,7 +77,6 @@ BUILTIN_MACRO_EVENTS = [
 # LAYER 1: DIRECT RSS — ALL MAJOR INDIAN NEWSPAPERS, NEWSLETTERS & RESEARCH
 # ---------------------------------------------------------------------------
 DIRECT_MARKET_FEEDS = [
-    # High-Signal Indian Newsletters & Research Desks
     ("The Daily Brief by Zerodha", "https://thedailybrief.zerodha.com/feed", "Newsletter", 3),
     ("Zerodha Mind Over Markets", "https://zerodhavarsity.substack.com/feed", "Newsletter", 3),
     ("Zerodha Z-Connect", "https://zerodha.com/z-connect/feed", "Newsletter", 2),
@@ -85,7 +84,6 @@ DIRECT_MARKET_FEEDS = [
     ("Capitalmind", "https://www.capitalmind.in/feed/", "Research", 3),
     ("Alpha Ideas", "https://alphaideas.in/feed/", "Research", 2),
     ("Value Research", "https://www.valueresearchonline.com/rss/stories/", "Research", 2),
-    # Financial Newspapers & Business Press (Direct)
     ("Livemint Markets", "https://www.livemint.com/rss/markets", "Markets", 3),
     ("Livemint Economy", "https://www.livemint.com/rss/economy", "Macro", 3),
     ("Livemint Companies", "https://www.livemint.com/rss/companies", "Corporate", 2),
@@ -104,7 +102,6 @@ DIRECT_MARKET_FEEDS = [
     ("Moneycontrol Business", "https://www.moneycontrol.com/rss/business.xml", "Corporate", 2),
     ("CNBC-TV18 Markets", "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml", "Markets", 2),
     ("CNBC-TV18 Economy", "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/economy.xml", "Macro", 2),
-    # Major National Newspapers (Business & Economy Sections)
     ("The Hindu Business", "https://www.thehindu.com/business/feeder/default.rss", "Newspaper", 2),
     ("The Hindu Economy", "https://www.thehindu.com/business/Economy/feeder/default.rss", "Newspaper", 2),
     ("The Indian Express Business", "https://indianexpress.com/section/business/feed/", "Newspaper", 2),
@@ -113,7 +110,6 @@ DIRECT_MARKET_FEEDS = [
     ("NDTV Profit / Business", "https://feeds.feedburner.com/ndtvprofit-latest", "Markets", 2),
     ("India Today Business", "https://www.indiatoday.in/rss/1206513", "Newspaper", 2),
     ("ThePrint Economy", "https://theprint.in/category/economy/feed/", "Newspaper", 2),
-    # Global Macro, Commodities & Smart Research
     ("OilPrice Energy", "https://oilprice.com/rss/main", "Commodities", 2),
     ("Wolf Street Macro", "https://wolfstreet.com/feed/", "Global", 2),
     ("FXStreet Macro", "https://www.fxstreet.com/rss/news", "Global", 2),
@@ -150,7 +146,7 @@ def build_wide_market_feeds(is_weekly: bool):
         ("Global Tier-1 Press on India", f'(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com OR site:cnbc.com OR site:economist.com OR site:nikkei.com) India when:{w}', "Global"),
         ("Business Magazines & Tech Press", f'(site:deccanherald.com OR site:telegraphindia.com OR site:tribuneindia.com OR site:businesstoday.in OR site:forbesindia.com OR site:fortuneindia.com OR site:inc42.com OR site:entrackr.com OR site:yourstory.com OR site:the-ken.com) India when:{w}', "Markets"),
         ("Commodities Shipping & Logistics", f'("Baltic Dry" OR container OR freight OR LNG OR "iron ore" OR "coking coal" OR "palm oil" OR sugar OR cotton) India when:{w}', "Commodities"),
-        ("Startups Fintech & Digital", f'(fintech OR "payment aggregator" OR AI OR "cloud capex" OR "quick commerce" OR EV charging) India when:{w}', "Tech"),
+        ("Startups Fintech & Digital", f'(fintech OR "payment aggregator" OR AI OR "cloud capex" OR "quick commerce" OR "EV charging") India when:{w}', "Tech"),
     ]
     return [
         (label, f"https://news.google.com/rss/search?q={requests.utils.quote(q)}&hl=en-IN&gl=IN&ceid=IN:en", cat, 1)
@@ -162,41 +158,34 @@ def build_wide_market_feeds(is_weekly: bool):
 # LAYER 3: 150 OFFICIAL INDIAN & GLOBAL GOVERNMENT / REGULATORY PORTALS
 # ---------------------------------------------------------------------------
 GOVT_DOMAINS_TRACKED = [
-    # Union Cabinet, Finance, Tax, Budgets & Macro Data (24)
     "pib.gov.in", "pmindia.gov.in", "finmin.nic.in", "dea.gov.in", "doe.gov.in",
     "dor.gov.in", "dfs.gov.in", "dipam.gov.in", "dpe.gov.in", "mospi.gov.in",
     "incometaxindia.gov.in", "cbic.gov.in", "gstcouncil.gov.in", "gst.gov.in",
     "cga.nic.in", "niti.gov.in", "indiabudget.gov.in", "data.gov.in",
     "cag.gov.in", "fincomindia.nic.in", "fiuindia.gov.in", "enforcementdirectorate.gov.in",
     "icegate.gov.in", "egazette.gov.in",
-    # Financial, Corporate & Sectoral Regulators (24)
     "rbi.org.in", "sebi.gov.in", "irdai.gov.in", "pfrda.org.in", "ibbi.gov.in",
     "cci.gov.in", "trai.gov.in", "cercind.gov.in", "pngrb.gov.in", "ifsca.gov.in",
     "mca.gov.in", "npci.org.in", "nabard.org", "sidbi.in", "nhb.org.in",
     "eximbankindia.in", "nclt.gov.in", "nclat.nic.in", "nfra.gov.in", "dicgc.org.in",
     "ccilindia.com", "nsdl.co.in", "cdslindia.com", "aera.gov.in",
-    # Trade, Commerce, Industry, Tech & Science (24)
     "commerce.gov.in", "dpiit.gov.in", "dgft.gov.in", "dgtr.gov.in", "investindia.gov.in",
     "heavyindustries.gov.in", "meity.gov.in", "dot.gov.in", "msme.gov.in", "texmin.gov.in",
     "mofpi.gov.in", "isro.gov.in", "inspace.gov.in", "dst.gov.in", "dbtindia.gov.in",
     "csir.res.in", "bis.gov.in", "ipindia.gov.in", "gem.gov.in", "startupindia.gov.in",
     "stpi.in", "cert-in.org.in", "uidai.gov.in", "ecgc.in",
-    # Energy, Power, Renewables, Metals & Mining (20)
     "powermin.gov.in", "cea.nic.in", "mnre.gov.in", "ireda.in", "seci.co.in",
     "beeindia.gov.in", "grid-india.in", "coal.gov.in", "mines.gov.in", "ibm.gov.in",
     "gsi.gov.in", "steel.gov.in", "mopng.gov.in", "ppac.gov.in", "dghindia.gov.in",
     "dae.gov.in", "aerb.gov.in", "npcil.nic.in", "mercomindia.com", "pfclindia.com",
-    # Infrastructure, Transport, Defence, Aviation & Urban (20)
     "morth.nic.in", "nhai.gov.in", "nhidcl.com", "indianrailways.gov.in", "dfccil.com",
     "mod.gov.in", "ddpmod.gov.in", "drdo.gov.in", "civilaviation.gov.in", "dgca.gov.in",
     "aai.aero", "shipmin.gov.in", "iwai.nic.in", "dgshipping.gov.in", "mohua.gov.in",
     "smartcities.gov.in", "jalshakti-dowr.gov.in", "cwc.gov.in", "moef.gov.in", "cpcb.nic.in",
-    # Health, Pharma, Chemicals, Agriculture, Rural & Labour (20)
     "mohfw.gov.in", "cdsco.gov.in", "pharmaceuticals.gov.in", "nppaindia.nic.in", "icmr.gov.in",
     "fssai.gov.in", "chemicals.gov.in", "fert.nic.in", "agricoop.gov.in", "dfpd.gov.in",
     "fci.gov.in", "apeda.gov.in", "mpeda.gov.in", "spicesboard.in", "teaboard.gov.in",
     "rural.nic.in", "labour.gov.in", "epfindia.gov.in", "esic.gov.in", "imd.gov.in",
-    # State Industrial & Economic Agencies + Global Official Macro Institutions (18)
     "midcindia.org", "gidb.org", "guidance.tn.gov.in", "investkarnataka.co.in", "invest.up.gov.in",
     "investpunjab.gov.in", "federalreserve.gov", "treasury.gov", "bls.gov", "bea.gov",
     "imf.org", "worldbank.org", "ecb.europa.eu", "boj.or.jp", "bankofengland.co.uk",
@@ -216,14 +205,12 @@ DIRECT_GOVT_FEEDS = [
 def build_govt_portal_feeds(is_weekly: bool):
     w = "14d" if is_weekly else "5d"
     feeds = []
-    # Auto-batch ALL 150 official domains into clean 10-domain site: queries
     for i in range(0, len(GOVT_DOMAINS_TRACKED), 10):
         batch = GOVT_DOMAINS_TRACKED[i:i + 10]
         site_q = "(" + " OR ".join(f"site:{d}" for d in batch) + f") when:{w}"
         url = f"https://news.google.com/rss/search?q={requests.utils.quote(site_q)}&hl=en-IN&gl=IN&ceid=IN:en"
         feeds.append((f"Govt Portals Batch {i // 10 + 1}", url, "Official Portal", 2))
 
-    # Secondary safety net: official policy decisions reported with ministry/regulator attribution
     extra = [
         ("Cabinet & Ministry Policy", f'("Union Cabinet" OR "Finance Ministry" OR "MoSPI" OR "DPIIT" OR "DGFT" OR "DGTR" OR "GST Council" OR "NITI Aayog") (approves OR notifies OR releases OR cuts OR hikes) India when:{w}', "Cabinet & Finance"),
         ("Infra Energy & Defence Policy", f'("Ministry of Power" OR "MNRE" OR "Ministry of Defence" OR "DAC clears" OR "NHAI" OR "Indian Railways" OR "MeitY" OR "Steel Ministry" OR "Coal Ministry") India when:{w}', "Infra & Defence"),
@@ -270,9 +257,8 @@ def call_gemini_json(client, prompt: str, label: str):
                 print(f"[{label}] {model_id} (try {attempt + 1}) failed: {type(e).__name__}: {err_txt[:140]}")
                 time.sleep(6 if ("503" in err_txt or "429" in err_txt) else 2)
         if attempt == 0:
-            print(f"[{label}] High demand across models — waiting 25s before retry round 2...")
+            print(f"[{label}] High demand — waiting 25s before retry round 2...")
             time.sleep(25)
-
     return None, "rule-based"
 
 
@@ -381,11 +367,16 @@ def fetch_macro_sectors_and_chart():
             "Improving" if rs_ratio < 100 and rs_mom >= 0 else
             "Weakening" if rs_ratio >= 100 and rs_mom < 0 else "Lagging"
         )
+        # Hard Quantitative Tape Score (0-40)
+        q_base = {"Leading": 30, "Improving": 24, "Weakening": 15, "Lagging": 8}[quad]
+        mom_adj = max(-8, min(10, int(round(rs_mom * 1.4))))
+        tape_score = max(2, min(40, q_base + mom_adj))
+
         sectors.append({
             "name": name, "chg_1d": pct(s, 1), "chg_1w": pct(s, 5), "chg_1m": pct(s, 21),
-            "rs_ratio": rs_ratio, "rs_mom": rs_mom, "quadrant": quad,
+            "rs_ratio": rs_ratio, "rs_mom": rs_mom, "quadrant": quad, "tape_score": tape_score,
         })
-    sectors.sort(key=lambda x: x["rs_mom"], reverse=True)
+    sectors.sort(key=lambda x: x["tape_score"], reverse=True)
     return macro, sectors, {"nifty": chart_price, "dma50": chart_dma50}, levels
 
 
@@ -520,7 +511,6 @@ def tokenize(text: str) -> set:
 
 
 def deduplicate_clusters(raw_items: list, threshold: float = 0.36):
-    """Merges only duplicate/syndicated stories across outlets; drops nothing by keyword."""
     clusters = []
     for item in raw_items:
         toks = tokenize(item["title"])
@@ -572,7 +562,7 @@ def ingest_market_sources(is_weekly: bool):
         "unique_publishers": len(pubs),
         "sample_publishers": pubs[:25],
     }
-    print(f"[Market & Newspapers] {len(raw_items)} raw stories across {len(pubs)} unique sites -> {len(clusters)} unique clusters.")
+    print(f"[Market & Newspapers] {len(raw_items)} stories across {len(pubs)} unique sites -> {len(clusters)} unique clusters.")
     return clusters[:240], meta
 
 
@@ -589,7 +579,7 @@ def ingest_govt_sources(is_weekly: bool):
         "raw_releases_scanned": len(raw_items),
         "deduped_clusters": len(clusters),
     }
-    print(f"[{len(GOVT_DOMAINS_TRACKED)} Govt Portals] {len(raw_items)} raw releases -> {len(clusters)} unique items.")
+    print(f"[{len(GOVT_DOMAINS_TRACKED)} Govt Portals] {len(raw_items)} releases -> {len(clusters)} unique items.")
     return clusters[:110], meta
 
 
@@ -679,21 +669,77 @@ def fetch_bulk_exchange_announcements(is_weekly: bool):
 
 
 # ---------------------------------------------------------------------------
-# 4-PASS AI MAP-REDUCE PIPELINE
+# AUDITABLE FORWARD-RETURN SCORECARD FOR AI BULLISH FILINGS
 # ---------------------------------------------------------------------------
-def pass1_news_editor(client, market_clusters: list, market_meta: dict, mode: str, now_ist: datetime) -> dict:
-    """Pass 1: AI reads ALL deduplicated stories from newspapers, newsletters & 500+ sites."""
+def update_filing_scorecard(new_picks: list, date_str: str) -> dict:
+    sc_path = DATA_DIR / "scorecard.json"
+    records = json.loads(sc_path.read_text()) if sc_path.exists() else []
+
+    existing_keys = {(r["symbol"], r["date"]) for r in records}
+    for p in new_picks[:12]:
+        sym = re.sub(r"[^A-Z0-9&-]", "", str(p.get("symbol", "")).upper())
+        if not sym or len(sym) > 15 or (sym, date_str) in existing_keys:
+            continue
+        records.append({
+            "date": date_str,
+            "symbol": sym,
+            "tag": p.get("tag", "Catalyst"),
+            "headline": p.get("headline", "")[:90],
+            "entry_price": None,
+            "current_price": None,
+            "return_pct": None,
+        })
+        existing_keys.add((sym, date_str))
+
+    # Keep last 30 days of picks (max 45 entries)
+    records = sorted(records, key=lambda x: x["date"], reverse=True)[:45]
+    unique_syms = sorted({f"{r['symbol']}.NS" for r in records})
+
+    if unique_syms:
+        try:
+            dl = yf.download(unique_syms, period="1mo", progress=False, auto_adjust=True)["Close"]
+            if isinstance(dl, pd.Series):
+                dl = dl.to_frame(name=unique_syms[0])
+            for r in records:
+                col = f"{r['symbol']}.NS"
+                if col not in dl.columns:
+                    continue
+                s = dl[col].dropna()
+                if s.empty:
+                    continue
+                curr_p = round(float(s.iloc[-1]), 2)
+                if r["entry_price"] is None:
+                    r["entry_price"] = curr_p
+                r["current_price"] = curr_p
+                if r["entry_price"] and r["entry_price"] > 0:
+                    r["return_pct"] = round(((curr_p - r["entry_price"]) / r["entry_price"]) * 100, 2)
+        except Exception as e:
+            print(f"Scorecard price update note: {e}")
+
+    sc_path.write_text(json.dumps(records, indent=2))
+    tracked = [r for r in records if r["return_pct"] is not None]
+    matured = [r for r in tracked if r["date"] < date_str]
+    wins = sum(1 for r in matured if r["return_pct"] > 0)
+    avg_ret = round(sum(r["return_pct"] for r in matured) / len(matured), 2) if matured else 0.0
+
+    return {
+        "total_tracked": len(tracked),
+        "matured_count": len(matured),
+        "win_rate_pct": round((wins / len(matured)) * 100, 1) if matured else None,
+        "avg_return_pct": avg_ret if matured else None,
+        "recent_picks": tracked[:10],
+    }
+
+
+# ---------------------------------------------------------------------------
+# 4-PASS INSTITUTIONAL AI MAP-REDUCE PIPELINE
+# ---------------------------------------------------------------------------
+def pass1_macro_and_tailwinds(client, market_clusters: list, market_meta: dict, mode: str, now_ist: datetime) -> dict:
     fallback = {
-        "major_insights": [
-            {
-                "title": c["title"], "sentiment": "Mixed", "source_count": c["source_count"],
-                "summary": c["snippet"] or "Covered across multiple outlets.", "impacted": c["category"],
-            }
-            for c in market_clusters[:6]
-        ],
+        "editorial_digest": "Market themes clustered across Indian newspapers and research desks.",
         "tailwinds": [],
         "headwinds": [],
-        "editorial_digest": "Key stories clustered across Indian newspapers and market sites.",
+        "second_order_map": [],
     }
     if not client or not market_clusters:
         return fallback
@@ -704,37 +750,25 @@ def pass1_news_editor(client, market_clusters: list, market_meta: dict, mode: st
     )
 
     prompt = f"""
-You are the Managing Editor of an Indian institutional research desk ({mode.upper()} edition, {now_ist.strftime("%A, %d %B %Y")}).
-Below are ALL {len(market_clusters[:220])} unique stories from {market_meta['unique_publishers']} websites, major Indian newspapers (ET, Mint, BS, Hindu, Indian Express, TOI, HT, FE, Moneycontrol), Zerodha newsletters, Finshots, and brokerage notes—with ZERO pre-filtering.
+You are a Buy-Side Macro & Sector Strategist in India ({mode.upper()} edition, {now_ist.strftime("%A, %d %B %Y")}).
+Below are ALL {len(market_clusters[:220])} unique stories from {market_meta['unique_publishers']} sites, all major Indian newspapers, Zerodha newsletters, Finshots, and brokerage notes — zero pre-filtering.
 
-YOUR JOB:
-1. Discard all fluff, clickbait, celebrity/non-market news, and recycled noise yourself.
-2. Identify the 6 BIGGEST market-moving insights right now (`major_insights`).
-3. Identify the 6 strongest **India Tailwinds** (`tailwinds`) and 6 biggest **India Headwinds** (`headwinds`).
-4. Write in CRYSTAL-CLEAR, SIMPLE ENGLISH. Zero Wall Street jargon. Concrete numbers, sectors, and facts only.
+CRITICAL: Do NOT act like a news summarizer. Translate raw news into BUSINESS MECHANICS, TAILWINDS/HEADWINDS, and SECOND-ORDER P&L IMPACTS.
+Discard all clickbait, celebrity/non-market fluff, and generic stock tips yourself.
 
-ALL UNIQUE STORIES (FORMAT: [source_count|category] title — snippet):
+ALL UNIQUE STORIES:
 {compact_news}
 
 RETURN STRICT JSON ONLY:
 {{
-  "editorial_digest": "3 crisp sentences summarizing the dominant media/brokerage/newspaper narrative across India right now.",
-  "major_insights": [
-    {{
-      "title": "Simple 5-8 word theme title (synthesized, not raw headline)",
-      "sentiment": "Bullish | Bearish | Mixed",
-      "source_count": 8,
-      "summary": "2 clear, simple sentences explaining what changed and why it matters to investors.",
-      "impacted": "Exact Indian sectors or themes affected"
-    }}
-  ],
+  "editorial_digest": "3 crisp, factual sentences summarizing the dominant cross-market consensus right now.",
   "tailwinds": [
     {{
       "title": "Simple 4-8 word India growth driver",
       "horizon": "Structural | Near-Term",
       "source_count": 7,
-      "simple_explanation": "2 plain-English sentences explaining what is lifting India or specific sectors.",
-      "winners": "Exact sectors or business types benefiting"
+      "simple_explanation": "2 plain-English sentences explaining what is lifting earnings or capex.",
+      "winners": "Exact Indian sectors or sub-sectors benefiting"
     }}
   ],
   "headwinds": [
@@ -742,14 +776,22 @@ RETURN STRICT JSON ONLY:
       "title": "Simple 4-8 word India risk / drag",
       "horizon": "Structural | Near-Term",
       "source_count": 6,
-      "simple_explanation": "2 plain-English sentences explaining what is hurting growth, margins, or flows.",
-      "losers": "Exact sectors or business types hurt"
+      "simple_explanation": "2 plain-English sentences explaining what is hurting margins, growth, or FII flows.",
+      "losers": "Exact Indian sectors or sub-sectors hurt"
+    }}
+  ],
+  "second_order_map": [
+    {{
+      "trigger": "Concrete macro, commodity, trade, or policy trigger happening right now (with real number/fact)",
+      "pnl_effect": "1 crisp sentence explaining the direct margin, cost, or demand chain reaction",
+      "winners": "Indian sectors/business models that gain from this trigger",
+      "losers": "Indian sectors/business models that get squeezed by this trigger"
     }}
   ]
 }}
-Provide strictly 6 major_insights, 6 tailwinds, and 6 headwinds.
+Provide strictly 6 tailwinds, 6 headwinds, and 4 high-impact second_order_map chains. Plain English only, zero jargon.
 """
-    parsed, model_used = call_gemini_json(client, prompt, "Pass 1 · News Editor")
+    parsed, model_used = call_gemini_json(client, prompt, "Pass 1 · Macro & Second-Order")
     if not parsed:
         return fallback
     parsed["model"] = model_used
@@ -757,7 +799,6 @@ Provide strictly 6 major_insights, 6 tailwinds, and 6 headwinds.
 
 
 def pass2_filings_analyst(client, all_filings: list, source_used: str, now_ist: datetime) -> dict:
-    """Pass 2: AI reads ALL 1,500-1,800+ raw filings -> Top 15-20 Highly Bullish Actionable Filings."""
     total = len(all_filings)
     if not all_filings or not client:
         return {"total_scanned": total, "exchange": source_used, "sector_waves": "", "items": []}
@@ -770,31 +811,30 @@ def pass2_filings_analyst(client, all_filings: list, source_used: str, now_ist: 
     )
 
     prompt = f"""
-You are a top Indian stock analyst screening ALL {len(capped)} raw corporate filings from {source_used} (as of {now_ist.strftime("%d %b %Y")}).
+You are a top Indian equity analyst screening ALL {len(capped)} raw corporate filings from {source_used} (as of {now_ist.strftime("%d %b %Y")}).
 
 YOUR JOB:
-1. Ignore all routine compliance filings (trading window closures, lost certificates, postal ballots, routine investor meets, small ESOPs, newspaper clippings) and ignore negative/bearish filings.
-2. Select ONLY the TOP 16 to 20 HIGHLY BULLISH, ACTIONABLE filings that create real shareholder value:
-   - Large order wins / LOAs / export or government contracts (cite ₹ Cr size if shown)
-   - New plant commissioning, commercial production start, or major capacity expansion
+1. Reject ALL routine compliance notices (trading window closures, lost certificates, postal ballots, routine investor meets, small ESOPs, newspaper clippings) and bearish/negative filings.
+2. Select ONLY the TOP 16 to 20 HIGHLY BULLISH, ACTIONABLE filings that materially boost revenue, order book, capacity, or valuation:
+   - Large order wins / LOAs / export or government contracts (always cite ₹ Cr size if present)
+   - New plant commissioning, commercial production start, or major capex expansion
    - USFDA / regulatory approvals, patents, strategic JVs, acquisitions, demergers
-   - Credit rating upgrades, share buybacks, debt reduction, strong sales/earnings beats
-3. Also note in `sector_waves` if multiple filings cluster in specific sectors (e.g., Power/Solar EPC, Defence, Pharma).
-4. Write in simple, direct everyday English.
+   - Credit rating upgrades, share buybacks, debt reduction, strong earnings/sales beats
+3. Quantify `sector_waves`: which Indian sectors saw the heaviest cluster of bullish orders/capex in these filings?
 
 RAW FILINGS (ID|SYMBOL|SUBJECT|DETAIL):
 {compact_lines}
 
 RETURN STRICT JSON ONLY:
 {{
-  "sector_waves": "1-2 simple sentences summarizing which Indian sectors saw the heaviest cluster of bullish order wins, capex, or approvals.",
+  "sector_waves": "1-2 concrete sentences naming which sectors saw a wave of bullish order wins, capex, or approvals across these filings.",
   "items": [
     {{
       "id": 123,
       "tag": "Order Win | Capex | USFDA | M&A / JV | Earnings | Rating Upgrade | Buyback | Contract",
       "conviction": "Very High | High",
       "headline": "Simple 6-11 word headline stating what the company won or achieved",
-      "why_bullish": "1 short, plain-English sentence explaining how this boosts revenue, profit, or growth"
+      "why_bullish": "1 short, plain-English sentence explaining how this lifts revenue, profit, or growth"
     }}
   ]
 }}
@@ -826,11 +866,10 @@ Pick strictly 15 to 20 distinct companies using ONLY exact IDs from above. Sort 
 
 
 def pass3_govt_analyst(client, govt_clusters: list, govt_meta: dict, now_ist: datetime) -> dict:
-    """Pass 3: AI reads ALL releases from 150 govt & regulator portals -> Top 15 Policy Updates."""
     fallback = {
         "portals_tracked": govt_meta["portals_tracked"],
         "releases_scanned": govt_meta["raw_releases_scanned"],
-        "summary": "Official updates tracked across Indian union ministries, RBI, SEBI, and sectoral regulators.",
+        "summary": "Official updates tracked across 150 Indian ministries, RBI, SEBI, and global macro institutions.",
         "items": [
             {
                 "ministry": c["publishers"][0] if c["publishers"] else c["category"],
@@ -845,26 +884,26 @@ def pass3_govt_analyst(client, govt_clusters: list, govt_meta: dict, now_ist: da
         return fallback
 
     prompt = f"""
-You are summarizing official releases from {govt_meta['portals_tracked']} Government of India & global official portals (PIB, Finance, MoSPI, GST Council, RBI, SEBI, TRAI, IRDAI, CERC, CCI, DGFT, Power, MNRE, Defence, Railways, Aviation, Pharma, IMF, Fed) as of {now_ist.strftime("%d %b %Y")}.
+You are a Policy & Regulatory Analyst summarizing official releases from {govt_meta['portals_tracked']} Government of India & global macro portals (PIB, Finance, MoSPI, GST Council, RBI, SEBI, TRAI, IRDAI, CERC, CCI, DGFT, Power, MNRE, Defence, Railways, Aviation, Pharma, IMF, Fed) as of {now_ist.strftime("%d %b %Y")}.
 
 YOUR JOB:
 1. Merge overlapping releases into ONE clean point.
-2. Ignore ceremonial/political fluff (visits, awards, speeches, tiny co-op bank penalties).
-3. Pick ONLY the TOP 15 MOST IMPORTANT policy decisions, regulatory circulars, or macro data prints that impact Indian businesses, inflation, interest rates, or stock market sectors.
-4. Explain in super simple, plain English. Tag each Bullish, Bearish, or Neutral.
+2. Reject ceremonial/political fluff (visits, speeches, awards, minor co-op bank penalties).
+3. Pick ONLY the TOP 15 MARKET-MOVING policy decisions, duty/tax shifts, regulatory circulars, or macro data prints.
+4. Explain in super simple English what changed and which Indian sectors win or lose.
 
 OFFICIAL RELEASES:
 {json.dumps([{'title': c['title'], 'src': c['publishers'][:3], 'cat': c['category'], 'snippet': c['snippet'], 'link': c['link']} for c in govt_clusters[:95]])}
 
 RETURN STRICT JSON ONLY:
 {{
-  "summary": "2 simple sentences summing up the big policy & official data direction right now.",
+  "summary": "2 crisp sentences summing up the big policy & official data direction for Indian markets right now.",
   "items": [
     {{
       "ministry": "Short agency name (e.g. RBI, SEBI, Finance Ministry, Cabinet, MoSPI, Power Ministry, Defence, DGFT)",
       "sentiment": "Bullish | Bearish | Neutral",
       "title": "Simple 6-11 word headline of what was announced",
-      "simple_summary": "1-2 plain-English sentences explaining what changed and how it helps or hurts sectors.",
+      "simple_summary": "1-2 plain-English sentences explaining what changed and how it hits or helps company earnings.",
       "impacted": "Specific sectors affected",
       "link": "exact matching link URL from input"
     }}
@@ -884,132 +923,205 @@ Return strictly 15 distinct points ranked most important first.
     }
 
 
-def load_prev_brief(mode: str) -> dict:
-    p = DATA_DIR / "prev_brief.json"
+def load_thesis_memory(mode: str) -> list:
+    p = DATA_DIR / "thesis_memory.json"
     if p.exists():
         try:
             data = json.loads(p.read_text())
-            return data.get(mode, {})
+            return data.get(mode, [])[-5:]
         except Exception:
             pass
-    return {}
+    return []
 
 
-def save_prev_brief(mode: str, overview: dict, updated_at: str):
-    p = DATA_DIR / "prev_brief.json"
+def save_thesis_memory(mode: str, overview: dict, date_str: str):
+    p = DATA_DIR / "thesis_memory.json"
     data = {}
     if p.exists():
         try:
             data = json.loads(p.read_text())
         except Exception:
             data = {}
-    data[mode] = {
-        "updated_at": updated_at,
+    hist = [x for x in data.get(mode, []) if x.get("date") != date_str]
+    hist.append({
+        "date": date_str,
         "verdict": overview.get("verdict"),
         "bullish_pct": overview.get("bullish_pct"),
         "headline": overview.get("headline"),
-        "simple_summary": overview.get("simple_summary"),
-        "top_themes": [x.get("title") for x in overview.get("major_insights", [])[:4]],
-    }
+        "best_sectors": overview.get("best_sectors", []),
+        "avoid_sectors": overview.get("avoid_sectors", []),
+    })
+    data[mode] = hist[-14:]
     p.write_text(json.dumps(data, indent=2))
 
 
 def pass4_chief_strategist(
     client,
     snapshot: dict,
-    p1_news: dict,
+    p1_macro: dict,
     p2_filings: dict,
     p3_govt: dict,
-    prev_brief: dict,
+    memory: list,
     mode: str,
     now_ist: datetime,
 ) -> dict:
-    """Pass 4: Chief Strategist reads ONLY clean Passes 1-3 + hard tape + yesterday's memory."""
+    """Pass 4: Chief Strategist builds the 60-Second Actionable One-Pager, Delta Engine & 0-100 Sector Leaderboard."""
     b = snapshot["breadth"]
     n50 = snapshot["levels"].get("nifty50", {})
     bull_pct = min(85, max(15, b["health_score"]))
+
+    fallback_ranking = []
+    for s in snapshot["sectors"]:
+        score = min(100, int(round(s["tape_score"] * 2.4)))
+        fallback_ranking.append({
+            "sector": s["name"], "conviction_score": score,
+            "tape_score": s["tape_score"], "filing_score": 10, "policy_score": 10, "narrative_score": 10,
+            "signal": "High-Conviction Leader" if s["quadrant"] == "Leading" else "Avoid / Headwind" if s["quadrant"] == "Lagging" else "Neutral / Watch",
+            "chg_1w": s["chg_1w"], "chg_1m": s["chg_1m"], "quadrant": s["quadrant"],
+            "reason": f"1W {s['chg_1w']:+}% · 1M {s['chg_1m']:+}% ({s['quadrant']})",
+        })
 
     fallback = {
         "ai_powered": False, "model": "rule-based",
         "verdict": "Moderately Bullish" if bull_pct >= 58 else "Bearish" if bull_pct <= 42 else "Neutral / Selective",
         "bullish_pct": bull_pct, "bearish_pct": 100 - bull_pct,
         "headline": b["regime"],
-        "simple_summary": f"Nifty 50 sits at {n50.get('close', '—')} with {b['pct_50dma']}% of stocks above their 50-day average.",
-        "tape_check": f"{b['pct_20dma']}% of stocks are above 20 DMA vs {b['pct_50dma']}% above 50 DMA.",
+        "simple_summary": f"Nifty 50 sits at {n50.get('close', '—')} with {b['pct_50dma']}% of tracked stocks above their 50-day average.",
+        "tape_check": f"{b['pct_20dma']}% above 20 DMA vs {b['pct_50dma']}% above 50 DMA.",
+        "best_sectors": [x["sector"] for x in fallback_ranking[:2]],
+        "avoid_sectors": [x["sector"] for x in fallback_ranking[-2:]],
+        "what_changed": [],
+        "sector_ranking": fallback_ranking,
         "bull_case": [f"{b['pct_50dma']}% of tracked stocks hold above their 50-day trend."],
-        "bear_case": ["Global rates and crude volatility remain key risks."],
+        "bear_case": ["Global rates and crude volatility remain key watchpoints."],
         "key_levels": f"Support {n50.get('support_20d', '—')} · 50 DMA {n50.get('dma_50', '—')} · Resistance {n50.get('resistance_20d', '—')}",
-        "sector_verdicts": [
-            {"sector": s["name"], "sentiment": "Bullish" if s["quadrant"] == "Leading" else "Bearish" if s["quadrant"] == "Lagging" else "Neutral", "reason": f"1W {s['chg_1w']:+}%"}
-            for s in snapshot["sectors"][:8]
-        ],
-        "major_insights": p1_news.get("major_insights", []),
-        "tailwinds": p1_news.get("tailwinds", []),
-        "headwinds": p1_news.get("headwinds", []),
+        "tailwinds": p1_macro.get("tailwinds", []),
+        "headwinds": p1_macro.get("headwinds", []),
+        "second_order_map": p1_macro.get("second_order_map", []),
     }
     if not client:
         return fallback
 
+    sector_tape_lookup = {s["name"]: s for s in snapshot["sectors"]}
+
     prompt = f"""
-You are Chief Market Strategist writing the final ONE-PAGE {mode.upper()} EXECUTIVE OVERVIEW for `marketscorner by Aastik Agarwal`.
+You are Chief Investment Strategist writing the 60-SECOND ACTIONABLE {mode.upper()} ONE-PAGER for `marketscorner by Aastik Agarwal`.
 CURRENT DATE: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
 
-Your 3 specialist analysts have already screened 100% of newspapers/sites, 1,500+ exchange filings, and 150 government portals. Combine their clean findings with the hard market tape and PREVIOUS RUN MEMORY so the user immediately sees WHAT CHANGED and WHICH SECTORS ARE BEST RIGHT NOW.
+RULES (STRICT — THIS IS AN INSTITUTIONAL DECISION ENGINE, NOT A NEWS AGGREGATOR):
+1. Plain, sharp English. Zero fluff, zero generic news recaps.
+2. DELTA FIRST: Compare today against `THESIS_MEMORY` (prior runs) and tell the investor strictly WHAT CHANGED (`what_changed`): New Inflections, Escalating Trends, or Fading Hype.
+3. SCORE EVERY SECTOR (10 sectors): Python already computed each sector's hard `tape_score` (0–40) from price & relative strength. You score the other 3 pillars for each sector:
+   - `filing_score` (0–20): Based on Pass 2 corporate filings & order-book waves
+   - `policy_score` (0–20): Based on Pass 3 govt/regulator decisions
+   - `narrative_score` (0–20): Based on Pass 1 media, brokerage & macro consensus
+4. SPOT DIVERGENCES: If a sector has high `narrative_score` (>=14) but weak `tape_score` (<=16), tag it `"Narrative Trap"`. If it has low `narrative_score` (<=9) but strong `tape_score` (>=26), tag it `"Quiet Accumulation"`.
+5. NEVER invent numbers or call past dates (< {now_ist.strftime("%Y-%m-%d")}) upcoming.
 
-WRITING RULES (STRICT):
-1. SUPER CLEAR, SIMPLE ENGLISH. Zero Wall Street jargon.
-2. Focus on WHAT SHIFTED compared to the previous brief (if provided) instead of repeating stale commentary.
-3. Cross-check headlines against actual prices, breadth (20/50/200 DMA), VIX, and FII/DII flows.
-4. NEVER invent numbers or call past dates (< {now_ist.strftime("%Y-%m-%d")}) upcoming.
-
-PREVIOUS RUN MEMORY (For Delta Check):
-{json.dumps(prev_brief) if prev_brief else "First run — no prior snapshot yet."}
+THESIS_MEMORY (Recent Runs for Delta Tracking):
+{json.dumps(memory) if memory else "First run — highlight the freshest shifts in today's tape, filings, and policy."}
 
 HARD MARKET TAPE:
-- Technical Levels: {json.dumps(snapshot['levels'])}
+- Levels: {json.dumps(snapshot['levels'])}
 - Breadth ({b['universe']}): {json.dumps(b)}
 - FII/DII Flows (₹ Cr): {json.dumps(snapshot['fii_dii'])} | History: {json.dumps(snapshot['history'][-5:])}
-- Sector RRG Performance: {json.dumps(snapshot['sectors'])}
+- Sector Tape Scores (0–40): {json.dumps([{'sector': s['name'], 'tape_score': s['tape_score'], 'chg_1w': s['chg_1w'], 'chg_1m': s['chg_1m'], 'quadrant': s['quadrant']} for s in snapshot['sectors']])}
 - 52W Breakouts & Movers: {json.dumps(snapshot['movers'])}
 - Global Macro: {json.dumps(snapshot['macro'])}
 - Upcoming Catalysts (>= Today): {json.dumps(snapshot['events'][:6])}
 
-DISTILLED ANALYST INPUTS:
-- Pass 1 (News & Newspapers): {json.dumps({'digest': p1_news.get('editorial_digest'), 'insights': p1_news.get('major_insights', [])[:6]})}
-- Pass 2 (1,500+ Exchange Filings Wave): {json.dumps({'waves': p2_filings.get('sector_waves'), 'top_picks': [{'sym': x['symbol'], 'tag': x['tag'], 'headline': x['headline']} for x in p2_filings.get('items', [])[:8]]})}
-- Pass 3 (150 Govt Portals Summary): {json.dumps({'summary': p3_govt.get('summary'), 'top_policy': [{'min': x['ministry'], 'sent': x['sentiment'], 'title': x['title']} for x in p3_govt.get('items', [])[:6]]})}
+DISTILLED ANALYST OUTPUTS:
+- Pass 1 (Macro & Tailwinds): {json.dumps({'digest': p1_macro.get('editorial_digest'), 'tailwinds': [x['title'] for x in p1_macro.get('tailwinds', [])], 'headwinds': [x['title'] for x in p1_macro.get('headwinds', [])]})}
+- Pass 2 (1,500+ Filings Wave): {json.dumps({'waves': p2_filings.get('sector_waves'), 'top_picks': [{'sym': x['symbol'], 'tag': x['tag'], 'headline': x['headline']} for x in p2_filings.get('items', [])[:10]]})}
+- Pass 3 (150 Govt Portals): {json.dumps({'summary': p3_govt.get('summary'), 'top_policy': [{'min': x['ministry'], 'sent': x['sentiment'], 'title': x['title'], 'impacted': x.get('impacted', '')} for x in p3_govt.get('items', [])[:8]]})}
 
 RETURN STRICT JSON ONLY:
 {{
   "verdict": "Bullish | Moderately Bullish | Neutral / Selective | Moderately Bearish | Bearish",
   "bullish_pct": 62,
   "bearish_pct": 38,
-  "headline": "Sharp, plain-English 6-10 word headline capturing the core market verdict",
-  "simple_summary": "2 short, easy-to-read sentences synthesizing what changed across markets, policy, and filings today.",
-  "tape_check": "1 plain sentence comparing media/policy mood vs what Nifty breadth, VIX, and FII/DII flows actually show.",
-  "bull_case": ["4 short, concrete bullish drivers combining tape + filings + policy (max 15 words each)"],
-  "bear_case": ["4 short, concrete bearish risks combining macro + tape + policy (max 15 words each)"],
-  "key_levels": "Nifty Support, 50 DMA, Resistance, and RSI in one clean line",
-  "sector_verdicts": [
+  "headline": "Sharp 6-10 word actionable market verdict",
+  "simple_summary": "2 crisp sentences stating where capital is rotating, what changed, and how to position right now.",
+  "tape_check": "1 plain sentence checking whether news hype matches actual Nifty breadth, VIX, and FII/DII money flows.",
+  "what_changed": [
     {{
-      "sector": "Bank | IT | Pharma | Auto | Metal | Energy | FMCG | Realty | PSU Bank | Infra",
-      "sentiment": "Bullish | Neutral | Bearish",
-      "reason": "1 simple line fusing price trend, filing momentum, and policy/news tone"
+      "type": "New Inflection | Escalating | Fading / Trap",
+      "title": "Crisp 5-8 word shift",
+      "detail": "1-2 short sentences explaining what specifically changed vs recent days and why it is actionable."
     }}
-  ]
+  ],
+  "sector_scores": [
+    {{
+      "sector": "Bank | IT | Pharma | Auto | FMCG | Metal | Realty | Energy | PSU Bank | Infra",
+      "filing_score": 14,
+      "policy_score": 15,
+      "narrative_score": 14,
+      "signal": "High-Conviction Leader | Quiet Accumulation | Improving | Narrative Trap | Avoid / Headwind | Neutral",
+      "reason": "1 sharp sentence explaining the exact actionable angle (tape + orders + policy)"
+    }}
+  ],
+  "bull_case": ["4 short, concrete bullish drivers (max 15 words each)"],
+  "bear_case": ["4 short, concrete bearish risks (max 15 words each)"],
+  "key_levels": "Nifty Support, 50 DMA, Resistance, and RSI in one crisp line"
 }}
-Provide strictly 8 sectors in sector_verdicts ranked strongest to weakest. Ensure bullish_pct + bearish_pct == 100.
+Provide strictly 3 to 4 items in `what_changed` and ALL 10 sectors in `sector_scores`. Ensure bullish_pct + bearish_pct == 100.
 """
     parsed, model_used = call_gemini_json(client, prompt, "Pass 4 · Chief Strategist")
     if not parsed:
         return fallback
 
-    parsed["ai_powered"] = True
-    parsed["model"] = model_used
-    parsed["major_insights"] = p1_news.get("major_insights", [])
-    parsed["tailwinds"] = p1_news.get("tailwinds", [])
-    parsed["headwinds"] = p1_news.get("headwinds", [])
-    return parsed
+    # Fuse Python's hard tape_score (0-40) with AI's 3 pillar scores (0-60) -> deterministic 0-100 Conviction Score
+    ranked = []
+    ai_sec_map = {str(x.get("sector", "")).strip().lower(): x for x in parsed.get("sector_scores", [])}
+    for sec_name, tape in sector_tape_lookup.items():
+        ai_s = ai_sec_map.get(sec_name.lower(), {})
+        f_sc = max(0, min(20, int(ai_s.get("filing_score", 10))))
+        p_sc = max(0, min(20, int(ai_s.get("policy_score", 10))))
+        n_sc = max(0, min(20, int(ai_s.get("narrative_score", 10))))
+        t_sc = tape["tape_score"]
+        total = max(0, min(100, t_sc + f_sc + p_sc + n_sc))
+
+        sig = ai_s.get("signal") or "Neutral"
+        if n_sc >= 14 and t_sc <= 16:
+            sig = "Narrative Trap"
+        elif n_sc <= 9 and t_sc >= 26:
+            sig = "Quiet Accumulation"
+
+        ranked.append({
+            "sector": sec_name,
+            "conviction_score": total,
+            "tape_score": t_sc,
+            "filing_score": f_sc,
+            "policy_score": p_sc,
+            "narrative_score": n_sc,
+            "signal": sig,
+            "chg_1w": tape["chg_1w"],
+            "chg_1m": tape["chg_1m"],
+            "quadrant": tape["quadrant"],
+            "reason": ai_s.get("reason", f"1W {tape['chg_1w']:+}% ({tape['quadrant']})"),
+        })
+    ranked.sort(key=lambda x: x["conviction_score"], reverse=True)
+
+    return {
+        "ai_powered": True,
+        "model": model_used,
+        "verdict": parsed.get("verdict", fallback["verdict"]),
+        "bullish_pct": parsed.get("bullish_pct", bull_pct),
+        "bearish_pct": parsed.get("bearish_pct", 100 - bull_pct),
+        "headline": parsed.get("headline", fallback["headline"]),
+        "simple_summary": parsed.get("simple_summary", fallback["simple_summary"]),
+        "tape_check": parsed.get("tape_check", fallback["tape_check"]),
+        "best_sectors": [x["sector"] for x in ranked[:2]],
+        "avoid_sectors": [x["sector"] for x in ranked[-2:]],
+        "what_changed": parsed.get("what_changed", [])[:4],
+        "sector_ranking": ranked,
+        "bull_case": parsed.get("bull_case", fallback["bull_case"]),
+        "bear_case": parsed.get("bear_case", fallback["bear_case"]),
+        "key_levels": parsed.get("key_levels", fallback["key_levels"]),
+        "tailwinds": p1_macro.get("tailwinds", []),
+        "headwinds": p1_macro.get("headwinds", []),
+        "second_order_map": p1_macro.get("second_order_map", []),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1147,6 +1259,7 @@ def update_history(date_str: str, nifty_close: float, breadth: dict, fii_dii: di
 
 def main():
     now_ist = datetime.now(IST)
+    date_str = now_ist.strftime("%Y-%m-%d")
     forced = os.getenv("RUN_MODE", "").strip().lower()
     is_weekly = forced == "weekly" or (not forced and now_ist.weekday() == 5)
     mode = "weekly" if is_weekly else "daily"
@@ -1162,9 +1275,8 @@ def main():
     fii_dii = fetch_fii_dii()
     events = fetch_events()
     ipos = fetch_ipos()
-    history = update_history(now_ist.strftime("%Y-%m-%d"), nifty_val, breadth, fii_dii)
+    history = update_history(date_str, nifty_val, breadth, fii_dii)
 
-    # Unfiltered concurrent ingestion across newspapers, 500+ sites, 150 govt portals & 1,500+ filings
     market_clusters, market_meta = ingest_market_sources(is_weekly)
     govt_clusters, govt_meta = ingest_govt_sources(is_weekly)
     raw_filings, filing_exchange = fetch_bulk_exchange_announcements(is_weekly)
@@ -1185,18 +1297,19 @@ def main():
         "ipos": ipos,
     }
 
-    # 4-Pass AI Map-Reduce Pipeline (with previous-run delta memory)
-    prev_brief = load_prev_brief(mode)
-    p1_news = pass1_news_editor(client, market_clusters, market_meta, mode, now_ist)
+    # 4-Pass Institutional AI Pipeline
+    memory = load_thesis_memory(mode)
+    p1_macro = pass1_macro_and_tailwinds(client, market_clusters, market_meta, mode, now_ist)
     p2_filings = pass2_filings_analyst(client, raw_filings, filing_exchange, now_ist)
     p3_govt = pass3_govt_analyst(client, govt_clusters, govt_meta, now_ist)
-    p4_overview = pass4_chief_strategist(client, snapshot, p1_news, p2_filings, p3_govt, prev_brief, mode, now_ist)
+    p4_overview = pass4_chief_strategist(client, snapshot, p1_macro, p2_filings, p3_govt, memory, mode, now_ist)
 
     snapshot["overview"] = p4_overview
     snapshot["bullish_filings"] = p2_filings
     snapshot["govt_radar"] = p3_govt
+    snapshot["scorecard"] = update_filing_scorecard(p2_filings.get("items", []), date_str)
 
-    save_prev_brief(mode, p4_overview, snapshot["updated_at"])
+    save_thesis_memory(mode, p4_overview, date_str)
 
     target = DATA_DIR / ("weekly_snapshot.json" if is_weekly else "daily_snapshot.json")
     target.write_text(json.dumps(snapshot, indent=2))
@@ -1206,7 +1319,7 @@ def main():
         if not p.exists():
             p.write_text(json.dumps(snapshot, indent=2))
 
-    print(f"Saved {target} successfully (4-Pass AI Map-Reduce complete).")
+    print(f"Saved {target} successfully (Institutional 4-Pass Intelligence Engine complete).")
 
 
 if __name__ == "__main__":
