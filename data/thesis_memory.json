@@ -13,6 +13,20 @@
         "Metal",
         "PSU Bank"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 54,
+      "headline": "Defensive Rotation Holds as Heavy FII Outflows Cap Upside",
+      "best_sectors": [
+        "Pharma",
+        "Auto"
+      ],
+      "avoid_sectors": [
+        "Metal",
+        "Realty"
+      ]
     }
   ]
 }

@@ -1,5 +1,113 @@
 [
   {
+    "date": "2026-12-22",
+    "symbol": "SKIPPER",
+    "tag": "Order Win",
+    "headline": "Skipper Limited Bags Massive Transmission Order Worth Rs. 1520 Crores",
+    "entry_price": 481.0,
+    "current_price": 481.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "ABB",
+    "tag": "Order Win",
+    "headline": "ABB India Wins Significant High-Value Commercial Project Contract",
+    "entry_price": 7507.5,
+    "current_price": 7507.5,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "RAILTEL",
+    "tag": "Order Win",
+    "headline": "RailTel Corporation Bags New Lucrative Infrastructure Contract",
+    "entry_price": 236.37,
+    "current_price": 236.37,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "AZAD",
+    "tag": "Order Win",
+    "headline": "Azad Engineering Secures Strategic High-Value Aerospace Manufacturing Order",
+    "entry_price": 2719.9,
+    "current_price": 2719.9,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "PTCIL",
+    "tag": "Order Win",
+    "headline": "PTC Industries Bags Strategic Advanced Manufacturing Defence Contract",
+    "entry_price": 26570.0,
+    "current_price": 26570.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "LUPIN",
+    "tag": "USFDA",
+    "headline": "Lupin Receives Crucial USFDA Approval for Pharmaceutical Product",
+    "entry_price": 2285.0,
+    "current_price": 2285.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "APLLTD",
+    "tag": "USFDA",
+    "headline": "Alembic Pharmaceuticals Secures Final USFDA Approval for Tablets",
+    "entry_price": 1121.0,
+    "current_price": 1121.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "WEBELSOLAR",
+    "tag": "Rating Upgrade",
+    "headline": "Websol Energy System Receives Major Credit Rating Upgradation",
+    "entry_price": 65.15,
+    "current_price": 65.15,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "SWARA",
+    "tag": "Rating Upgrade",
+    "headline": "Swara Baby Products Receives CRISIL Credit Rating Upgrade",
+    "entry_price": 89.43,
+    "current_price": 89.43,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "PATANJALI",
+    "tag": "Buyback",
+    "headline": "Patanjali Foods Board Approves Strategic Share Buyback Proposal",
+    "entry_price": 311.4,
+    "current_price": 311.4,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "AKUMS",
+    "tag": "Capex",
+    "headline": "Akums Drugs Commences Commercial Production at New Facility",
+    "entry_price": 937.55,
+    "current_price": 937.55,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-22",
+    "symbol": "FILATEX",
+    "tag": "Capex",
+    "headline": "Filatex India Commences Commercial Production of Expansion Project",
+    "entry_price": 107.89,
+    "current_price": 107.89,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-21",
     "symbol": "SKIPPER",
     "tag": "Order Win",
