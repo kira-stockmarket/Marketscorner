@@ -1,0 +1,18 @@
+{
+  "daily": [
+    {
+      "date": "2026-12-21",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 52,
+      "headline": "Selective Stock Picking Required Amid Banking Pressures",
+      "best_sectors": [
+        "Pharma",
+        "IT"
+      ],
+      "avoid_sectors": [
+        "Metal",
+        "PSU Bank"
+      ]
+    }
+  ]
+}
