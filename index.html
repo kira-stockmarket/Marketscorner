@@ -6,7 +6,7 @@
   <title>marketscorner by Aastik Agarwal</title>
   <link rel="apple-touch-icon" href="/logo.png" />
   <meta property="og:title" content="marketscorner by Aastik Agarwal" />
-  <meta property="og:description" content="Daily & weekly Indian market intelligence, tailwinds, top bullish filings, and 150+ govt policy radar." />
+  <meta property="og:description" content="Institutional Indian market intelligence: 0–100 sector conviction, delta tracking, second-order P&L impacts, bullish filings & 150 govt portals." />
   <meta property="og:image" content="https://marketscorner.vercel.app/logo.png" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M8 21.5L13.5 15.5L17 18.5L23.5 10.5' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 10.5H23.5V15' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -133,28 +133,17 @@
 
     /* Smooth 120fps Rolling Ticker */
     .tape {
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      background: var(--subtle);
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--line); background: var(--subtle);
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
       mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
     }
     .tape-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-      animation: ticker-roll 34s linear infinite;
+      display: flex; width: max-content; will-change: transform;
+      transform: translate3d(0, 0, 0); animation: ticker-roll 34s linear infinite;
     }
     .tape:hover .tape-track { animation-play-state: paused; }
-    .tape-group {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding: 9px 14px;
-      white-space: nowrap;
-    }
+    .tape-group { display: flex; align-items: center; gap: 28px; padding: 9px 14px; white-space: nowrap; }
     .tape-item { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12px; }
     .tape-name { color: var(--muted); font-weight: 500; }
     .tape-val { font-weight: 600; }
@@ -165,50 +154,52 @@
 
     /* View Cross-Fade + Scroll Reveals */
     .view { display: none; }
-    .view.active {
-      display: block;
-      animation: view-enter 0.42s var(--ease-apple) both;
-      will-change: transform, opacity;
-    }
+    .view.active { display: block; animation: view-enter 0.42s var(--ease-apple) both; will-change: transform, opacity; }
     @keyframes view-enter {
       from { opacity: 0; transform: translate3d(0, 10px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-
     .reveal {
-      opacity: 0;
-      transform: translate3d(0, 18px, 0);
+      opacity: 0; transform: translate3d(0, 18px, 0);
       transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
       will-change: transform, opacity;
     }
     .reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
-    section.band {
-      padding: 52px 0; border-bottom: 1px solid var(--line);
-      transition: background-color 0.32s var(--ease-apple), border-color 0.28s var(--ease-apple);
-    }
+    section.band { padding: 52px 0; border-bottom: 1px solid var(--line); transition: background-color 0.32s var(--ease-apple); }
     section.band.soft { background: var(--subtle); }
     .band-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
     .band-title { font-size: 24px; font-weight: 600; letter-spacing: -0.028em; }
     .band-sub { font-size: 13px; color: var(--muted); }
 
-    .up { color: var(--up); font-weight: 500; }
-    .down { color: var(--down); font-weight: 500; }
-    .warn { color: var(--warn); font-weight: 500; }
+    .up { color: var(--up); font-weight: 600; }
+    .down { color: var(--down); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    .accent { color: var(--accent); font-weight: 600; }
 
-    /* Hero */
-    .hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+    /* Hero + Action Strip */
+    .hero { padding: 54px 0 48px; border-bottom: 1px solid var(--line); }
     .kicker { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; font-size: 13px; margin-bottom: 14px; }
-    .hero h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 600; letter-spacing: -0.038em; line-height: 1.07; max-width: 840px; margin-bottom: 16px; }
-    .lead { font-size: 18px; line-height: 1.52; color: var(--text-2); max-width: 760px; }
+    .hero h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 600; letter-spacing: -0.038em; line-height: 1.07; max-width: 860px; margin-bottom: 16px; }
+    .lead { font-size: 18px; line-height: 1.52; color: var(--text-2); max-width: 780px; }
 
-    .meter { margin-top: 28px; max-width: 480px; }
+    .action-strip {
+      margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    @media (max-width: 760px) { .action-strip { grid-template-columns: 1fr; } }
+    .action-box {
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    }
+    .action-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .action-val { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+
+    .meter { margin-top: 26px; max-width: 480px; }
     .meter-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
     .meter-bar { height: 5px; border-radius: 99px; overflow: hidden; display: flex; background: var(--track); }
     .meter-bull { background: var(--up); transition: width 0.72s var(--ease-apple); }
     .meter-bear { background: var(--down); transition: width 0.72s var(--ease-apple); }
 
-    .callout { margin-top: 26px; padding: 12px 0 12px 18px; border-left: 2px solid var(--text); max-width: 780px; }
+    .callout { margin-top: 24px; padding: 12px 0 12px 18px; border-left: 2px solid var(--text); max-width: 820px; }
     .callout-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
     .callout-txt { font-size: 15px; color: var(--text); }
 
@@ -216,7 +207,7 @@
     .split-chart { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; }
     @media (max-width: 820px) { .split-2, .split-chart { grid-template-columns: 1fr; gap: 32px; } }
 
-    .balance { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .balance { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
     .list-head { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
     .clean-list { list-style: none; display: grid; gap: 10px; }
     .clean-list li { font-size: 14.5px; line-height: 1.48; padding-left: 16px; position: relative; }
@@ -225,18 +216,29 @@
 
     /* Cards */
     .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (max-width: 760px) { .cards-2 { grid-template-columns: 1fr; } }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .cards-2, .cards-3 { grid-template-columns: 1fr; } }
     .apple-card {
       background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 24px; display: flex; flex-direction: column; gap: 9px;
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 9px;
       transform: translate3d(0, 0, 0);
       transition: transform 0.36s var(--ease-apple), border-color 0.22s ease, background-color 0.32s var(--ease-apple);
     }
     .apple-card:hover { transform: translate3d(0, -3px, 0); border-color: var(--line-strong); }
     .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 600; }
-    .card-title { font-size: 17px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
-    .card-body { font-size: 14.5px; color: var(--text-2); line-height: 1.52; }
-    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .card-title { font-size: 16.5px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
+    .card-body { font-size: 14.2px; color: var(--text-2); line-height: 1.52; }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+
+    /* Sector Conviction Bar */
+    .score-cell { display: flex; align-items: center; gap: 10px; min-width: 110px; }
+    .score-num { font-weight: 700; width: 28px; }
+    .score-bar { flex: 1; height: 5px; background: var(--track); border-radius: 99px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 99px; transition: width 0.7s var(--ease-apple); }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 980px;
+      font-size: 11.5px; font-weight: 600; border: 1px solid var(--line); background: var(--subtle); white-space: nowrap;
+    }
 
     /* Filters & Rows */
     .filter-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
@@ -283,10 +285,11 @@
     .flow-kpis { display: flex; gap: 28px; margin-bottom: 14px; flex-wrap: wrap; }
     .flow-val { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
 
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 0 8px 10px 0; border-bottom: 1px solid var(--line); }
+    th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 0 8px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
     th.num, td.num { text-align: right; padding-right: 0; padding-left: 10px; }
-    td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
     .sub-lbl { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
 
@@ -297,7 +300,7 @@
       html { scroll-behavior: auto; }
       .tape-track, .view.active { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .apple-card, .feed-row, .meter-bull, .meter-bear, .bar-fill, body, header, section.band { transition: none; }
+      .apple-card, .feed-row, .meter-bull, .meter-bear, .bar-fill, .score-fill, body, header, section.band { transition: none; }
     }
   </style>
 </head>
@@ -317,8 +320,8 @@
       </a>
 
       <nav class="tab-nav" aria-label="Sections">
-        <button class="active" onclick="switchTab('overview', this)">Overview</button>
-        <button onclick="switchTab('tailwinds', this)">Tailwinds & Headwinds</button>
+        <button class="active" onclick="switchTab('overview', this)">Decision Brief</button>
+        <button onclick="switchTab('tailwinds', this)">Tailwinds & P&L</button>
         <button onclick="switchTab('filings', this)">Bullish Filings</button>
         <button onclick="switchTab('govt', this)">Govt & Policy</button>
       </nav>
@@ -337,16 +340,31 @@
     <div class="tape-track" id="macro-tape"></div>
   </div>
 
-  <!-- TAB 1: OVERVIEW -->
+  <!-- TAB 1: 60-SECOND DECISION BRIEF -->
   <div id="view-overview" class="view active">
     <section class="hero">
       <div class="wrap">
         <div class="kicker">
           <strong id="verdict-kicker">—</strong>
-          <span style="color:var(--muted)" id="coverage-caption">Loading market data…</span>
+          <span style="color:var(--muted)" id="coverage-caption">Loading market intelligence…</span>
         </div>
-        <h1 id="ov-headline">Loading market brief…</h1>
+        <h1 id="ov-headline">Loading decision brief…</h1>
         <p class="lead" id="ov-summary"></p>
+
+        <div class="action-strip">
+          <div class="action-box">
+            <div class="action-lbl">Best sectors to focus on</div>
+            <div class="action-val up" id="best-sectors">—</div>
+          </div>
+          <div class="action-box">
+            <div class="action-lbl">Weakest / avoid sectors</div>
+            <div class="action-val down" id="avoid-sectors">—</div>
+          </div>
+          <div class="action-box">
+            <div class="action-lbl">Market regime</div>
+            <div class="action-val" id="regime-box">—</div>
+          </div>
+        </div>
 
         <div class="meter">
           <div class="meter-top">
@@ -360,7 +378,7 @@
         </div>
 
         <div class="callout">
-          <div class="callout-lbl">Headlines vs real market action</div>
+          <div class="callout-lbl">Hype vs reality (tape verification)</div>
           <div class="callout-txt" id="ov-tape-check">—</div>
         </div>
 
@@ -370,46 +388,66 @@
             <ul class="clean-list plus" id="ov-bull"></ul>
           </div>
           <div>
-            <div class="list-head down">What to watch out for (Bearish)</div>
+            <div class="list-head down">What can hurt you (Bearish)</div>
             <ul class="clean-list minus" id="ov-bear"></ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- DELTA ENGINE: WHAT ACTUALLY CHANGED -->
     <section class="band soft reveal">
       <div class="wrap">
         <div class="band-head">
-          <h2 class="band-title">Big picture insights</h2>
-          <span class="band-sub">Noise removed across newspapers, newsletters & 500+ sites</span>
+          <h2 class="band-title">What actually changed</h2>
+          <span class="band-sub">Delta vs prior sessions · zero recycled news</span>
         </div>
-        <div class="cards-2" id="ov-insights"></div>
+        <div class="cards-3" id="delta-grid"></div>
       </div>
     </section>
 
+    <!-- 0-100 RANKED SECTOR CONVICTION LEADERBOARD -->
     <section class="band reveal">
-      <div class="wrap split-2">
-        <div>
-          <div class="band-head" style="margin-bottom:16px">
-            <h2 class="band-title">Sector mood</h2>
-            <span class="band-sub">Trend + filings + policy consensus</span>
-          </div>
-          <table><thead><tr><th>Sector</th><th>View</th><th>Why</th></tr></thead><tbody id="sec-verdicts"></tbody></table>
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title">Sector conviction leaderboard (0–100)</h2>
+          <span class="band-sub">Tape (40) + Filings (20) + Policy (20) + Consensus (20)</span>
         </div>
-        <div>
-          <div class="band-head" style="margin-bottom:16px">
-            <h2 class="band-title">Sector returns</h2>
-            <span class="band-sub">vs Nifty 50</span>
-          </div>
-          <table><thead><tr><th>Sector</th><th class="num">1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">Phase</th></tr></thead><tbody id="sec-perf"></tbody></table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Sector</th>
+                <th>Score</th>
+                <th>Signal</th>
+                <th class="num">1W</th>
+                <th class="num">1M</th>
+                <th>Actionable angle</th>
+              </tr>
+            </thead>
+            <tbody id="sector-leaderboard"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
+    <!-- SECOND-ORDER P&L IMPACT MAP -->
     <section class="band soft reveal">
       <div class="wrap">
         <div class="band-head">
-          <h2 class="band-title">Market health & charts</h2>
+          <h2 class="band-title">Second-order P&amp;L impact map</h2>
+          <span class="band-sub">Macro &amp; policy triggers → Indian winners vs losers</span>
+        </div>
+        <div class="cards-2" id="second-order-grid"></div>
+      </div>
+    </section>
+
+    <!-- MARKET HEALTH & CHARTS -->
+    <section class="band reveal">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title">Market health &amp; flows</h2>
           <span class="band-sub" id="breadth-uni">—</span>
         </div>
         <div class="kpis" id="kpi-grid"></div>
@@ -425,7 +463,7 @@
           </div>
           <div class="chart-shell">
             <div class="band-head" style="margin-bottom:10px">
-              <span class="sub-lbl" style="margin:0">FII & DII flows</span>
+              <span class="sub-lbl" style="margin:0">FII &amp; DII flows</span>
               <span class="band-sub" id="flow-date">—</span>
             </div>
             <div class="flow-kpis" id="flow-kpis"></div>
@@ -435,11 +473,12 @@
       </div>
     </section>
 
-    <section class="band reveal">
+    <!-- BREAKOUTS, CATALYSTS & IPOS -->
+    <section class="band soft reveal">
       <div class="wrap split-2">
         <div>
           <div class="band-head" style="margin-bottom:16px">
-            <h2 class="band-title">52-week breakouts & movers</h2>
+            <h2 class="band-title">52-week breakouts &amp; movers</h2>
             <span class="band-sub">Weekly price leaders</span>
           </div>
           <div class="sub-lbl">Fresh 52W high breakouts</div>
@@ -451,7 +490,7 @@
         </div>
         <div>
           <div class="band-head" style="margin-bottom:16px">
-            <h2 class="band-title">Upcoming catalysts & IPOs</h2>
+            <h2 class="band-title">Upcoming catalysts &amp; IPOs</h2>
             <span class="band-sub">Key dates ahead</span>
           </div>
           <div id="events-list" style="margin-bottom:28px"></div>
@@ -462,16 +501,16 @@
     </section>
   </div>
 
-  <!-- TAB 2: INDIA TAILWINDS & HEADWINDS -->
+  <!-- TAB 2: INDIA TAILWINDS, HEADWINDS & P&L -->
   <div id="view-tailwinds" class="view">
     <section class="hero">
       <div class="wrap">
         <div class="kicker">
-          <strong style="color:var(--accent)">India Big Picture</strong>
-          <span style="color:var(--muted)" id="tw-meta">Scanned across newspapers & 500+ sites</span>
+          <strong class="accent">India Big Picture</strong>
+          <span style="color:var(--muted)" id="tw-meta">Synthesized across newspapers &amp; 500+ sites</span>
         </div>
-        <h1>Major Tailwinds & Headwinds in India</h1>
-        <p class="lead">The biggest growth drivers pushing Indian businesses forward—and the real risks holding them back—distilled into plain English.</p>
+        <h1>Major Tailwinds &amp; Headwinds in India</h1>
+        <p class="lead">The biggest forces lifting Indian corporate earnings—and the real drags compressing margins—stripped of noise.</p>
       </div>
     </section>
 
@@ -479,7 +518,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2 class="band-title up">Major Tailwinds · What is lifting India</h2>
-          <span class="band-sub">Growth engines & winning themes</span>
+          <span class="band-sub">Growth engines &amp; winning themes</span>
         </div>
         <div class="cards-2" id="tailwinds-grid"></div>
       </div>
@@ -489,14 +528,14 @@
       <div class="wrap">
         <div class="band-head">
           <h2 class="band-title down">Major Headwinds · What is dragging India</h2>
-          <span class="band-sub">Pressure points & risks to monitor</span>
+          <span class="band-sub">Pressure points &amp; risks to monitor</span>
         </div>
         <div class="cards-2" id="headwinds-grid"></div>
       </div>
     </section>
   </div>
 
-  <!-- TAB 3: TOP 15-20 HIGHLY BULLISH ACTIONABLE FILINGS -->
+  <!-- TAB 3: TOP 15-20 HIGHLY BULLISH ACTIONABLE FILINGS + SCORECARD -->
   <div id="view-filings" class="view">
     <section class="hero">
       <div class="wrap">
@@ -505,10 +544,10 @@
           <span style="color:var(--muted)" id="filings-meta">Reading 1,500+ raw filings…</span>
         </div>
         <h1>Top Bullish Actionable Filings</h1>
-        <p class="lead">Every routine compliance notice stripped away—only the strongest order wins, capex launches, USFDA approvals, and deals read directly from exchange filings.</p>
+        <p class="lead">Routine compliance notices stripped out—only high-conviction order wins, capex launches, USFDA approvals, and strategic deals.</p>
 
         <div class="callout" id="filing-waves-box" style="display:none">
-          <div class="callout-lbl">Sector order & capex waves</div>
+          <div class="callout-lbl">Sector order &amp; capex waves</div>
           <div class="callout-txt" id="filing-waves-text"></div>
         </div>
       </div>
@@ -520,6 +559,30 @@
         <div id="filings-list"></div>
       </div>
     </section>
+
+    <section class="band soft reveal" id="scorecard-band" style="display:none">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="band-title">Auditable AI filing scorecard</h2>
+          <span class="band-sub" id="scorecard-meta">Live forward returns since flagged</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Symbol</th>
+                <th>Catalyst</th>
+                <th class="num">Flagged ₹</th>
+                <th class="num">Now ₹</th>
+                <th class="num">Return</th>
+              </tr>
+            </thead>
+            <tbody id="scorecard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- TAB 4: TOP 15 GOVERNMENT & POLICY UPDATES -->
@@ -527,11 +590,11 @@
     <section class="hero">
       <div class="wrap">
         <div class="kicker">
-          <strong style="color:var(--accent)">Official India Policy Radar</strong>
-          <span style="color:var(--muted)" id="govt-meta">Tracking 150 government & regulator portals</span>
+          <strong class="accent">Official India Policy Radar</strong>
+          <span style="color:var(--muted)" id="govt-meta">Tracking 150 government &amp; regulator portals</span>
         </div>
-        <h1>Top 15 Government & Policy Updates</h1>
-        <p class="lead" id="govt-summary">Key decisions, official macro data, and regulatory changes from ministries, RBI, and SEBI—deduplicated and explained simply.</p>
+        <h1>Top 15 Government &amp; Policy Updates</h1>
+        <p class="lead" id="govt-summary">Key decisions, official macro data, and regulatory changes from ministries, RBI, and SEBI—deduplicated and translated into sector impact.</p>
       </div>
     </section>
 
@@ -562,7 +625,7 @@
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const fmtPct = (v) => `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%</span>`;
-    const clsSent = (s) => /bull|lead|very high/i.test(s) ? 'up' : /bear|lag/i.test(s) ? 'down' : 'warn';
+    const clsSent = (s) => /bull|lead|very high|inflection|escalat|accumul/i.test(s) ? 'up' : /bear|lag|trap|avoid|fad/i.test(s) ? 'down' : 'warn';
 
     function syncThemeIcon() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -729,13 +792,15 @@
       const d = await res.json();
       currentData = d;
 
-      const ov = d.overview || d.consensus || {};
+      const ov = d.overview || {};
       const cov = d.coverage || {};
       const bf = d.bullish_filings || {};
       const gr = d.govt_radar || {};
+      const sc = d.scorecard || {};
 
       renderTicker(d.macro, mode);
 
+      // Decision Hero
       const vk = document.getElementById('verdict-kicker');
       vk.textContent = ov.verdict || d.breadth.regime;
       vk.className = clsSent(ov.verdict || '');
@@ -743,7 +808,11 @@
         `${d.updated_at} · ${cov.unique_publishers || 0} sites · ${(bf.total_scanned || 0).toLocaleString('en-IN')} filings · ${gr.portals_tracked || 150} govt portals`;
 
       document.getElementById('ov-headline').textContent = ov.headline || '';
-      document.getElementById('ov-summary').textContent = ov.simple_summary || ov.executive_summary || '';
+      document.getElementById('ov-summary').textContent = ov.simple_summary || '';
+
+      document.getElementById('best-sectors').textContent = (ov.best_sectors || []).join(' · ') || '—';
+      document.getElementById('avoid-sectors').textContent = (ov.avoid_sectors || []).join(' · ') || '—';
+      document.getElementById('regime-box').textContent = `${d.breadth.health_score}/100 · ${d.breadth.regime}`;
 
       const bp = Number(ov.bullish_pct ?? 50), brp = Number(ov.bearish_pct ?? (100 - bp));
       document.getElementById('bull-lbl').textContent = `Bullish ${bp}%`;
@@ -752,30 +821,59 @@
         document.getElementById('bull-bar').style.width = `${bp}%`;
         document.getElementById('bear-bar').style.width = `${brp}%`;
       });
-      document.getElementById('ov-tape-check').textContent = ov.tape_check || ov.narrative_vs_tape || '—';
+      document.getElementById('ov-tape-check').textContent = ov.tape_check || '—';
 
       document.getElementById('ov-bull').innerHTML = (ov.bull_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
       document.getElementById('ov-bear').innerHTML = (ov.bear_case || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>';
 
-      document.getElementById('ov-insights').innerHTML = (ov.major_insights || []).map(t => `
+      // Delta Engine: What Actually Changed
+      const deltas = ov.what_changed || [];
+      document.getElementById('delta-grid').innerHTML = deltas.length ? deltas.map(x => `
         <div class="apple-card">
-          <div class="card-meta">
-            <span class="${clsSent(t.sentiment)}">${esc(t.sentiment)}</span>
-            <span style="color:var(--muted)">${t.source_count || 1}+ sites</span>
-          </div>
-          <div class="card-title">${esc(t.title)}</div>
-          <div class="card-body">${esc(t.summary)}</div>
-          <div class="card-foot"><span><strong>Impact:</strong> ${esc(t.impacted || 'Broad Market')}</span></div>
+          <div class="card-meta"><span class="${clsSent(x.type)}">${esc(x.type)}</span></div>
+          <div class="card-title">${esc(x.title)}</div>
+          <div class="card-body">${esc(x.detail)}</div>
         </div>
-      `).join('');
+      `).join('') : '<p style="color:var(--muted)">Run the updated pipeline to populate delta tracking.</p>';
 
-      document.getElementById('sec-verdicts').innerHTML = (ov.sector_verdicts || []).map(s => `
-        <tr><td><strong>${esc(s.sector)}</strong></td><td class="${clsSent(s.sentiment)}">${esc(s.sentiment)}</td><td style="color:var(--text-2)">${esc(s.reason)}</td></tr>
-      `).join('');
-      document.getElementById('sec-perf').innerHTML = (d.sectors || []).map(s => `
-        <tr><td><strong>${esc(s.name)}</strong></td><td class="num">${fmtPct(s.chg_1d)}</td><td class="num">${fmtPct(s.chg_1w)}</td><td class="num">${fmtPct(s.chg_1m)}</td><td class="num ${clsSent(s.quadrant)}">${esc(s.quadrant)}</td></tr>
-      `).join('');
+      // 0-100 Sector Conviction Leaderboard
+      const ranking = ov.sector_ranking || [];
+      document.getElementById('sector-leaderboard').innerHTML = ranking.length ? ranking.map((s, idx) => {
+        const barCol = s.conviction_score >= 65 ? 'var(--up)' : s.conviction_score <= 42 ? 'var(--down)' : 'var(--accent)';
+        return `
+          <tr>
+            <td style="color:var(--muted);font-weight:600">${idx + 1}</td>
+            <td><strong>${esc(s.sector)}</strong></td>
+            <td>
+              <div class="score-cell">
+                <span class="score-num">${s.conviction_score}</span>
+                <div class="score-bar"><div class="score-fill" style="width:${s.conviction_score}%;background:${barCol}"></div></div>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">T:${s.tape_score} · F:${s.filing_score} · P:${s.policy_score} · N:${s.narrative_score}</div>
+            </td>
+            <td><span class="pill ${clsSent(s.signal)}">${esc(s.signal)}</span></td>
+            <td class="num">${fmtPct(s.chg_1w)}</td>
+            <td class="num">${fmtPct(s.chg_1m)}</td>
+            <td style="color:var(--text-2);min-width:220px">${esc(s.reason)}</td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="7" style="color:var(--muted)">Run the updated pipeline to compute 0–100 sector conviction scores.</td></tr>';
 
+      // Second-Order P&L Impact Map
+      const som = ov.second_order_map || [];
+      document.getElementById('second-order-grid').innerHTML = som.length ? som.map(m => `
+        <div class="apple-card">
+          <div class="card-meta"><span class="accent">Catalyst → P&amp;L</span></div>
+          <div class="card-title">${esc(m.trigger)}</div>
+          <div class="card-body">${esc(m.pnl_effect)}</div>
+          <div class="card-foot">
+            <div><strong class="up">Winners:</strong> ${esc(m.winners)}</div>
+            <div><strong class="down">Squeezed:</strong> ${esc(m.losers)}</div>
+          </div>
+        </div>
+      `).join('') : '<p style="color:var(--muted)">Run the updated pipeline to populate second-order P&amp;L chains.</p>';
+
+      // Breadth & Charts
       const b = d.breadth, n50 = d.levels?.nifty50 || {};
       document.getElementById('breadth-uni').textContent = b.universe;
       document.getElementById('ov-levels').textContent = ov.key_levels || '—';
@@ -806,6 +904,7 @@
         document.getElementById('flow-kpis').innerHTML = '';
       }
 
+      // Movers, Catalysts, IPOs
       const mv = d.movers || {};
       document.getElementById('breakout-body').innerHTML = (mv.fresh_52w_breakouts || []).map(x => `
         <tr><td><strong>${esc(x.stock)}</strong></td><td class="num">₹${x.price.toLocaleString('en-IN')}</td><td class="num">${fmtPct(x.chg_1w)}</td></tr>
@@ -824,13 +923,14 @@
         <tr><td>${i.link ? `<a class="action-link" style="color:var(--text)" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.company)} ↗</a>` : `<strong>${esc(i.company)}</strong>`}</td><td style="color:var(--muted);font-size:12px">${esc(i.open)}</td><td class="num">${esc(i.band)}</td></tr>
       `).join('') || '<tr><td colspan="3" style="color:var(--muted)">No active IPOs</td></tr>';
 
+      // Tab 2: Tailwinds & Headwinds
       document.getElementById('tw-meta').textContent = `Distilled from ${cov.unique_publishers || 0} websites & ${(cov.raw_items_scanned || 0).toLocaleString('en-IN')} stories`;
       document.getElementById('tailwinds-grid').innerHTML = (ov.tailwinds || []).map(t => `
         <div class="apple-card">
           <div class="card-meta"><span class="up">${esc(t.horizon || 'Tailwind')}</span><span style="color:var(--muted)">${t.source_count || 1}+ sites</span></div>
           <div class="card-title">${esc(t.title)}</div>
           <div class="card-body">${esc(t.simple_explanation)}</div>
-          <div class="card-foot"><span><strong>Winners:</strong> ${esc(t.winners || '—')}</span></div>
+          <div class="card-foot"><div><strong class="up">Winners:</strong> ${esc(t.winners || '—')}</div></div>
         </div>
       `).join('') || '<p style="color:var(--muted)">Run the pipeline to generate India tailwinds.</p>';
 
@@ -839,10 +939,11 @@
           <div class="card-meta"><span class="down">${esc(h.horizon || 'Headwind')}</span><span style="color:var(--muted)">${h.source_count || 1}+ sites</span></div>
           <div class="card-title">${esc(h.title)}</div>
           <div class="card-body">${esc(h.simple_explanation)}</div>
-          <div class="card-foot"><span><strong>Hurt:</strong> ${esc(h.losers || '—')}</span></div>
+          <div class="card-foot"><div><strong class="down">Hurt:</strong> ${esc(h.losers || '—')}</div></div>
         </div>
       `).join('') || '<p style="color:var(--muted)">Run the pipeline to generate India headwinds.</p>';
 
+      // Tab 3: Filings + Live Return Scorecard
       const tags = ['ALL', ...new Set((bf.items || []).map(x => x.tag).filter(Boolean))];
       filingTag = 'ALL';
       document.getElementById('filings-meta').textContent =
@@ -861,6 +962,29 @@
       `).join('');
       renderFilings();
 
+      const scBand = document.getElementById('scorecard-band');
+      const scRows = sc.recent_picks || [];
+      if (scRows.length) {
+        scBand.style.display = 'block';
+        const stats = sc.matured_count
+          ? `Win rate: ${sc.win_rate_pct}% · Avg return: ${sc.avg_return_pct >= 0 ? '+' : ''}${sc.avg_return_pct}% (${sc.matured_count} matured picks)`
+          : `Tracking ${scRows.length} newly flagged picks — returns populate from next session`;
+        document.getElementById('scorecard-meta').textContent = stats;
+        document.getElementById('scorecard-body').innerHTML = scRows.map(r => `
+          <tr>
+            <td style="color:var(--muted)">${esc(r.date)}</td>
+            <td><strong>${esc(r.symbol)}</strong></td>
+            <td style="color:var(--text-2)">${esc(r.tag)} · ${esc(r.headline)}</td>
+            <td class="num">₹${Number(r.entry_price).toLocaleString('en-IN')}</td>
+            <td class="num">₹${Number(r.current_price).toLocaleString('en-IN')}</td>
+            <td class="num">${fmtPct(r.return_pct)}</td>
+          </tr>
+        `).join('');
+      } else {
+        scBand.style.display = 'none';
+      }
+
+      // Tab 4: Govt & Policy Top 15
       document.getElementById('govt-meta').textContent =
         `${gr.portals_tracked || 150} official portals · ${gr.releases_scanned || 0} releases deduplicated → Top ${(gr.items || []).length}`;
       document.getElementById('govt-summary').textContent = gr.summary || '';
