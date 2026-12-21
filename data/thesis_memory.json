@@ -24,8 +24,8 @@
         "Auto"
       ],
       "avoid_sectors": [
-        "Metal",
-        "Realty"
+        "PSU Bank",
+        "Metal"
       ]
     }
   ]
