@@ -1,16 +1,15 @@
 {
-  "updated_at": "19 Dec 2026 \u00b7 11:34 PM IST",
+  "updated_at": "21 Dec 2026 \u00b7 11:59 AM IST",
   "mode": "weekly",
   "coverage": {
-    "raw_items_scanned": 848,
-    "unique_publishers": 185,
+    "raw_items_scanned": 840,
+    "unique_publishers": 170,
     "sample_publishers": [
       "AL Circle",
       "ANI News",
+      "Ahmedabad Mirror",
       "Alpha Ideas",
       "Aluminium International Today",
-      "Anadolu Ajans\u0131",
-      "Analytics India Magazine",
       "Auto Components India",
       "Autocar India",
       "Autocar Professional",
@@ -18,6 +17,7 @@
       "BBC",
       "BW Businessworld",
       "BW Disrupt",
+      "BW Hotelier",
       "BW Legal World",
       "BigMint",
       "Bloomberg",
@@ -30,31 +30,31 @@
   "macro": [
     {
       "name": "NIFTY 50",
-      "price": 25728.55,
-      "chg_1d": 0.27,
-      "chg_1w": -0.75,
-      "chg_1m": 1.98
+      "price": 25579.55,
+      "chg_1d": -0.58,
+      "chg_1w": -1.36,
+      "chg_1m": 0.26
     },
     {
       "name": "SENSEX",
-      "price": 83654.4,
-      "chg_1d": 0.08,
-      "chg_1w": -1.12,
-      "chg_1m": 1.98
+      "price": 83238.28,
+      "chg_1d": -0.5,
+      "chg_1w": -1.61,
+      "chg_1m": 0.26
     },
     {
       "name": "NIFTY BANK",
-      "price": 63909.6,
-      "chg_1d": 0.52,
-      "chg_1w": -1.0,
-      "chg_1m": 3.02
+      "price": 63167.0,
+      "chg_1d": -1.16,
+      "chg_1w": -1.9,
+      "chg_1m": 0.16
     },
     {
       "name": "INDIA VIX",
-      "price": 13.39,
-      "chg_1d": -5.44,
-      "chg_1w": -9.83,
-      "chg_1m": -14.0
+      "price": 13.9,
+      "chg_1d": 3.83,
+      "chg_1w": -7.13,
+      "chg_1m": -13.7
     },
     {
       "name": "S&P 500",
@@ -79,152 +79,148 @@
     },
     {
       "name": "BRENT CRUDE",
-      "price": 90.02,
-      "chg_1d": 0.4,
-      "chg_1w": 6.19,
-      "chg_1m": -2.1
+      "price": 87.8,
+      "chg_1d": -2.47,
+      "chg_1w": 3.56,
+      "chg_1m": -4.54
     },
     {
       "name": "GOLD",
-      "price": 3677.9,
-      "chg_1d": -1.52,
-      "chg_1w": -1.76,
-      "chg_1m": -1.71
+      "price": 3676.4,
+      "chg_1d": -0.04,
+      "chg_1w": -0.36,
+      "chg_1m": -0.25
     },
     {
       "name": "USD / INR",
-      "price": 92.31,
-      "chg_1d": 0.02,
-      "chg_1w": -0.08,
-      "chg_1m": -1.06
+      "price": 92.34,
+      "chg_1d": 0.05,
+      "chg_1w": -0.05,
+      "chg_1m": -1.03
     }
   ],
   "levels": {
     "nifty50": {
-      "close": 25728.6,
-      "chg_1d": 0.27,
-      "chg_1w": -0.75,
-      "chg_1m": 1.98,
-      "rsi_14": 57.2,
-      "dma_20": 25793.6,
-      "dma_50": 24504.0,
-      "dma_200": 24012.7,
+      "close": 25579.6,
+      "chg_1d": -0.58,
+      "chg_1w": -1.36,
+      "chg_1m": 0.26,
+      "rsi_14": 53.3,
+      "dma_20": 25782.5,
+      "dma_50": 24563.5,
+      "dma_200": 24013.2,
       "support_20d": 25349.7,
       "resistance_20d": 26150.6,
-      "pct_from_52w_high": -2.28
+      "pct_from_52w_high": -2.84
     },
     "banknifty": {
-      "close": 63909.6,
-      "chg_1d": 0.52,
-      "chg_1w": -1.0,
-      "chg_1m": 3.02,
-      "rsi_14": 58.8,
-      "dma_20": 63899.4,
-      "dma_50": 59748.4,
-      "dma_200": 57069.9,
+      "close": 63167.0,
+      "chg_1d": -1.16,
+      "chg_1w": -1.9,
+      "chg_1m": 0.16,
+      "rsi_14": 53.2,
+      "dma_20": 63826.0,
+      "dma_50": 59910.7,
+      "dma_200": 57080.5,
       "support_20d": 62585.4,
       "resistance_20d": 64787.1,
-      "pct_from_52w_high": -1.35
+      "pct_from_52w_high": -2.5
     }
   },
   "sectors": [
     {
       "name": "Pharma",
-      "chg_1d": 1.48,
-      "chg_1w": 4.86,
-      "chg_1m": 12.39,
-      "rs_ratio": 106.05,
-      "rs_mom": 10.2,
+      "chg_1d": -1.22,
+      "chg_1w": 2.24,
+      "chg_1m": 10.35,
+      "rs_ratio": 104.81,
+      "rs_mom": 10.07,
       "quadrant": "Leading"
     },
     {
       "name": "IT",
-      "chg_1d": 1.35,
-      "chg_1w": -4.38,
-      "chg_1m": 4.58,
-      "rs_ratio": 98.63,
-      "rs_mom": 2.54,
+      "chg_1d": -0.32,
+      "chg_1w": -3.97,
+      "chg_1m": 5.4,
+      "rs_ratio": 98.66,
+      "rs_mom": 5.13,
       "quadrant": "Improving"
     },
     {
-      "name": "Auto",
-      "chg_1d": -0.14,
-      "chg_1w": -1.06,
-      "chg_1m": 3.66,
-      "rs_ratio": 100.1,
-      "rs_mom": 1.64,
-      "quadrant": "Leading"
-    },
-    {
-      "name": "FMCG",
-      "chg_1d": 0.45,
-      "chg_1w": -0.09,
-      "chg_1m": 3.23,
-      "rs_ratio": 100.17,
-      "rs_mom": 1.22,
-      "quadrant": "Leading"
-    },
-    {
       "name": "Bank",
-      "chg_1d": 0.52,
-      "chg_1w": -1.0,
-      "chg_1m": 3.02,
-      "rs_ratio": 100.27,
-      "rs_mom": 1.01,
-      "quadrant": "Leading"
+      "chg_1d": -1.16,
+      "chg_1w": -1.9,
+      "chg_1m": 0.16,
+      "rs_ratio": 99.75,
+      "rs_mom": -0.09,
+      "quadrant": "Lagging"
     },
     {
       "name": "Realty",
-      "chg_1d": -1.83,
-      "chg_1w": -1.78,
-      "chg_1m": 1.2,
-      "rs_ratio": 97.95,
-      "rs_mom": -0.77,
+      "chg_1d": -0.88,
+      "chg_1w": -4.05,
+      "chg_1m": -0.17,
+      "rs_ratio": 97.7,
+      "rs_mom": -0.43,
       "quadrant": "Lagging"
     },
     {
-      "name": "PSU Bank",
-      "chg_1d": 3.13,
-      "chg_1w": -2.78,
-      "chg_1m": 0.34,
-      "rs_ratio": 99.94,
-      "rs_mom": -1.61,
+      "name": "FMCG",
+      "chg_1d": -1.3,
+      "chg_1w": -0.69,
+      "chg_1m": -0.2,
+      "rs_ratio": 99.41,
+      "rs_mom": -0.46,
       "quadrant": "Lagging"
+    },
+    {
+      "name": "Auto",
+      "chg_1d": -0.65,
+      "chg_1w": -1.61,
+      "chg_1m": -1.36,
+      "rs_ratio": 100.09,
+      "rs_mom": -1.61,
+      "quadrant": "Weakening"
     },
     {
       "name": "Energy",
-      "chg_1d": 0.31,
-      "chg_1w": -0.37,
-      "chg_1m": -1.12,
-      "rs_ratio": 99.38,
-      "rs_mom": -3.04,
+      "chg_1d": -0.62,
+      "chg_1w": -0.86,
+      "chg_1m": -2.84,
+      "rs_ratio": 99.43,
+      "rs_mom": -3.09,
       "quadrant": "Lagging"
     },
     {
       "name": "Infra",
-      "chg_1d": -0.14,
-      "chg_1w": -0.56,
-      "chg_1m": -2.11,
-      "rs_ratio": 98.74,
+      "chg_1d": -0.59,
+      "chg_1w": -1.07,
+      "chg_1m": -3.76,
+      "rs_ratio": 98.91,
       "rs_mom": -4.01,
       "quadrant": "Lagging"
     },
     {
+      "name": "PSU Bank",
+      "chg_1d": -2.9,
+      "chg_1w": -3.09,
+      "chg_1m": -4.75,
+      "rs_ratio": 97.86,
+      "rs_mom": -5.0,
+      "quadrant": "Lagging"
+    },
+    {
       "name": "Metal",
-      "chg_1d": 0.41,
-      "chg_1w": -0.03,
-      "chg_1m": -4.78,
-      "rs_ratio": 98.8,
-      "rs_mom": -6.63,
+      "chg_1d": -1.31,
+      "chg_1w": -1.63,
+      "chg_1m": -6.61,
+      "rs_ratio": 98.36,
+      "rs_mom": -6.85,
       "quadrant": "Lagging"
     }
   ],
   "charts": {
     "nifty": [
-      {
-        "time": "2026-06-29",
-        "value": 23946.25
-      },
       {
         "time": "2026-06-30",
         "value": 23865.75
@@ -700,13 +696,13 @@
       {
         "time": "2026-12-18",
         "value": 25728.55
+      },
+      {
+        "time": "2026-12-21",
+        "value": 25579.55
       }
     ],
     "dma50": [
-      {
-        "time": "2026-06-29",
-        "value": 23846.26
-      },
       {
         "time": "2026-06-30",
         "value": 23839.64
@@ -1182,124 +1178,128 @@
       {
         "time": "2026-12-18",
         "value": 24504.02
+      },
+      {
+        "time": "2026-12-21",
+        "value": 24563.55
       }
     ]
   },
   "breadth": {
     "universe": "Nifty Liquid 100",
     "valid_stocks": 98,
-    "advances": 59,
-    "declines": 39,
-    "ad_ratio": 1.51,
-    "pct_20dma": 42.9,
-    "pct_50dma": 71.4,
-    "pct_200dma": 67.3,
-    "near_52w_high": 26,
+    "advances": 22,
+    "declines": 76,
+    "ad_ratio": 0.29,
+    "pct_20dma": 34.7,
+    "pct_50dma": 65.3,
+    "pct_200dma": 63.3,
+    "near_52w_high": 22,
     "near_52w_low": 11,
-    "health_score": 62,
+    "health_score": 56,
     "regime": "Selective / Stock Picker's Market"
   },
   "movers": {
     "top_gainers_1w": [
       {
         "stock": "SUNPHARMA",
-        "price": 2170.8,
-        "chg_1w": 12.65,
-        "chg_1m": 15.99
-      },
-      {
-        "stock": "LUPIN",
-        "price": 2285.0,
-        "chg_1w": 9.86,
-        "chg_1m": 15.88
+        "price": 2166.8,
+        "chg_1w": 8.83,
+        "chg_1m": 14.04
       },
       {
         "stock": "ZYDUSLIFE",
-        "price": 1339.3,
-        "chg_1w": 6.73,
-        "chg_1m": 11.42
+        "price": 1337.0,
+        "chg_1w": 6.57,
+        "chg_1m": 11.15
       },
       {
-        "stock": "CIPLA",
-        "price": 1589.5,
-        "chg_1w": 6.25,
-        "chg_1m": 12.17
+        "stock": "HAL",
+        "price": 5799.5,
+        "chg_1w": 5.63,
+        "chg_1m": 21.84
       },
       {
-        "stock": "MAXHEALTH",
-        "price": 1142.9,
-        "chg_1w": 5.64,
-        "chg_1m": 11.74
+        "stock": "BHEL",
+        "price": 448.8,
+        "chg_1w": 4.64,
+        "chg_1m": 3.17
+      },
+      {
+        "stock": "LUPIN",
+        "price": 2189.3,
+        "chg_1w": 3.51,
+        "chg_1m": 9.53
       }
     ],
     "top_losers_1w": [
       {
-        "stock": "INFY",
-        "price": 1098.9,
-        "chg_1w": -8.73,
-        "chg_1m": -0.89
-      },
-      {
         "stock": "AMBUJACEM",
-        "price": 341.0,
-        "chg_1w": -6.87,
-        "chg_1m": -11.38
-      },
-      {
-        "stock": "GAIL",
-        "price": 189.5,
-        "chg_1w": -6.04,
-        "chg_1m": -0.25
-      },
-      {
-        "stock": "HCLTECH",
-        "price": 1446.1,
-        "chg_1w": -5.86,
-        "chg_1m": 7.54
+        "price": 327.8,
+        "chg_1w": -10.17,
+        "chg_1m": -17.39
       },
       {
         "stock": "PRESTIGE",
-        "price": 1659.7,
-        "chg_1w": -5.65,
-        "chg_1m": 0.14
+        "price": 1624.8,
+        "chg_1w": -9.48,
+        "chg_1m": -1.82
+      },
+      {
+        "stock": "ADANIENT",
+        "price": 2266.7,
+        "chg_1w": -8.08,
+        "chg_1m": -16.14
+      },
+      {
+        "stock": "GAIL",
+        "price": 185.8,
+        "chg_1w": -7.53,
+        "chg_1m": -3.31
+      },
+      {
+        "stock": "INFY",
+        "price": 1112.0,
+        "chg_1w": -6.49,
+        "chg_1m": 1.84
       }
     ],
     "fresh_52w_breakouts": [
       {
         "stock": "SUNPHARMA",
-        "price": 2170.8,
-        "chg_1w": 12.65,
-        "chg_1m": 15.99
+        "price": 2166.8,
+        "chg_1w": 8.83,
+        "chg_1m": 14.04
       },
       {
         "stock": "ZYDUSLIFE",
-        "price": 1339.3,
-        "chg_1w": 6.73,
-        "chg_1m": 11.42
+        "price": 1337.0,
+        "chg_1w": 6.57,
+        "chg_1m": 11.15
       },
       {
-        "stock": "CIPLA",
-        "price": 1589.5,
-        "chg_1w": 6.25,
-        "chg_1m": 12.17
+        "stock": "HAL",
+        "price": 5799.5,
+        "chg_1w": 5.63,
+        "chg_1m": 21.84
       },
       {
         "stock": "MAXHEALTH",
-        "price": 1142.9,
-        "chg_1w": 5.64,
-        "chg_1m": 11.74
+        "price": 1127.9,
+        "chg_1w": 3.07,
+        "chg_1m": 8.38
       },
       {
-        "stock": "TORNTPHARM",
-        "price": 5264.0,
-        "chg_1w": 5.53,
-        "chg_1m": 14.17
+        "stock": "AUROPHARMA",
+        "price": 1954.1,
+        "chg_1w": 2.85,
+        "chg_1m": 8.22
       },
       {
-        "stock": "BHEL",
-        "price": 454.8,
-        "chg_1w": 4.84,
-        "chg_1m": 7.84
+        "stock": "CIPLA",
+        "price": 1550.0,
+        "chg_1w": 2.75,
+        "chg_1m": 9.27
       }
     ]
   },
@@ -1310,6 +1310,14 @@
       "nifty": 25728.55,
       "health_score": 62,
       "pct_50dma": 71.4,
+      "fii_net": null,
+      "dii_net": null
+    },
+    {
+      "date": "2026-12-21",
+      "nifty": 25579.55,
+      "health_score": 56,
+      "pct_50dma": 65.3,
       "fii_net": null,
       "dii_net": null
     }
@@ -1382,228 +1390,222 @@
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONEROOHpsalhfRFU5dTFpUHd2ZVp0VERBX0RYdmhxam5SU092TmQxeF93WUVhYW16dGpZLUJMUHNoaVYyM2w4QnVjS3dzTTJPbDBEalBOTXltMk1PdEZjRDBEM0NPLUY1aVJQdjBreFR4aEhxUUU3M0I1bGRnaEtFWnA0b2pTUWdGUFhSZnE3VXNWcGFlWmU2Z2tOcTl2S3pJY1BIcW1VYy1xYnpKaURkVDZn0gGyAUFVX3lxTE40RE44emxqWF9EVTl1MWlQd3ZlWnRUREFfRFh2aHFqblJTT3ZOZDF4X3dZRWFhbXp0alktQkxQc2hpVjIzbDhCdWNLd3NNMk9sMERqUE5NeW0yTU90RmNEMEQzQ08tRjVpUlB2MGt4VHhoSHFRRTczQjVsZGdoS0VacDRvalNRZ0ZQWFJmcTdVc1ZwYWVaZTZna05xOXZLekljUEhxbVVjLXFiekppRGRUNmc?oc=5"
     },
     {
-      "company": "Carlsberg India sets IPO price band, seeks valuation of up to $2.65 bn",
-      "open": "14 Dec 2026",
+      "company": "Carlsberg India sets IPO price band, seeks valuation of up to $2.65 bi\u2026",
+      "open": "15 Dec 2026",
       "close": "Radar",
       "band": "Watch",
       "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZHA2SUxIaEhETEhMNEllX0RPOUtoQWFhaFlCOXZJeVFQU1MzWHYwUDBBd1hYTG43bXhkd3NDYXEyNHM0RHNFd0xPOEIzaEFmNWJpLW5rbmtMTTBPTXpBQUl1eG16bWRnaXVBeENkaTcyMU1kejN3WHdoMkdNSGEzTzNUa0J6MzJDV1dBcWpxcFluNGQ2N3VhVUtSUXo4VnVGZGdCTHR5UTRDLTI0UVE2Q1Awc0tkX205cjJfQ2hBWEZWS0E0aXVTZmFMZzZfMWFoeDRZ0gHYAUFVX3lxTE83c01TaWM3OHhZZU55QW5GWFpRNFdwVFpvM25uc2ZEME5VUk5DV0VSV05rZ3ZBWFZvZXFieGVabDVwUTFILVlRUDB1Ymh2QXBnS21PX2hBSkh5Wm1GR25nRDMwd0tBYjQzbkg1MG81RFl6M1pZbG1wN01DNEhxOTdkd0FyVWVNclRuX1dqd1U1RTVQT19DQlRyVmpyelgxV1pmRk05UENVWVRkMWJhRVhOXzRQNUNvcTNpVmVOMWpkaFYycVItODdlOXZOUUJTb2hpZG5uNG5TMA?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRjNJUTQ4THJLMkhhNi05MXNkeFROa2p0aUhpNUk0R0VDaElxNEpEOUxTSjhhN0tra2hDeGNvVTMtRk55NmFZNE1adnV3UjFkSjhXZmhncUJXdUh5S3hSM0RPejNIaGI2ZEhPbUJ2STVLSDNRY2ZVNE5oLUZrR2RpUFJwTVdCeWVPeHhHRldsSHRtXzU2enhWZWQ1Yk4wMXBwOFR2V3NPLThiblBqMzV0SkhreDBUTFJJMXZ4Sm55Tk1OaU9fSFlNS1dFZkFfRm9Wb1JuRDdFZFBiVHFRUUhHeTVaLWpoSnEyNmdNVtIB8gFBVV95cUxNd2FSSGZHd3pTZlVGdlJaYW4ycU1GcC1hTFBxNkJBUkpYdXdETDlpSDlNaFlLY1o3Umo3eGxsN2l6VXl5eENZSU44Qzlaa2JTWTh2WGREam94WWl1ZWpSaGtqbnRFUnIxeVlhNVlWUVpxUW00YWpRUFQ2b2F0Z2EyUm5HSllmYVZPdWRuWkxydXdVUG9CNUQwT3pkNjB1ZXFncWVpalRDVHZCYkFsNzZYVVFEYjdHUFhKLTU0UXFwdXlwRUJUU0Y5dktva09xWGFTZEUzc1ZLdHViSTdXR1VmUXEzTm5fWnF4UlpHbTg4dEJEdw?oc=5"
     },
     {
-      "company": "Indian Startup IPO Tracker 2026",
-      "open": "13 Dec 2026",
+      "company": "Social Worth Technologies IPO allotment: How to check status online on\u2026",
+      "open": "15 Dec 2026",
       "close": "Radar",
       "band": "Watch",
       "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnS183TEQzMHI1QjlKSDhLSmhWSWhMLTBYanJITEFPYU9wSEJDYTZTMXhMUDAtV1hQYnZETzBCLWJGYTV4aVhUcDUyQ2xDbU5BMnBfWVNSN0YxNVhmakQ1U0tNLXgzOUxhbkJN?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPb0JMalJBYkktYzRiV2FYQzJHcjNpS25DU0I5Y3B6Q25KTkQzRExQYmZSLUFCY3hYR2lQNnVOOHZ2R1k0b3hzZGdqYVpXTWNMNm9nWEhDZndXLU9ITVFIdEV1RENjWV94OTVhRk9VUGFTa01ydVFPejdFZTlnb1Rqb1ItYmZiR0MyR3B5NlR0aFlPZGhsSl9oU2cwTU55MlJnZXFUOEpKQWRuUnZqUlNEVFpWSlFtaFJuVzZtSElNR2U2UktoMTM5TjE2aE5QVjdRNkdDTjd1bzVPaFR3TzlxSm5HUV9PVDYwdkNKNDBCYkUxTFBTd3BBc3pCSThERVN0dVRFMw?oc=5"
     },
     {
-      "company": "Carlsberg India IPO opens Dec 17, sets price band at \u20b9404-425 per shar\u2026",
-      "open": "14 Dec 2026",
+      "company": "SEBI issues advisory asking regulated entities not to publish or promo\u2026",
+      "open": "16 Dec 2026",
       "close": "Radar",
       "band": "Watch",
       "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNbzRJcHQtNUljcFdpdzBJV0pjWWJwM3g1dmYxMDhpZTlOdzJFSHBSUXlLb2ZnWHFXMlpDVHN2aEpndHp2OG83d2RsM0g0cV9LbWd0eVVETTN2MFdyX2RZZGZyT09wcEtTVHlBTFZCNzZvdG1zNnVpaHQ0dDkzWGRfZUNXNFVLMDFJVTR2N0RFQkdYRDNMWU1mQjdBN2o3VGJ6UnM3UlY0TVhqYkNzdlpqVHprWEpZYmJmNG5zbHVYQWdIWl9GOFVnSmNKMThmRDVOUGp6Z0NOblpqeE5USC14djJGcnZzM2xl?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTXBibHlWTWxaSEVnTkZCQmVNWHJPbnRtMk41ck5ES3p1bmp3bld6bnliODg4MTlkeE5JclpQdnFIOGw4bG9LNEplYXBHcXB1WGlqS2QzdnZEbFoxRi1tNnJyUnRodUw2VXRLckNFeEZkbEVhUGhLTkRRX0NUMkdaQWdnOWJpa3k2NExSczVWWlk3LWFQb05Qc3haXzFmMFdKVjY0a0FabGIxSGZHcjVpaTJ3UmRPRTU0TEJsQ0xiOF8tN3J0NktuYWpkUGo?oc=5"
     }
   ],
   "overview": {
     "verdict": "Neutral / Selective",
-    "bullish_pct": 62,
-    "bearish_pct": 38,
-    "headline": "Markets trade in a range while pharma and banking lead",
-    "simple_summary": "Indian markets are moving selectively as strong buying in pharma stocks balances out weakness in IT. Investors are focusing on domestic-driven sectors while keeping an eye on global economic changes.",
-    "tape_check": "While news highlights global trade tensions, the Nifty breadth health score of 62 and strong advance-decline ratio show buyers remain active in select sectors.",
+    "bullish_pct": 56,
+    "bearish_pct": 44,
+    "headline": "Markets Pull Back as Inflation and Global Pressures Bite",
+    "simple_summary": "Indian markets slipped this week as Nifty closed down at 25,579 with weak breadth across sectors. Investors are turning very selective while Pharma and Defense stocks continue to show strong breakouts.",
+    "tape_check": "While news highlights major trade deals and tech growth, price action shows Nifty below its 20-day average and weak breadth with 76 declines against 2 advances.",
     "bull_case": [
-      "Pharma index surged 4.86% this week with Sun Pharma hitting new highs.",
-      "Nifty 50 trades well above its 50 DMA at 24,504.0 and 200 DMA at 24,012.7.",
-      "India VIX dropped 9.83% this week to 13.39, showing low market panic.",
-      "Bank Nifty remains strong near its 20 DMA with solid support at 62,585.4."
+      "Pharma sector is leading strongly with Sun Pharma hitting new highs up 8.83% weekly.",
+      "HAL shares jumped 5.61% with strong order books driven by defense domestic manufacturing momentum.",
+      "India and US advanced trade talks protecting key generic drug tariff-free access.",
+      "Government is pushing massive capex with a record Rs 60,262 crore PSU disinvestment drive."
     ],
     "bear_case": [
-      "Retail inflation climbed to 6.17% in November, staying above the RBI tolerance limit.",
-      "IT index dropped 4.38% this week led by heavy selling in Infosys and HCL Tech.",
-      "Brent crude oil prices rose to $90.02, creating import cost pressures for India.",
-      "US 10-year Treasury yield is holding near 4.98%, keeping pressure on foreign fund flows."
+      "Retail inflation rose to 6.17% in November, breaching RBI's upper tolerance limit again.",
+      "Crude oil prices climbed above $90 per barrel due to renewed Middle East attacks.",
+      "Nifty breadth is weak with only 22 advances out of 98 liquid stocks.",
+      "PSU Bank and Metal sectors are lagging sharply with heavy selling pressure."
     ],
     "major_insights": [
       {
-        "title": "Pharma sector leads market momentum",
+        "title": "Pharma and Healthcare Stocks Lead Gains",
         "sentiment": "Bullish",
-        "source_count": 9,
-        "summary": "Pharmaceutical stocks are seeing strong buying support due to favorable US regulatory updates. Leaders like Sun Pharma and Lupin touched fresh highs this week.",
+        "source_count": 8,
+        "summary": "Pharmaceutical stocks are seeing strong buying as the US continues duty-free access for Indian generic drugs. Top names like Sun Pharma and Zydus Lifesciences are hitting fresh 52-week highs.",
         "impacted": "Pharma and Healthcare"
       },
       {
-        "title": "IT sector faces sharp selling pressure",
+        "title": "Retail Inflation Breaches RBI Upper Limit",
         "sentiment": "Bearish",
-        "source_count": 8,
-        "summary": "Technology stocks are underperforming as major firms tighten work-from-office rules and report soft growth. Infosys and HCL Tech led weekly market losers.",
-        "impacted": "Information Technology"
-      },
-      {
-        "title": "Retail inflation remains above RBI comfort",
-        "sentiment": "Mixed",
-        "source_count": 7,
-        "summary": "Consumer price inflation rose to 6.17% in November with food inflation touching 9.04%. This limits the room for interest rate cuts by the central bank soon.",
-        "impacted": "Consumer Goods and Banking"
-      },
-      {
-        "title": "Infrastructure and logistics see massive investments",
-        "sentiment": "Bullish",
         "source_count": 6,
-        "summary": "Major logistics projects like the Dadri multimodal hub and Delhi Metro expansion are moving forward rapidly. Companies in construction and logistics are expanding capacity.",
-        "impacted": "Infrastructure and Logistics"
+        "summary": "India's retail inflation hit 6.17% in November driven by surging food prices. This keeps pressure on central bank policies and consumer spending power.",
+        "impacted": "FMCG, Retail, and Banking"
       },
       {
-        "title": "India and US advance trade agreement",
-        "sentiment": "Bullish",
-        "source_count": 6,
-        "summary": "The new interim trade deal with the US secures tariff advantages and duty-free access for Indian generics. This gives Indian exporters an edge over competing regional economies.",
-        "impacted": "Exports, Pharma, and Textiles"
-      },
-      {
-        "title": "Renewable energy and solar face policy shifts",
-        "sentiment": "Mixed",
+        "title": "Crude Oil Climbs Past Ninety Dollars",
+        "sentiment": "Bearish",
         "source_count": 5,
-        "summary": "While solar manufacturing gets tighter domestic protection, some rooftop subsidy portals saw temporary application pauses. Clean energy stocks experienced high volatility as a result.",
-        "impacted": "Renewable Energy and Solar"
+        "summary": "Geopolitical tensions and attacks on energy infrastructure pushed Brent crude above $90 per barrel. Higher oil prices threaten India's import bills and corporate margins.",
+        "impacted": "Energy, Paints, and Aviation"
+      },
+      {
+        "title": "Defense Manufacturing Momentum Stays Strong",
+        "sentiment": "Bullish",
+        "source_count": 5,
+        "summary": "Defense stocks like HAL are rallying strongly as local production and domestic order inflows accelerate. Government backing for local aerospace is paying off.",
+        "impacted": "Defense and Capital Goods"
+      },
+      {
+        "title": "Banking Outages and Liquidity Pressures",
+        "sentiment": "Mixed",
+        "source_count": 4,
+        "summary": "Major private banks faced technical outages affecting digital payments for hours, drawing scrutiny. Meanwhile, credit growth remains steady despite tighter conditions.",
+        "impacted": "Banking and Financial Services"
+      },
+      {
+        "title": "Global Trade Pacts Open New Doors",
+        "sentiment": "Bullish",
+        "source_count": 7,
+        "summary": "New trade agreements with the US and European Union give Indian exporters tariff advantages over regional competitors. This positions India as a preferred global sourcing hub.",
+        "impacted": "Exports, IT, and Manufacturing"
       }
     ],
     "sector_verdicts": [
       {
         "sector": "Pharma",
         "sentiment": "Bullish",
-        "reason": "Leading the market with a 4.86% weekly gain and multiple stocks hitting 52-week highs."
-      },
-      {
-        "sector": "Bank",
-        "sentiment": "Bullish",
-        "reason": "Bank Nifty holds strong above its 50 DMA with steady buying interest in private lenders."
+        "reason": "Leading the market with strong 10.35% monthly gains and fresh 52-week highs."
       },
       {
         "sector": "IT",
-        "sentiment": "Bearish",
-        "reason": "Faced a 4.38% weekly drop with heavy selling across top-tier technology stocks."
+        "sentiment": "Neutral",
+        "reason": "Showing improving momentum despite short-term weekly pullbacks and stricter office mandates."
+      },
+      {
+        "sector": "Bank",
+        "sentiment": "Neutral",
+        "reason": "Trading below 20-day averages with mild weekly losses while managing deposit growth."
       },
       {
         "sector": "Auto",
-        "sentiment": "Neutral",
-        "reason": "Consolidating near recent levels with steady demand but limited short-term momentum."
-      },
-      {
-        "sector": "FMCG",
-        "sentiment": "Neutral",
-        "reason": "Trading flat as high food inflation puts pressure on consumer spending habits."
+        "sentiment": "Bearish",
+        "reason": "Sliding down the performance table with weak monthly momentum and consumer caution."
       },
       {
         "sector": "Metal",
         "sentiment": "Bearish",
-        "reason": "Lagging performance with weak monthly returns and supply chain cost pressures."
+        "reason": "Lagging heavily with a 6.61% drop over the past month amid global growth worries."
       },
       {
-        "sector": "Realty",
+        "sector": "Energy",
         "sentiment": "Bearish",
-        "reason": "Saw a 1.78% weekly decline as profit booking hit top real estate names."
+        "reason": "Weighed down by rising crude oil prices and supply disruption fears."
+      },
+      {
+        "sector": "FMCG",
+        "sentiment": "Neutral",
+        "reason": "Struggling to find upside momentum as persistent food inflation dampens volume growth."
       },
       {
         "sector": "PSU Bank",
-        "sentiment": "Neutral",
-        "reason": "Experienced high volatility with a strong one-day bounce but negative weekly return."
+        "sentiment": "Bearish",
+        "reason": "Facing the worst selling pressure with a 2.9% drop in a single day."
       }
     ],
-    "key_levels": "Support: 25,349.7 | 50 DMA: 24,504.0 | Resistance: 26,150.6 | RSI: 57.2",
+    "key_levels": "Support at 25,349.7, 50 DMA at 24,563.5, Resistance at 26,150.6, and RSI at 53.3 for Nifty 50",
     "tailwinds": [
       {
-        "title": "US trade deal provides tariff advantage",
-        "horizon": "Structural",
-        "source_count": 8,
-        "simple_explanation": "India has secured preferential access and lower tariffs for key exports compared to regional competitors. This significantly boosts long-term growth prospects for Indian manufacturing and pharma.",
-        "winners": "Pharma, Textiles, and Leather Exporters"
-      },
-      {
-        "title": "Rising foreign direct investment commitments",
-        "horizon": "Structural",
-        "source_count": 7,
-        "simple_explanation": "Large international trade pacts are bringing massive capital commitments into the Indian economy. This ensures steady long-term funding for infrastructure and industrial projects.",
-        "winners": "Infrastructure, Real Estate, and Capital Goods"
-      },
-      {
-        "title": "Robust retail investor participation base",
+        "title": "US Preserves Duty-Free Generic Drug Access",
         "horizon": "Structural",
         "source_count": 6,
-        "simple_explanation": "The NSE investor base has crossed 14 crore accounts with continuous inflows from domestic mutual funds. This provides strong domestic cushion against foreign institutional outflows.",
-        "winners": "Asset Management Companies and Brokerages"
+        "simple_explanation": "The United States will continue preferential tariff-free access for Indian generic drugs and pharmaceutical ingredients. This guarantees steady export revenues and high margins for leading Indian drugmakers.",
+        "winners": "Pharma manufacturers and API exporters"
       },
       {
-        "title": "Government push for semiconductor manufacturing",
+        "title": "Semiconductor and Electronics Manufacturing Push",
         "horizon": "Structural",
         "source_count": 5,
-        "simple_explanation": "Programs like Semicon 2.0 are successfully attracting major global material suppliers and design startups to India. This builds a high-tech manufacturing ecosystem from the ground up.",
-        "winners": "Electronics and Semiconductor Design Firms"
+        "simple_explanation": "The government's Rs 1.27 lakh crore Semicon 2.0 program is attracting global material suppliers and chip designers. This builds a domestic technology supply chain from the ground up.",
+        "winners": "Electronics, EMS, and Specialty Chemicals"
       },
       {
-        "title": "Expanding domestic logistics and warehouse networks",
+        "title": "Record Government Disinvestment and Capex",
         "horizon": "Near-Term",
         "source_count": 5,
-        "simple_explanation": "Major logistics players are rapidly expanding multi-modal hubs and sorting facilities across major industrial corridors. This lowers supply chain friction and speeds up delivery times nationwide.",
-        "winners": "Logistics and Warehousing Providers"
+        "simple_explanation": "PSU stake sales hit an eight-year high of Rs 60,262 crore, funding aggressive public infrastructure projects. This continuous spending keeps core industrial demand firmly anchored.",
+        "winners": "Capital Goods, Infrastructure, and PSUs"
       },
       {
-        "title": "Strong foreign exchange reserves cushion",
-        "horizon": "Near-Term",
+        "title": "Rapid Expansion of Digital UPI Payments",
+        "horizon": "Structural",
         "source_count": 4,
-        "simple_explanation": "India's forex reserves have climbed above $702 billion, providing a strong buffer against global currency shocks. This stability helps insulate domestic markets from external volatility.",
-        "winners": "Banking and Import-Dependent Sectors"
+        "simple_explanation": "Platforms like PhonePe processed over 11 billion transactions in November alone, showing massive digital adoption. Cross-border UPI linkages are further expanding international user reach.",
+        "winners": "Digital fintech platforms and payment processors"
+      },
+      {
+        "title": "New India-EU Trade Pact Opportunities",
+        "horizon": "Structural",
+        "source_count": 5,
+        "simple_explanation": "Landmark trade agreements with Western economies give Indian exporters a clear tariff edge over China and Vietnam. European firms are increasingly shifting their manufacturing bases to India.",
+        "winners": "Engineering goods, textiles, and auto components"
+      },
+      {
+        "title": "Commercial Real Estate and Data Center Boom",
+        "horizon": "Structural",
+        "source_count": 4,
+        "simple_explanation": "Real estate remains the top sector for institutional investments, driven by massive demand for modern data centers. Global firms are setting up large-scale tech hubs across major cities.",
+        "winners": "Real Estate Investment Trusts and IT parks"
       }
     ],
     "headwinds": [
       {
-        "title": "Sticky retail inflation above tolerance limit",
-        "horizon": "Near-Term",
-        "source_count": 7,
-        "simple_explanation": "Consumer inflation at 6.17% with high food prices keeps pressure on household budgets. This reduces the likelihood of immediate interest rate cuts by the central bank.",
-        "winners": "None",
-        "losers": "Consumer Goods, Retail, and Auto"
-      },
-      {
-        "title": "High global crude oil and energy prices",
+        "title": "Retail Inflation Breaches Upper Tolerance Limit",
         "horizon": "Near-Term",
         "source_count": 6,
-        "simple_explanation": "Brent crude trading near $90 per barrel increases import bills and squeezes corporate operating margins. Higher energy costs also threaten domestic fuel price stability.",
-        "winners": "None",
-        "losers": "Paints, Aviation, and Oil Marketing Companies"
+        "simple_explanation": "India's retail inflation rose to 6.17% in November with food inflation hitting 9.04%. This limits the central bank's ability to cut interest rates and hurts urban mass consumption.",
+        "winners": "None"
       },
       {
-        "title": "Elevated US bond yields pressing equities",
+        "title": "Surging Crude Oil Prices Straining Imports",
         "horizon": "Near-Term",
-        "source_count": 6,
-        "simple_explanation": "US 10-year Treasury yields remaining near 5% make foreign investors cautious about emerging market valuations. This creates intermittent selling pressure on large-cap Indian stocks.",
-        "winners": "None",
-        "losers": "Large-Cap Equities and IT Services"
-      },
-      {
-        "title": "Geopolitical sanctions impacting trade routes",
-        "horizon": "Structural",
         "source_count": 5,
-        "simple_explanation": "Recent international sanctions on shipping agents involved in specific oil trades add compliance risks. Exporters must navigate tighter international shipping controls carefully.",
-        "winners": "None",
-        "losers": "Shipping Agents and Global Traders"
+        "simple_explanation": "Persistent attacks on Middle East energy infrastructure pushed Brent crude above $90 per barrel. Higher oil import bills widen the trade deficit and squeeze corporate profit margins.",
+        "winners": "None"
       },
       {
-        "title": "Tighter workplace rules weighing on tech sentiment",
+        "title": "Stricter US Tariffs on Specific Exports",
         "horizon": "Near-Term",
         "source_count": 4,
-        "simple_explanation": "Major IT companies are enforcing strict return-to-office mandates and raising minimum weekly hours. This can lead to higher employee attrition and operational friction in the short term.",
-        "winners": "None",
-        "losers": "Information Technology Services"
+        "simple_explanation": "An interim trade deal with Washington introduces a 17% tariff on about 30% of Indian exports. This creates cost pressures for sectors that do not qualify for exemptions.",
+        "winners": "None"
       },
       {
-        "title": "Regulatory tightening on speculative market data",
-        "horizon": "Structural",
-        "source_count": 4,
-        "simple_explanation": "New market rules restricting unofficial grey market premium tracking curb speculative retail enthusiasm. This helps market integrity but dampens short-term speculative trading volumes.",
-        "winners": "None",
-        "losers": "High-Beta Retail Traders and Unofficial Platforms"
+        "title": "Weak Market Breadth and FII Caution",
+        "horizon": "Near-Term",
+        "source_count": 5,
+        "simple_explanation": "Only 22 out of 98 liquid stocks are advancing while major indices trade below key moving averages. Foreign investors remain selective due to high valuations and global uncertainties.",
+        "winners": "None"
+      },
+      {
+        "title": "Stricter Workplace and Compliance Rules",
+        "horizon": "Near-Term",
+        "source_count": 3,
+        "simple_explanation": "Major employers like Infosys have tightened return-to-office mandates by raising mandatory minimum hours. Such policy shifts can cause employee friction and operational friction in the short term.",
+        "winners": "None"
+      },
+      {
+        "title": "Anti-Dumping Duty Pressures on Raw Materials",
+        "horizon": "Near-Term",
+        "source_count": 3,
+        "simple_explanation": "New anti-dumping duties on Chinese copper data cables and imported components raise input costs for downstream manufacturers. This compresses profit margins for companies unable to pass costs on.",
+        "winners": "None"
       }
     ],
     "ai_powered": true,
@@ -1618,127 +1620,127 @@
     "portals_tracked": 58,
     "releases_scanned": 276,
     "model": "gemini-3.5-flash-lite",
-    "summary": "Government policies this week focus heavily on ramping up maritime and military infrastructure, enforcing stricter digital and green taxonomies, and driving manufacturing self-reliance. Regulators have also tightened oversight across financial and telecom ecosystems.",
+    "summary": "Government policy prioritizes infrastructure expansion, financial sector security against cyber and quantum threats, and structured trade diplomacy. Meanwhile, regulators are enforcing tighter compliance while ensuring ample market liquidity.",
     "items": [
       {
         "ministry": "Cabinet",
         "sentiment": "Bullish",
         "title": "Union Cabinet Approves Sagarmala 2.0 with Rs 8,873 Crore Outlay",
-        "simple_summary": "The government approved a major 10-year funding package to build up India's ports and maritime transport infrastructure.",
-        "impacted": "Ports, Shipping, Infrastructure, Logistics",
+        "simple_summary": "The government cleared Sagarmala 2.0 with a 10-year outlay to boost maritime infrastructure and port logistics across the country.",
+        "impacted": "Shipping, Logistics, Infrastructure, Capital Goods",
         "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNVExmYVl1UXFaV3ZvaHQtaWhhU01VamdqVEFrZ2NxUkFRX2lUQkthZkoyMEVJS01aNXlFSFZkNkFYYjU4ZlZQcWFZRFZsWWQxOExkck1WOWozQ2RNNTRyajJaYk9ENlFTRzhGQ3JOd1pWdmQ0YkRMSU1ZbFJyaEpSWTVmdVBkdlgydzVaQ1Z6Nk1WWC1mMVdFQlVmQkNWRXY5VHlDNHE2M21TRTYzMm4zbHJ4QnN6ZGRxYmZ1TjE2VzJmVHcwOW1ZemVNMVZsdWpCeDVSN29yQUphQjQ?oc=5"
-      },
-      {
-        "ministry": "CCI",
-        "sentiment": "Bullish",
-        "title": "CCI Approves Bank of America's 49.9% Stake in Jio Credit",
-        "simple_summary": "Bank of America received anti-trust clearance to acquire a large stake in Jio Credit through an investment of Rs 18,268 crore.",
-        "impacted": "Telecom, NBFCs, Financial Services",
-        "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNVDVMeENJU0pXTlNrQ0c3WU5IVEI4TFpieE9MeUN1czRrV1FZQUtLc2lJbTJxeVZmc2thVThXSmh3VjFRVTlxVU5rYmFtbWFQYUxHdXZKeFpYWE5zUi1Bc2JJSGxySDRFcG5nY2dLeFdGd2dIeTZNQ0hVLVQ0anhlblJSWWVja3h2X2ROOWZvaGszQVdwOFRsUGs4UDFTWWlTT0FjM2JXakVKWWJwQjJpSWQ3Yl9wLVVBU1JVWGJweUM3Ulc3UXdGUmRLdGRadzA5S0l5RzM1eFYwZ2pwZkJyRUltZktrcXlCV1VoVkpR?oc=5"
       },
       {
         "ministry": "Finance Ministry",
         "sentiment": "Neutral",
         "title": "Finance Ministry Releases Framework for India's Climate Finance Taxonomy",
-        "simple_summary": "The government launched official guidelines to classify sustainable economic activities and green projects.",
-        "impacted": "Green Energy, Banks, ESG Investors",
+        "simple_summary": "The Department of Economic Affairs has launched a formal framework to classify sustainable and climate-friendly investments in India.",
+        "impacted": "Green Energy, Banking, ESG Funds",
         "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPY2xaaXdMSUFCZlZNWUdNN0hwQkhrSTV6eVB0bzFQbUpRVzZtQ3VmZW01ZTZKYzRoSlBIVUQyajE3UmdMUjMtUnBkSEZsSVlYMmZqeFRWMmRLeUVpTE5zWDFvSjloN2JYWEZNOFdjTURWbnVsSm1CclUxdkI3ZFVlQ0dUWHhEaUl1bjZXUXNHLWpCS1ZjWi00T3QycmMwNjM1bGU2QVRPYjNJM2lUQ1NZNDNMajJuQ0xHWThwaU5yVndOSnM3YjljT0tJMHfSAdMBQVVfeXFMT25ONlhrUWROeE1WQVo2eXZOb0VlY0U0Z3BYWmM3Rm01Tk81ZjRaZV9xU0tvbDJyc2wzWFp3MnQ2NWk1NEtkTEktMlRXSXpoWDIzSmdvQ2pDNklpTmpPRENreDFKSndqY3lwLXh3ZEI5ZUN1cFA4Q2NzQTF6XzdjbVo4M3c1VkVVQ2U5U0FWZHQ5QTM1cFp3LXZ5RmVZMVcweDY2VWtUWk5DblQ5VWZ5MXpnVnFTSHJ0VTJoQTJCSHljWXpkVmV4NVdyRUhYbHNzOERndw?oc=5"
       },
       {
-        "ministry": "Cabinet",
-        "sentiment": "Bullish",
-        "title": "National Military Drone Technology Hub Launched at IIT Kanpur",
-        "simple_summary": "The Defence Ministry and Uttar Pradesh government set up a dedicated military drone hub backed by Rs 500 crore in initial funding.",
-        "impacted": "Defence, Drones, Aerospace",
-        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE44ZWNMaTNFSm1nVl9GU2NsRzc1X3F2aTNHME1YWllBeDd1cDNJd01LTWNsWU1iSTA4OVhLQ21ld0o2aXA1NzVTNVpRZ29SSmp3aE1oalNncmRMLWhCSXFUZzVmM2FPMEJP?oc=5"
-      },
-      {
         "ministry": "NITI Aayog",
         "sentiment": "Neutral",
-        "title": "NITI Aayog Issues Risk Framework for Quantum Cyber Threats",
-        "simple_summary": "A new exposure framework has been rolled out to help banking and telecom institutions prepare for quantum computing security risks.",
-        "impacted": "IT Services, Banking, Telecom",
+        "title": "NITI Aayog Releases Quantum Risk Assessment Framework for Financial Sector",
+        "simple_summary": "A new risk framework has been introduced to help banking and telecom sectors prepare for emerging cyber threats from quantum computing.",
+        "impacted": "Banking, IT Services, Telecom",
         "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5iTENiczVoc0dldDY4cTY1c2pVOUVOcURZNkxoNVZ0OHktaXV3S2FGR3BpUXdJeTJ1cXE5Q1FORktJODQ3bzFnXzA0UmZDaGhOUXd4dU55ckFtVHk4dndiaXJXNmhVTDJFYnBqTGNIcmhXTVE1WG9uaEREVGROZGM?oc=5"
-      },
-      {
-        "ministry": "IRDAI",
-        "sentiment": "Neutral",
-        "title": "IRDAI Overhauls Motor Insurance with Four-Layer Structure",
-        "simple_summary": "General insurers have rolled out a revamped motor insurance framework impacting product structures for vehicle owners.",
-        "impacted": "Insurance, Auto",
-        "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPdGhGcmNYRFIzNFRNZWJ4b3ZWQV9lREE2UTNabzVmWEM0bkNDbEhyQ2hVdk8yTUFMazdSbkNOVmMxQWNlTGx0RFFVeWNqN0ZIT0V6UVVhQ2ZPY2tSOFdmZE9xVFBIUnBQTi13WlVoVDRaS0o0Z3VjYTQtSExYSllvSDhyMzJNQVZjSGtWSVBIY0FEZDVEVHk0VEJCWDVQNlJNQ0thMmF4Z0tPankzYU1IU1lpWGh3TFJUaXBINnZzOXFheVRvRjNicU4tb0ZyMGdiZGZWS3lyb0l1MURqLTVQeXVicUtSYzlQY0dZeVp30gH7AUFVX3lxTE9fd2haU2ZpR01iRzFpeHFFOUN2QnFrQjRqbkIybllHZVpsMDMyWTB3R0lUeHlKTF84VjRlZ1MtUlJ3Q2l2UVdQY21aTGg0dzJ0endQdkJuN29wdlNaeFc4YjRDWmNSOVlfWEwyY2c1b1VBWGQ5cDd1eTcwSklwNHI0ZGxiUTU0eEduVnVKSUlpcFhOWnJ6dl81SFdLUkZqYVhjZThWcFlPOHMtV3VYMm4tTDlFaHkxdk5fQzZULTBmWWJYbzVaVUQwZVRWTXdaTEdrQ2lDMlIzdW9PczJvVHlHZVZoQlhFRWFOSlJfRnlFbWhoeHFxb0xHUkVr?oc=5"
-      },
-      {
-        "ministry": "MNRE",
-        "sentiment": "Neutral",
-        "title": "MNRE Proposes Approved List of Models and Manufacturers for Solar Inverters",
-        "simple_summary": "The Ministry of New and Renewable Energy plans to introduce a strict vendor registration regime for solar inverters, similar to solar panels.",
-        "impacted": "Solar & Power, Renewable Energy",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ELXBkQkxwTmpNUkNiLTEtTmNmS1RpRUExTFp1djVUTnRUZURoWUstNEpDXzRfSGU4TVNoSE45VUdNMm5icHVCX3dxUTVtRGlyTk9mQ19yT1VZVnZrNUNGOGx6dk5YMVhqblB2eTM1M2pQRncxUWRmcUpETFlrQQ?oc=5"
-      },
-      {
-        "ministry": "DGCA",
-        "sentiment": "Bullish",
-        "title": "Bombardier Global 8000 Receives DGCA Certification in India",
-        "simple_summary": "India's aviation regulator cleared the world's fastest business jet, opening up the luxury aviation market for deliveries.",
-        "impacted": "Aviation, Luxury Travel",
-        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPN0NDS3pNMW53b1IwSWIyVjFqR0psMklSNFdvUG5wdGw2WndfNWFnSFc4VDcwZ3NmeGt0LThZSkt5RXUxTmZnQ211VFdLZ0pmMk5uVkhSR3RrOEFnZmZKSzBPUmhTR21QQkJzX3RKMTNybDJPNHRKS2EtRjZBRkg3eXBwTTlhc3pFY0lBNUJTbVgwOFJ0cTVSdG1Kb0xYc3NGaEhwOUctVFEzU1FqRTAxb3Zha0FkTVdTLTA0NmtkekNzSERmdndva3BnU29xRmxTOTJZeHNNcDVOY3lySG1SR2hteUdFRHZrc2xj?oc=5"
-      },
-      {
-        "ministry": "TRAI",
-        "sentiment": "Neutral",
-        "title": "TRAI Awards India's First Digital Connectivity Ratings to Real Estate",
-        "simple_summary": "The telecom regulator launched official property digital connectivity ratings to incentivize high-speed telecom readiness in buildings.",
-        "impacted": "Telecom, Real Estate",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVFpBRG5IUXloYm1UT3I0ZU9jR2NkOHhDelNDOEg1cTk5V3hHaEZuS0JWVWFlOWZQWmEwRWRtM1FndGlhTEhHRHduOThlX04waHV6dGdXV3lYa21wNGdIdTNydE1pclpyTzYwV1J5S2pvODNCOXB1RzVtaDdYR21BdWc0TENJNGZlVk9fNHltY3ZTd093aW90UFFfMHdzYU5MdmNrd2NIZnhYQ1MwTlFDUk5rNA?oc=5"
-      },
-      {
-        "ministry": "NITI Aayog",
-        "sentiment": "Bullish",
-        "title": "NITI Aayog Calls for Customs Reforms to Boost Domestic Chemical Manufacturing",
-        "simple_summary": "A new policy report recommends tariff changes and subsidies to scale up local chemical production and cut import dependence.",
-        "impacted": "Chemicals, Specialty Chemicals, Manufacturing",
-        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQTEpOWU9ucjNEV0t3aGpfWUhsT1NGR29pb3laNzFVLTdyOVdfQ2I4dmdIQ3R1Z05ta2Mwb3VDX3NibUdCeFJla2VkYlJsTjJoYlBFWjExRWszMmNFWUlKLWFNUXlkd205SFQ2ZGk2WndBdkluQjczX0dOOVBpRDFOSEM5NjdrQWNxVk96M01VMmpnd0VNMmJBWXZYNEhQMVd1aENLajlWZllFY2JPU3hydXNBeVhXbW5pYS1QSmNHZnRicGJneWdrSDYyOC1XSzlUWkdOVVh4bXNsR2syZ0RGUHBkUzZqR01ic293?oc=5"
-      },
-      {
-        "ministry": "IRDAI",
-        "sentiment": "Bearish",
-        "title": "IRDAI Penalizes Multiple Insurance Firms for Regulatory Lapses",
-        "simple_summary": "The insurance watchdog has slapped financial penalties on IndiaFirst Life and Bajaj General Insurance over underwriting and operational non-compliance.",
-        "impacted": "Insurance",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZGNFODlTLWJyM0RpMHpZUHVfTUJoVmNOWVRIb2xvSzhMZ3RXbF9OZmZ6Zk5nUnd6bjZxbEtZQ0ZVUEh2M3ZGVmxDWFZ5b29tT0NSQnEwdnZHQ0hlaGYwTjhvSjhSa1BIcy0tS0xOQXBxTVVtZV9pNm1haGFhaU53N05WQURVNmFoVndtMGpsOXAzTklzemRaYXN4Uk90QThFeXNiX3dtMXRKbUM4TGZwVVhCdGRYcFRPRUdnVUotVFlFS2czR2FN0gHOAUFVX3lxTFBVVF9ISjROOUhyajRLUFkxUnhLOVFoYmVXaWtHQWhaZkxqWFlvcFV1R2d0djZ2MjE5ZDZabU5LUHNqNXJOZEdiT0FmTjdHREhvZm42ckV3dDk3dFkzdXJuSWxFckhpdkdYUnpJeHkyVlZTeXpuQ2tXRUpfQVRoQXl3R1BuN0ZleU9BLTVOUV8zTUZuZlBONVFFOEJUUHczQUxScWszaGdSLTZOajlMYmhfN1IzZEstQldrUWRvcFNqdWZscWdhMkVWRUNsSFdR?oc=5"
       },
       {
         "ministry": "DGFT",
         "sentiment": "Neutral",
-        "title": "DGFT Notifies Registration Rules for Duty-Free Raw Sugar Imports",
-        "simple_summary": "The foreign trade directorate laid down the formal registration procedures for importing raw sugar duty-free.",
-        "impacted": "Sugar, Agriculture, Exporters & Importers",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUXVqaGpXOHRLSGNISzFpRmYzM3FYeXVUd292cXpTckJzbUpPbjhkUHUyZ25xV0tJOW1NM1BuRXdmX1hsZy1rSjZvTGFidHpuTk5CV3phaVFtVGVJa0hUNXhtSVpkTk5SNHlWaVQ4TmNJUnZKSmFLc2xpMUt5QlZWbVFQT0FHNVU0U0didTl6bGIyc01fMk40NA?oc=5"
+        "title": "DGFT Notifies Procedure for Duty-Free Import of Raw Sugar",
+        "simple_summary": "The government outlined registration procedures allowing duty-free imports of raw sugar up to July 31, 2027.",
+        "impacted": "Sugar Mills, FMCG, Agriculture",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMllFWnZmYUNHZU1TOGlFbU90NWFfN0MyQkdOOEdISGtNNjVsZTloQ1BMLWlmVFpKUE5WWVhHal9WREdWemQ5Ml9Gc1RuMDFER1pGMGNTcDNJaFg1dTV3SE5qdlZLQVJMZURRM2t5UHY1Unlja25UazAwUlAxNXZXRFFHVXR4LVJVN3pqai1ZV0J0RTJoeHI2MUdBekdLbnhYNi1QbFpxN1FkMHJJZ01RRHJwOGN6TGNFVy1jTklFTkd0bGxfeXdKTUtydHFxX2IxSVBFNFlaRTk?oc=5"
+      },
+      {
+        "ministry": "RBI",
+        "sentiment": "Neutral",
+        "title": "RBI Allots Rs 81,949 Crore in 28-Day Variable Rate Repo Auction",
+        "simple_summary": "The Reserve Bank of India conducted a 28-day liquidity auction, absorbing funds at a weighted average cut-off rate of 6.01%.",
+        "impacted": "Banks, Financial Institutions, Money Markets",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227"
+      },
+      {
+        "ministry": "Cabinet",
+        "sentiment": "Bullish",
+        "title": "Union Minister Ashwini Vaishnaw Launches Design Pillar under Semicon 2.0",
+        "simple_summary": "A new semiconductor design initiative was launched to build India-owned chip solutions designed for global markets.",
+        "impacted": "Semiconductors, Electronics, Tech Hardware",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1rMm95RkZ5bHN3R1dzRno2VDdYdHhOZVpnSmdyeFQ2b2ZQWENuYzFXX3FyUklWMkhaWGNaZE9nWXVLQjRzcUNBcHA3TFp3Z2FFaHRLdEl2SFBQRkxXVjQ3bFdFbzFTQjFHdTlMVWdLUXVDM2NDN1NPYVNn?oc=5"
+      },
+      {
+        "ministry": "Ministry of Road Transport",
+        "sentiment": "Neutral",
+        "title": "Used Vehicle Sales via Authorized Dealers Made Transparent from 2027",
+        "simple_summary": "Starting January 1, 2027, secondary market vehicle sales through authorized dealers will follow strict transparency and secure transfer norms.",
+        "impacted": "Automobile Dealerships, Auto Classifieds",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE11czNVbl9VTi1ldlA1VEF5Mmd0ZU1pMGdSbUxmZnlrNGRlcGJicW9jNkVjU3J3U1N2Y3FVSE0zeVlDWkZXd3RjLXlHUTRLYXR5TmN5aDFPU3ljcTl3XzZKOGlacW1STFF6dnlZ?oc=5"
+      },
+      {
+        "ministry": "IRDAI",
+        "sentiment": "Bearish",
+        "title": "IRDAI Imposes Heavy Penalties on Insurance and Sales Firms",
+        "simple_summary": "The insurance regulator slapped multi-crore fines on India First Life Insurance and HDFC Sales for violating regulations.",
+        "impacted": "Insurance Sector, Financial Intermediaries",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZGNFODlTLWJyM0RpMHpZUHVfTUJoVmNOWVRIb2xvSzhMZ3RXbF9OZmZ6Zk5nUnd6bjZxbEtZQ0ZVUEh2M3ZGVmxDWFZ5b29tT0NSQnEwdnZHQ0hlaGYwTjhvSjhSa1BIcy0tS0xOQXBxTVVtZV9pNm1haGFhaU53N05WQURVNmFoVndtMGpsOXAzTklzemRaYXN4Uk90QThFeXNiX3dtMXRKbUM4TGZwVVhCdGRYcFRPRUdnVUotVFlFS2czR2FN0gHOAUFVX3lxTFBVVF9ISjROOUhyajRLUFkxUnhLOVFoYmVXaWtHQWhaZkxqWFlvcFV1R2d0djZ2MjE5ZDZabU5LUHNqNXJOZEdiT0FmTjdHREhvZm42ckV3dDk3dFkzdXJuSWxFckhpdkdYUnpJeHkyVlZTeXpuQ2tXRUpfQVRoQXl3R1BuN0ZleU9BLTVOUV8zTUZuZlBONVFFOEJUUHczQUxScWszaGdSLTZOajlMYmhfN1IzZEstQldrUWRvcFNqdWZscWdhMkVWRUNsSFdR?oc=5"
+      },
+      {
+        "ministry": "TRAI",
+        "sentiment": "Bullish",
+        "title": "TRAI Awards India\u2019s First Digital Connectivity Ratings to Properties",
+        "simple_summary": "TRAI has begun rating real estate properties for high-quality digital and telecom connectivity, setting a new benchmark for smart real estate.",
+        "impacted": "Real Estate, Telecom Infrastructure",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVFpBRG5IUXloYm1UT3I0ZU9jR2NkOHhDelNDOEg1cTk5V3hHaEZuS0JWVWFlOWZQWmEwRWRtM1FndGlhTEhHRHduOThlX04waHV6dGdXV3lYa21wNGdIdTNydE1pclpyTzYwV1J5S2pvODNCOXB1RzVtaDdYR21BdWc0TENJNGZlVk9fNHltY3ZTd093aW90UFFfMHdzYU5MdmNrd2NIZnhYQ1MwTlFDUk5rNA?oc=5"
       },
       {
         "ministry": "SEBI",
         "sentiment": "Neutral",
         "title": "SEBI Introduces Common Advertisement Code for Regulated Entities",
-        "simple_summary": "Capital market entities must follow a standardized advertisement code to maintain transparency and curb misleading promotions.",
+        "simple_summary": "Capital markets regulator SEBI has rolled out a unified advertising code to streamline marketing practices across regulated financial entities.",
         "impacted": "Brokerages, Mutual Funds, Financial Services",
         "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-regulated-entities_106360.html"
       },
       {
-        "ministry": "RBI",
+        "ministry": "MNRE",
         "sentiment": "Neutral",
-        "title": "RBI Announces 28-Day Variable Rate Repo Auction to Manage Liquidity",
-        "simple_summary": "The central bank will conduct a 28-day variable rate repo auction to fine-tune system liquidity conditions.",
-        "impacted": "Banking, Financial Markets, Debt",
-        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224"
+        "title": "New Applications Paused Temporarily Under PM Surya Ghar Muft Bijli Yojana",
+        "simple_summary": "The Ministry of New and Renewable Energy has temporarily paused fresh applications to clear backlogs and optimize the solar rooftop scheme portal.",
+        "impacted": "Solar Power, Renewable Energy Installers",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRExLQmxubW9kelZvb2kyVUMzcFNTNHdmNm1reFJyeGpUMW9pUVFBQnlFYmQxaXFJTHd3UXFDREo3N1RaRDlWQWJuM0o1FnhCa0szc1o4ZkNkaGZOTC1id2dXSXVrMHJ2RDcybFBNNDZrcUM5M1RTWDJudWlLMXpnRQ?oc=5"
       },
       {
-        "ministry": "DGCA",
+        "ministry": "Cabinet",
+        "sentiment": "Bullish",
+        "title": "Cabinet Approves India-Myanmar Coastal Shipping Agreement",
+        "simple_summary": "A bilateral coastal shipping pact was cleared to boost maritime trade routes and improve economic connectivity with Myanmar.",
+        "impacted": "Shipping, Maritime Trade, Exporters",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWHdaR1dlUmFaSTltbUY2ek45R1liS0xQU3lkWVVyVDJRUEpIRkJBLUVVaW5xNG1rdE9rVFJ3NmhJTWlWS1JablZtNTFMbkk3WlZJVXBEY05sTW5XWnQ4TmIzZ3lTTDdPcVdHcHhYc19CRHY5eFg4NTBZZWhxb1hzR2x4VktqWkpqeEtzc1F3?oc=5"
+      },
+      {
+        "ministry": "RBI",
         "sentiment": "Neutral",
-        "title": "DGCA Mandates IT Outage Backup Plans for Commercial Airlines",
-        "simple_summary": "Airlines operating in India must establish robust IT backup frameworks to prevent massive flight disruptions during technical outages.",
-        "impacted": "Aviation, Airlines",
-        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPOHpaMEd6amFaeFRVU1VTek1nTWU3NlRPVzRGWUxiVUpnYmVJOGdXZzM3dkdlaUdZc09PQzhEMFhYdXQyMy0xQkdYWDlpUkJmaF94VXFPRG82dEVXT1FBRk5IWlUwdW0tMm1hM2licjlZeXlDRUhCaUw2ZVNwMTFJb1VDZ2gxREZIODF1WEw1U0NmOHRXVE9FVktXZ3IxQWRTa0JFc1FRcFRWWDZJUXN6dHYtUGdSSDFzeFZIYjZCZ1RoNzVNeHZiX2Q0cFU5NXotR2lIWGVDSlJ2VWFVNjVz0gHkAUFVX3lxTE1hVUhKbXJyVEdDVnpVSERZMDdnX01MUVZaRUVOcUdmQ0VIOGlwbmZuVWR2MEFIbkxHbm1ybFg3UGRxUlUyejc3RVdYMWhha2hzU0lyNER1dEk4LTBtU3dJX2Y4X3FTTEgtZThOWnNvTTJmQ28yQlRJXzJIM2hEOTFOdEx0ODA1eUN1ZGJVMlZQanM5cTFvX0xiMjUzLXRMM0FIRjh1LWFZSUtIbkZkS3hkWGdZRXQtdDBkRUxLZEtsZE5QVktlVzhaVTBjc2h6djBXZXpPb2k3dlY1blB1YmhkMmZyX19FOQ?oc=5"
+        "title": "RBI Releases Bi-Monthly Rural Consumer Confidence Survey Results",
+        "simple_summary": "The central bank published consumer sentiment indicators tracking household economic perceptions across rural areas.",
+        "impacted": "FMCG, Rural Consumption, Retail Banking",
+        "link": "https://www.rbi.org.in/scripts/AnnualReportPublications.aspx?Id=24134"
+      },
+      {
+        "ministry": "Regulator",
+        "sentiment": "Bullish",
+        "title": "CDSCO Approves Akums to Manufacture Cystic Fibrosis Drug in India",
+        "simple_summary": "Drug regulator CDSCO granted manufacturing approval for an advanced cystic fibrosis treatment to boost local pharmaceutical production.",
+        "impacted": "Pharma, Healthcare",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRUJZWmdoUGNETTM2Sk5PR1JpZi1ZaVBzNFdocVRXSi1ERE13bHU4Y2p5Ymxlbk9uY1RCS1Z4VzRVQXd4ek04alFCY1d2WmlNakNyTzNVTUkyYTZEOElmMmwtd0E5OU55OFFPLTVSbmh2R3dtRlRST1BWSmxyWWVUZ0VkLTY1U2UyQURaN3N3LUNVNFd3dVJmQzYtbDhvOWZCUmRtQ3E3VQ?oc=5"
+      },
+      {
+        "ministry": "Power Ministry",
+        "sentiment": "Bullish",
+        "title": "Vice President Felicitates Winners of National Energy Conservation Awards",
+        "simple_summary": "Top industrial units and commercial buildings were recognized for achieving exceptional energy efficiency and conservation milestones.",
+        "impacted": "Power, Heavy Industries, Manufacturing",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40Q3J1N0N6VkRUUjIwX2sxMlN6TVN3SUZQTEdsR2tXY0ZicjB2Q0xXN1ZFZDRpNDY1ZEdvMF9vUzlhaUdERGNjTHZUUnRTUXRzUF8taFZCTXozZHZrR0dIdVprejdhem1P?oc=5"
       }
     ]
   }
