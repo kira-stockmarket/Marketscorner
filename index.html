@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>marketscorner by Aastik Agarwal</title>
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="marketscorner by Aastik Agarwal" />
+  <meta property="og:description" content="Daily & weekly Indian market intelligence, tailwinds, top bullish filings, and 150+ govt policy radar." />
+  <meta property="og:image" content="https://marketscorner.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M8 21.5L13.5 15.5L17 18.5L23.5 10.5' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 10.5H23.5V15' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -376,7 +381,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2 class="band-title">Big picture insights</h2>
-          <span class="band-sub">Noise removed across 200+ sites & newsletters</span>
+          <span class="band-sub">Noise removed across newspapers, newsletters & 500+ sites</span>
         </div>
         <div class="cards-2" id="ov-insights"></div>
       </div>
@@ -387,7 +392,7 @@
         <div>
           <div class="band-head" style="margin-bottom:16px">
             <h2 class="band-title">Sector mood</h2>
-            <span class="band-sub">Trend + news consensus</span>
+            <span class="band-sub">Trend + filings + policy consensus</span>
           </div>
           <table><thead><tr><th>Sector</th><th>View</th><th>Why</th></tr></thead><tbody id="sec-verdicts"></tbody></table>
         </div>
@@ -463,7 +468,7 @@
       <div class="wrap">
         <div class="kicker">
           <strong style="color:var(--accent)">India Big Picture</strong>
-          <span style="color:var(--muted)" id="tw-meta">Scanned across 200+ sites</span>
+          <span style="color:var(--muted)" id="tw-meta">Scanned across newspapers & 500+ sites</span>
         </div>
         <h1>Major Tailwinds & Headwinds in India</h1>
         <p class="lead">The biggest growth drivers pushing Indian businesses forward—and the real risks holding them back—distilled into plain English.</p>
@@ -501,6 +506,11 @@
         </div>
         <h1>Top Bullish Actionable Filings</h1>
         <p class="lead">Every routine compliance notice stripped away—only the strongest order wins, capex launches, USFDA approvals, and deals read directly from exchange filings.</p>
+
+        <div class="callout" id="filing-waves-box" style="display:none">
+          <div class="callout-lbl">Sector order & capex waves</div>
+          <div class="callout-txt" id="filing-waves-text"></div>
+        </div>
       </div>
     </section>
 
@@ -518,7 +528,7 @@
       <div class="wrap">
         <div class="kicker">
           <strong style="color:var(--accent)">Official India Policy Radar</strong>
-          <span style="color:var(--muted)" id="govt-meta">Tracking 58 government & regulator portals</span>
+          <span style="color:var(--muted)" id="govt-meta">Tracking 150 government & regulator portals</span>
         </div>
         <h1>Top 15 Government & Policy Updates</h1>
         <p class="lead" id="govt-summary">Key decisions, official macro data, and regulatory changes from ministries, RBI, and SEBI—deduplicated and explained simply.</p>
@@ -730,7 +740,7 @@
       vk.textContent = ov.verdict || d.breadth.regime;
       vk.className = clsSent(ov.verdict || '');
       document.getElementById('coverage-caption').textContent =
-        `${d.updated_at} · ${cov.unique_publishers || 0} sites · ${bf.total_scanned || 0} filings · ${gr.portals_tracked || 58} govt portals`;
+        `${d.updated_at} · ${cov.unique_publishers || 0} sites · ${(bf.total_scanned || 0).toLocaleString('en-IN')} filings · ${gr.portals_tracked || 150} govt portals`;
 
       document.getElementById('ov-headline').textContent = ov.headline || '';
       document.getElementById('ov-summary').textContent = ov.simple_summary || ov.executive_summary || '';
@@ -814,7 +824,7 @@
         <tr><td>${i.link ? `<a class="action-link" style="color:var(--text)" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.company)} ↗</a>` : `<strong>${esc(i.company)}</strong>`}</td><td style="color:var(--muted);font-size:12px">${esc(i.open)}</td><td class="num">${esc(i.band)}</td></tr>
       `).join('') || '<tr><td colspan="3" style="color:var(--muted)">No active IPOs</td></tr>';
 
-      document.getElementById('tw-meta').textContent = `Distilled from ${cov.unique_publishers || 0} websites & ${cov.raw_items_scanned || 0} stories`;
+      document.getElementById('tw-meta').textContent = `Distilled from ${cov.unique_publishers || 0} websites & ${(cov.raw_items_scanned || 0).toLocaleString('en-IN')} stories`;
       document.getElementById('tailwinds-grid').innerHTML = (ov.tailwinds || []).map(t => `
         <div class="apple-card">
           <div class="card-meta"><span class="up">${esc(t.horizon || 'Tailwind')}</span><span style="color:var(--muted)">${t.source_count || 1}+ sites</span></div>
@@ -837,18 +847,27 @@
       filingTag = 'ALL';
       document.getElementById('filings-meta').textContent =
         `Screened ${(bf.total_scanned || 0).toLocaleString('en-IN')} raw ${bf.exchange || 'exchange'} filings → Top ${(bf.items || []).length} highly bullish`;
+
+      const wavesBox = document.getElementById('filing-waves-box');
+      if (bf.sector_waves) {
+        document.getElementById('filing-waves-text').textContent = bf.sector_waves;
+        wavesBox.style.display = 'block';
+      } else {
+        wavesBox.style.display = 'none';
+      }
+
       document.getElementById('filing-filters').innerHTML = tags.map((t, i) => `
         <button class="filter-btn ${i === 0 ? 'active' : ''}" onclick="filterFilings('${esc(t)}', this)">${t === 'ALL' ? 'All Picks' : esc(t)}</button>
       `).join('');
       renderFilings();
 
       document.getElementById('govt-meta').textContent =
-        `${gr.portals_tracked || 58} official portals · ${gr.releases_scanned || 0} releases deduplicated → Top ${(gr.items || []).length}`;
+        `${gr.portals_tracked || 150} official portals · ${gr.releases_scanned || 0} releases deduplicated → Top ${(gr.items || []).length}`;
       document.getElementById('govt-summary').textContent = gr.summary || '';
       renderGovt();
 
       document.getElementById('foot-left').textContent =
-        `marketscorner by Aastik Agarwal · ${cov.unique_publishers || 0} market sites · ${gr.portals_tracked || 58} govt portals · ${(bf.total_scanned || 0).toLocaleString('en-IN')} filings screened`;
+        `marketscorner by Aastik Agarwal · ${cov.unique_publishers || 0} market sites · ${gr.portals_tracked || 150} govt portals · ${(bf.total_scanned || 0).toLocaleString('en-IN')} filings screened`;
       document.getElementById('foot-right').textContent = d.updated_at;
 
       initReveals();
