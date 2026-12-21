@@ -19,7 +19,7 @@ from google import genai
 IST = pytz.timezone("Asia/Kolkata")
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
-RELAY_URL = os.getenv("NSE_RELAY_URL", "").rstrip("/")
+RELAY_URL = os.getenv("NSE_RELAY_URL", "").strip().rstrip("/")
 
 MODEL_CASCADE = (
     "gemini-4-hydrogen",
@@ -31,19 +31,19 @@ MODEL_CASCADE = (
 FALLBACK_UNIVERSE = [
     "ADANIENT.NS", "ADANIPORTS.NS", "APOLLOHOSP.NS", "ASIANPAINT.NS", "AXISBANK.NS",
     "BAJAJ-AUTO.NS", "BAJFINANCE.NS", "BAJAJFINSV.NS", "BEL.NS", "BHARTIARTL.NS",
-    "CIPLA.NS", "COALINDIA.NS", "DRREDDY.NS", "EICHERMOT.NS", "ETERNAL.NS",
-    "GRASIM.NS", "HCLTECH.NS", "HDFCBANK.NS", "HDFCLIFE.NS", "HINDALCO.NS",
-    "HINDUNILVR.NS", "ICICIBANK.NS", "INDIGO.NS", "INFY.NS", "ITC.NS",
-    "JIOFIN.NS", "JSWSTEEL.NS", "KOTAKBANK.NS", "LT.NS", "M&M.NS",
-    "MARUTI.NS", "MAXHEALTH.NS", "NESTLEIND.NS", "NTPC.NS", "ONGC.NS",
-    "POWERGRID.NS", "RELIANCE.NS", "SBILIFE.NS", "SBIN.NS", "SHRIRAMFIN.NS",
-    "SUNPHARMA.NS", "TATACONSUM.NS", "TATAMOTORS.NS", "TATASTEEL.NS", "TCS.NS",
-    "TECHM.NS", "TITAN.NS", "TRENT.NS", "ULTRACEMCO.NS", "WIPRO.NS",
-    "HAL.NS", "DLF.NS", "VBL.NS", "PIDILITIND.NS", "SIEMENS.NS",
-    "ABB.NS", "DMART.NS", "CHOLAFIN.NS", "BAJAJHLDNG.NS", "DIVISLAB.NS",
-    "GODREJCP.NS", "HAVELLS.NS", "IOC.NS", "BPCL.NS", "GAIL.NS",
-    "PNB.NS", "BANKBARODA.NS", "CANBK.NS", "TVSMOTOR.NS", "AMBUJACEM.NS",
-    "VEDL.NS", "LTIM.NS", "NAUKRI.NS", "ICICIGI.NS", "POLYCAB.NS",
+    "BRITANNIA.NS", "CIPLA.NS", "COALINDIA.NS", "DRREDDY.NS", "EICHERMOT.NS",
+    "ETERNAL.NS", "GRASIM.NS", "HCLTECH.NS", "HDFCBANK.NS", "HDFCLIFE.NS",
+    "HEROMOTOCO.NS", "HINDALCO.NS", "HINDUNILVR.NS", "ICICIBANK.NS", "INDIGO.NS",
+    "INFY.NS", "ITC.NS", "JIOFIN.NS", "JSWSTEEL.NS", "KOTAKBANK.NS",
+    "LT.NS", "M&M.NS", "MARUTI.NS", "MAXHEALTH.NS", "NESTLEIND.NS",
+    "NTPC.NS", "ONGC.NS", "POWERGRID.NS", "RELIANCE.NS", "SBILIFE.NS",
+    "SBIN.NS", "SHRIRAMFIN.NS", "SUNPHARMA.NS", "TATACONSUM.NS", "TATASTEEL.NS",
+    "TCS.NS", "TECHM.NS", "TITAN.NS", "TRENT.NS", "ULTRACEMCO.NS",
+    "WIPRO.NS", "HAL.NS", "DLF.NS", "VBL.NS", "PIDILITIND.NS",
+    "SIEMENS.NS", "ABB.NS", "DMART.NS", "CHOLAFIN.NS", "BAJAJHLDNG.NS",
+    "DIVISLAB.NS", "GODREJCP.NS", "HAVELLS.NS", "IOC.NS", "BPCL.NS",
+    "GAIL.NS", "PNB.NS", "BANKBARODA.NS", "CANBK.NS", "TVSMOTOR.NS",
+    "AMBUJACEM.NS", "VEDL.NS", "NAUKRI.NS", "ICICIGI.NS", "POLYCAB.NS",
     "DIXON.NS", "CGPOWER.NS", "CUMMINSIND.NS", "LUPIN.NS", "AUROPHARMA.NS",
     "PERSISTENT.NS", "COFORGE.NS", "MUTHOOTFIN.NS", "PFC.NS", "RECLTD.NS",
     "IRFC.NS", "RVNL.NS", "MAZDOCK.NS", "SOLARINDS.NS", "OBEROIRLTY.NS",
@@ -148,7 +148,9 @@ def build_wide_market_feeds(is_weekly: bool):
         ("IPO QIP & M&A Deals", f'(IPO OR DRHP OR QIP OR OFS OR "private equity" OR acquisition OR demerger) India SEBI when:{w}', "IPO"),
         ("Global Central Banks & Markets", f'(Fed OR FOMC OR BOJ OR ECB OR "US 10-year" OR "S&P 500" OR "China stimulus" OR "dollar index" OR gold) markets when:{w}', "Global"),
         ("Global Tier-1 Press on India", f'(site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com OR site:cnbc.com OR site:economist.com OR site:nikkei.com) India when:{w}', "Global"),
-        ("Regional & Business Portals", f'(site:deccanherald.com OR site:telegraphindia.com OR site:tribuneindia.com OR site:businesstoday.in OR site:forbesindia.com OR site:fortuneindia.com OR site:inc42.com OR site:entrackr.com) India markets OR economy when:{w}', "Markets"),
+        ("Business Magazines & Tech Press", f'(site:deccanherald.com OR site:telegraphindia.com OR site:tribuneindia.com OR site:businesstoday.in OR site:forbesindia.com OR site:fortuneindia.com OR site:inc42.com OR site:entrackr.com OR site:yourstory.com OR site:the-ken.com) India when:{w}', "Markets"),
+        ("Commodities Shipping & Logistics", f'("Baltic Dry" OR container OR freight OR LNG OR "iron ore" OR "coking coal" OR "palm oil" OR sugar OR cotton) India when:{w}', "Commodities"),
+        ("Startups Fintech & Digital", f'(fintech OR "payment aggregator" OR AI OR "cloud capex" OR "quick commerce" OR EV charging) India when:{w}', "Tech"),
     ]
     return [
         (label, f"https://news.google.com/rss/search?q={requests.utils.quote(q)}&hl=en-IN&gl=IN&ceid=IN:en", cat, 1)
@@ -157,38 +159,48 @@ def build_wide_market_feeds(is_weekly: bool):
 
 
 # ---------------------------------------------------------------------------
-# LAYER 3: 100+ INDIAN & GLOBAL GOVERNMENT / REGULATORY PORTALS
+# LAYER 3: 150 OFFICIAL INDIAN & GLOBAL GOVERNMENT / REGULATORY PORTALS
 # ---------------------------------------------------------------------------
 GOVT_DOMAINS_TRACKED = [
-    # Union Cabinet, Finance, Tax & Macro Data (18)
+    # Union Cabinet, Finance, Tax, Budgets & Macro Data (24)
     "pib.gov.in", "pmindia.gov.in", "finmin.nic.in", "dea.gov.in", "doe.gov.in",
     "dor.gov.in", "dfs.gov.in", "dipam.gov.in", "dpe.gov.in", "mospi.gov.in",
     "incometaxindia.gov.in", "cbic.gov.in", "gstcouncil.gov.in", "gst.gov.in",
     "cga.nic.in", "niti.gov.in", "indiabudget.gov.in", "data.gov.in",
-    # Financial & Sectoral Regulators (18)
+    "cag.gov.in", "fincomindia.nic.in", "fiuindia.gov.in", "enforcementdirectorate.gov.in",
+    "icegate.gov.in", "egazette.gov.in",
+    # Financial, Corporate & Sectoral Regulators (24)
     "rbi.org.in", "sebi.gov.in", "irdai.gov.in", "pfrda.org.in", "ibbi.gov.in",
     "cci.gov.in", "trai.gov.in", "cercind.gov.in", "pngrb.gov.in", "ifsca.gov.in",
     "mca.gov.in", "npci.org.in", "nabard.org", "sidbi.in", "nhb.org.in",
-    "eximbankindia.in", "nclt.gov.in", "nfra.gov.in",
-    # Trade, Commerce, Manufacturing, Tech & Science (18)
+    "eximbankindia.in", "nclt.gov.in", "nclat.nic.in", "nfra.gov.in", "dicgc.org.in",
+    "ccilindia.com", "nsdl.co.in", "cdslindia.com", "aera.gov.in",
+    # Trade, Commerce, Industry, Tech & Science (24)
     "commerce.gov.in", "dpiit.gov.in", "dgft.gov.in", "dgtr.gov.in", "investindia.gov.in",
     "heavyindustries.gov.in", "meity.gov.in", "dot.gov.in", "msme.gov.in", "texmin.gov.in",
-    "mofpi.gov.in", "isro.gov.in", "dst.gov.in", "dbtindia.gov.in", "bis.gov.in",
-    "ipindia.gov.in", "gem.gov.in", "startupindia.gov.in",
-    # Energy, Power, Metals, Mining & Petroleum (16)
+    "mofpi.gov.in", "isro.gov.in", "inspace.gov.in", "dst.gov.in", "dbtindia.gov.in",
+    "csir.res.in", "bis.gov.in", "ipindia.gov.in", "gem.gov.in", "startupindia.gov.in",
+    "stpi.in", "cert-in.org.in", "uidai.gov.in", "ecgc.in",
+    # Energy, Power, Renewables, Metals & Mining (20)
     "powermin.gov.in", "cea.nic.in", "mnre.gov.in", "ireda.in", "seci.co.in",
-    "beeindia.gov.in", "coal.gov.in", "mines.gov.in", "ibm.gov.in", "steel.gov.in",
-    "mopng.gov.in", "ppac.gov.in", "dghindia.gov.in", "dae.gov.in", "aerb.gov.in", "grid-india.in",
-    # Infra, Transport, Defence, Aviation & Urban (16)
-    "morth.nic.in", "nhai.gov.in", "indianrailways.gov.in", "mod.gov.in", "ddpmod.gov.in",
-    "drdo.gov.in", "civilaviation.gov.in", "dgca.gov.in", "aai.aero", "shipmin.gov.in",
-    "iwai.nic.in", "mohua.gov.in", "smartcities.gov.in", "jalshakti-dowr.gov.in", "cwc.gov.in", "moef.gov.in",
-    # Health, Pharma, Chemicals, Agriculture & Labour (14)
-    "mohfw.gov.in", "cdsco.gov.in", "pharmaceuticals.gov.in", "nppaindia.nic.in", "chemicals.gov.in",
-    "fert.nic.in", "agricoop.gov.in", "dfpd.gov.in", "fci.gov.in", "apeda.gov.in",
-    "mpeda.gov.in", "labour.gov.in", "epfindia.gov.in", "imd.gov.in",
-    # Global Official Macro Institutions (6)
-    "federalreserve.gov", "imf.org", "worldbank.org", "ecb.europa.eu", "boj.or.jp", "opec.org",
+    "beeindia.gov.in", "grid-india.in", "coal.gov.in", "mines.gov.in", "ibm.gov.in",
+    "gsi.gov.in", "steel.gov.in", "mopng.gov.in", "ppac.gov.in", "dghindia.gov.in",
+    "dae.gov.in", "aerb.gov.in", "npcil.nic.in", "mercomindia.com", "pfclindia.com",
+    # Infrastructure, Transport, Defence, Aviation & Urban (20)
+    "morth.nic.in", "nhai.gov.in", "nhidcl.com", "indianrailways.gov.in", "dfccil.com",
+    "mod.gov.in", "ddpmod.gov.in", "drdo.gov.in", "civilaviation.gov.in", "dgca.gov.in",
+    "aai.aero", "shipmin.gov.in", "iwai.nic.in", "dgshipping.gov.in", "mohua.gov.in",
+    "smartcities.gov.in", "jalshakti-dowr.gov.in", "cwc.gov.in", "moef.gov.in", "cpcb.nic.in",
+    # Health, Pharma, Chemicals, Agriculture, Rural & Labour (20)
+    "mohfw.gov.in", "cdsco.gov.in", "pharmaceuticals.gov.in", "nppaindia.nic.in", "icmr.gov.in",
+    "fssai.gov.in", "chemicals.gov.in", "fert.nic.in", "agricoop.gov.in", "dfpd.gov.in",
+    "fci.gov.in", "apeda.gov.in", "mpeda.gov.in", "spicesboard.in", "teaboard.gov.in",
+    "rural.nic.in", "labour.gov.in", "epfindia.gov.in", "esic.gov.in", "imd.gov.in",
+    # State Industrial & Economic Agencies + Global Official Macro Institutions (18)
+    "midcindia.org", "gidb.org", "guidance.tn.gov.in", "investkarnataka.co.in", "invest.up.gov.in",
+    "investpunjab.gov.in", "federalreserve.gov", "treasury.gov", "bls.gov", "bea.gov",
+    "imf.org", "worldbank.org", "ecb.europa.eu", "boj.or.jp", "bankofengland.co.uk",
+    "opec.org", "iea.org", "bis.org",
 ]
 
 DIRECT_GOVT_FEEDS = [
@@ -203,21 +215,23 @@ DIRECT_GOVT_FEEDS = [
 
 def build_govt_portal_feeds(is_weekly: bool):
     w = "14d" if is_weekly else "5d"
-    groups = [
-        ("Finance Tax & Macro Portals", "(site:pib.gov.in OR site:finmin.nic.in OR site:dea.gov.in OR site:mospi.gov.in OR site:cbic.gov.in OR site:gstcouncil.gov.in OR site:incometaxindia.gov.in OR site:niti.gov.in OR site:dipam.gov.in OR site:cga.nic.in OR site:dfs.gov.in)", "Finance & Macro"),
-        ("Financial Regulators", "(site:rbi.org.in OR site:sebi.gov.in OR site:irdai.gov.in OR site:pfrda.org.in OR site:ibbi.gov.in OR site:cci.gov.in OR site:trai.gov.in OR site:cercind.gov.in OR site:pngrb.gov.in OR site:ifsca.gov.in OR site:mca.gov.in OR site:npci.org.in)", "Regulators"),
-        ("Commerce Industry & Tech", "(site:commerce.gov.in OR site:dpiit.gov.in OR site:dgft.gov.in OR site:dgtr.gov.in OR site:heavyindustries.gov.in OR site:meity.gov.in OR site:dot.gov.in OR site:msme.gov.in OR site:texmin.gov.in OR site:mofpi.gov.in OR site:isro.gov.in)", "Industry & Tech"),
-        ("Energy Metals & Infra", "(site:powermin.gov.in OR site:cea.nic.in OR site:mnre.gov.in OR site:coal.gov.in OR site:mines.gov.in OR site:steel.gov.in OR site:mopng.gov.in OR site:ppac.gov.in OR site:morth.nic.in OR site:nhai.gov.in OR site:indianrailways.gov.in)", "Energy & Infra"),
-        ("Defence Aviation Pharma Agri", "(site:mod.gov.in OR site:ddpmod.gov.in OR site:civilaviation.gov.in OR site:dgca.gov.in OR site:shipmin.gov.in OR site:mohua.gov.in OR site:cdsco.gov.in OR site:pharmaceuticals.gov.in OR site:fert.nic.in OR site:agricoop.gov.in OR site:imd.gov.in)", "Sectoral"),
-        ("Global Official Institutions", "(site:federalreserve.gov OR site:imf.org OR site:worldbank.org OR site:ecb.europa.eu OR site:boj.or.jp OR site:opec.org)", "Global Policy"),
-        ("Cabinet & Ministry Policy News", '("Union Cabinet" OR "Finance Ministry" OR "MoSPI" OR "DPIIT" OR "DGFT" OR "DGTR" OR "GST Council" OR "NITI Aayog") (approves OR notifies OR releases OR cuts OR hikes) India', "Cabinet & Finance"),
-        ("Infra Energy & Defence Policy", '("Ministry of Power" OR "MNRE" OR "Ministry of Defence" OR "DAC clears" OR "NHAI" OR "Indian Railways" OR "MeitY" OR "Steel Ministry" OR "Coal Ministry") India', "Infra & Defence"),
-        ("Regulator Rules & Official Data", '("RBI notifies" OR "SEBI circular" OR "TRAI" OR "IRDAI" OR "CERC" OR "CCI approves" OR "NPCI UPI" OR "DGCA" OR "PPAC" OR "CDSCO" OR "NPPA") India', "Regulators"),
+    feeds = []
+    # Auto-batch ALL 150 official domains into clean 10-domain site: queries
+    for i in range(0, len(GOVT_DOMAINS_TRACKED), 10):
+        batch = GOVT_DOMAINS_TRACKED[i:i + 10]
+        site_q = "(" + " OR ".join(f"site:{d}" for d in batch) + f") when:{w}"
+        url = f"https://news.google.com/rss/search?q={requests.utils.quote(site_q)}&hl=en-IN&gl=IN&ceid=IN:en"
+        feeds.append((f"Govt Portals Batch {i // 10 + 1}", url, "Official Portal", 2))
+
+    # Secondary safety net: official policy decisions reported with ministry/regulator attribution
+    extra = [
+        ("Cabinet & Ministry Policy", f'("Union Cabinet" OR "Finance Ministry" OR "MoSPI" OR "DPIIT" OR "DGFT" OR "DGTR" OR "GST Council" OR "NITI Aayog") (approves OR notifies OR releases OR cuts OR hikes) India when:{w}', "Cabinet & Finance"),
+        ("Infra Energy & Defence Policy", f'("Ministry of Power" OR "MNRE" OR "Ministry of Defence" OR "DAC clears" OR "NHAI" OR "Indian Railways" OR "MeitY" OR "Steel Ministry" OR "Coal Ministry") India when:{w}', "Infra & Defence"),
+        ("Regulator Rules & Official Data", f'("RBI notifies" OR "SEBI circular" OR "TRAI" OR "IRDAI" OR "CERC" OR "CCI approves" OR "NPCI UPI" OR "DGCA" OR "PPAC" OR "CDSCO" OR "NPPA") India when:{w}', "Regulators"),
     ]
-    return [
-        (label, f"https://news.google.com/rss/search?q={requests.utils.quote(f'{q} when:{w}')}&hl=en-IN&gl=IN&ceid=IN:en", cat, 2)
-        for label, q, cat in groups
-    ]
+    for label, q, cat in extra:
+        feeds.append((label, f"https://news.google.com/rss/search?q={requests.utils.quote(q)}&hl=en-IN&gl=IN&ceid=IN:en", cat, 2))
+    return feeds
 
 
 STOPWORDS = {
@@ -232,27 +246,33 @@ _last_gemini_call = 0.0
 
 
 def call_gemini_json(client, prompt: str, label: str):
-    """Spaces calls by 13s for free-tier RPM limits and cascades through free models."""
+    """Spaces calls by 13s for free-tier RPM limits and retries temporary 503/429 spikes."""
     global _last_gemini_call
     elapsed = time.time() - _last_gemini_call
     if _last_gemini_call > 0 and elapsed < 13.0:
         time.sleep(13.0 - elapsed)
 
-    for model_id in MODEL_CASCADE:
-        try:
-            _last_gemini_call = time.time()
-            resp = client.models.generate_content(
-                model=model_id,
-                contents=prompt,
-                config={"response_mime_type": "application/json"},
-            )
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", resp.text.strip())
-            parsed = json.loads(raw)
-            print(f"[{label}] OK via {model_id}.")
-            return parsed, model_id
-        except Exception as e:
-            print(f"[{label}] {model_id} failed: {type(e).__name__}: {e}")
-            time.sleep(2)
+    for attempt in range(2):
+        for model_id in MODEL_CASCADE:
+            try:
+                _last_gemini_call = time.time()
+                resp = client.models.generate_content(
+                    model=model_id,
+                    contents=prompt,
+                    config={"response_mime_type": "application/json"},
+                )
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", resp.text.strip())
+                parsed = json.loads(raw)
+                print(f"[{label}] OK via {model_id}.")
+                return parsed, model_id
+            except Exception as e:
+                err_txt = str(e)
+                print(f"[{label}] {model_id} (try {attempt + 1}) failed: {type(e).__name__}: {err_txt[:140]}")
+                time.sleep(6 if ("503" in err_txt or "429" in err_txt) else 2)
+        if attempt == 0:
+            print(f"[{label}] High demand across models — waiting 25s before retry round 2...")
+            time.sleep(25)
+
     return None, "rule-based"
 
 
@@ -311,6 +331,7 @@ def load_breadth_universe():
                         if "DUMMY" not in str(s).upper() and str(s).strip()
                     ]
                     if len(syms) >= 200:
+                        print(f"Loaded {len(syms)} symbols from NSE Nifty 500 relay (using top 250).")
                         return syms[:250], f"Nifty Top {min(len(syms), 250)}"
         except Exception as e:
             print(f"Nifty 500 relay fallback: {e}")
@@ -436,6 +457,7 @@ def fetch_fii_dii():
                             "net": round(float(row.get("netValue", 0)), 2),
                         }
                 if out:
+                    print(f"FII/DII loaded via NSE relay: FII {out.get('fii', {}).get('net')} Cr, DII {out.get('dii', {}).get('net')} Cr")
                     return out
         except Exception as e:
             print(f"FII/DII relay error: {e}")
@@ -539,7 +561,7 @@ def deduplicate_clusters(raw_items: list, threshold: float = 0.36):
 def ingest_market_sources(is_weekly: bool):
     feeds = DIRECT_MARKET_FEEDS + build_wide_market_feeds(is_weekly)
     raw_items = []
-    with ThreadPoolExecutor(max_workers=22) as pool:
+    with ThreadPoolExecutor(max_workers=24) as pool:
         for fut in as_completed([pool.submit(_fetch_single_feed, f) for f in feeds]):
             raw_items.extend(fut.result())
 
@@ -557,7 +579,7 @@ def ingest_market_sources(is_weekly: bool):
 def ingest_govt_sources(is_weekly: bool):
     feeds = DIRECT_GOVT_FEEDS + build_govt_portal_feeds(is_weekly)
     raw_items = []
-    with ThreadPoolExecutor(max_workers=14) as pool:
+    with ThreadPoolExecutor(max_workers=18) as pool:
         for fut in as_completed([pool.submit(_fetch_single_feed, f) for f in feeds]):
             raw_items.extend(fut.result())
 
@@ -567,7 +589,7 @@ def ingest_govt_sources(is_weekly: bool):
         "raw_releases_scanned": len(raw_items),
         "deduped_clusters": len(clusters),
     }
-    print(f"[100+ Govt Portals] {len(raw_items)} raw releases -> {len(clusters)} unique items.")
+    print(f"[{len(GOVT_DOMAINS_TRACKED)} Govt Portals] {len(raw_items)} raw releases -> {len(clusters)} unique items.")
     return clusters[:110], meta
 
 
@@ -588,7 +610,7 @@ def _fetch_bse_page(args):
     }
     try:
         r = requests.get(url, headers=headers, timeout=12)
-        if r.status_code == 200:
+        if r.status_code == 200 and r.text.strip().startswith("{"):
             return r.json().get("Table", [])
     except Exception:
         pass
@@ -804,7 +826,7 @@ Pick strictly 15 to 20 distinct companies using ONLY exact IDs from above. Sort 
 
 
 def pass3_govt_analyst(client, govt_clusters: list, govt_meta: dict, now_ist: datetime) -> dict:
-    """Pass 3: AI reads ALL releases from 100+ govt & regulator portals -> Top 15 Policy Updates."""
+    """Pass 3: AI reads ALL releases from 150 govt & regulator portals -> Top 15 Policy Updates."""
     fallback = {
         "portals_tracked": govt_meta["portals_tracked"],
         "releases_scanned": govt_meta["raw_releases_scanned"],
@@ -932,7 +954,7 @@ def pass4_chief_strategist(
 You are Chief Market Strategist writing the final ONE-PAGE {mode.upper()} EXECUTIVE OVERVIEW for `marketscorner by Aastik Agarwal`.
 CURRENT DATE: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
 
-Your 3 specialist analysts have already screened 100% of newspapers/sites, 1,500+ exchange filings, and 100+ government portals. Combine their clean findings with the hard market tape and PREVIOUS RUN MEMORY so the user immediately sees WHAT CHANGED and WHICH SECTORS ARE BEST RIGHT NOW.
+Your 3 specialist analysts have already screened 100% of newspapers/sites, 1,500+ exchange filings, and 150 government portals. Combine their clean findings with the hard market tape and PREVIOUS RUN MEMORY so the user immediately sees WHAT CHANGED and WHICH SECTORS ARE BEST RIGHT NOW.
 
 WRITING RULES (STRICT):
 1. SUPER CLEAR, SIMPLE ENGLISH. Zero Wall Street jargon.
@@ -955,7 +977,7 @@ HARD MARKET TAPE:
 DISTILLED ANALYST INPUTS:
 - Pass 1 (News & Newspapers): {json.dumps({'digest': p1_news.get('editorial_digest'), 'insights': p1_news.get('major_insights', [])[:6]})}
 - Pass 2 (1,500+ Exchange Filings Wave): {json.dumps({'waves': p2_filings.get('sector_waves'), 'top_picks': [{'sym': x['symbol'], 'tag': x['tag'], 'headline': x['headline']} for x in p2_filings.get('items', [])[:8]]})}
-- Pass 3 (100+ Govt Portals Summary): {json.dumps({'summary': p3_govt.get('summary'), 'top_policy': [{'min': x['ministry'], 'sent': x['sentiment'], 'title': x['title']} for x in p3_govt.get('items', [])[:6]]})}
+- Pass 3 (150 Govt Portals Summary): {json.dumps({'summary': p3_govt.get('summary'), 'top_policy': [{'min': x['ministry'], 'sent': x['sentiment'], 'title': x['title']} for x in p3_govt.get('items', [])[:6]]})}
 
 RETURN STRICT JSON ONLY:
 {{
@@ -1142,7 +1164,7 @@ def main():
     ipos = fetch_ipos()
     history = update_history(now_ist.strftime("%Y-%m-%d"), nifty_val, breadth, fii_dii)
 
-    # Unfiltered concurrent ingestion across newspapers, 500+ sites, 100+ govt portals & 1,500+ filings
+    # Unfiltered concurrent ingestion across newspapers, 500+ sites, 150 govt portals & 1,500+ filings
     market_clusters, market_meta = ingest_market_sources(is_weekly)
     govt_clusters, govt_meta = ingest_govt_sources(is_weekly)
     raw_filings, filing_exchange = fetch_bulk_exchange_announcements(is_weekly)
