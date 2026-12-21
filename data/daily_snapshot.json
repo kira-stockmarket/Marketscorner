@@ -1,35 +1,35 @@
 {
-  "updated_at": "21 Dec 2026 \u00b7 11:13 PM IST",
+  "updated_at": "21 Dec 2026 \u00b7 11:31 PM IST",
   "mode": "daily",
   "coverage": {
-    "raw_items_scanned": 1005,
-    "unique_publishers": 238,
+    "raw_items_scanned": 823,
+    "unique_publishers": 232,
     "sample_publishers": [
       "ACKO Drive",
+      "AL Circle",
       "ANI News",
       "APAC Media",
       "ASHARQ AL-AWSAT English",
-      "Adgully",
       "AgroSpectrum India",
       "Ahmedabad Mirror",
       "Alice Blue",
       "Alpha Ideas",
+      "Apparel Views",
       "Architectural Digest India",
+      "Asia Business Outlook",
+      "Asia Insurance Post",
+      "Asianet Newsable",
       "Autocar India",
       "Autocar Professional",
       "Aviation World Magazine",
-      "BMI",
       "BW Businessworld",
       "Benzinga",
-      "Bhaskar English",
       "BigMint",
       "BioEnergy Times",
       "Bloomberg.com",
       "Brookings",
       "Business Standard",
-      "Business Standard Companies",
-      "Business Standard Economy",
-      "Business Standard Markets"
+      "Business Standard Companies"
     ]
   },
   "macro": [
@@ -63,45 +63,38 @@
     },
     {
       "name": "S&P 500",
-      "price": 7340.53,
-      "chg_1d": 0.54,
-      "chg_1w": 5.1,
-      "chg_1m": 2.3
+      "price": 7341.63,
+      "chg_1d": 0.55,
+      "chg_1w": 5.11,
+      "chg_1m": 2.31
     },
     {
       "name": "NASDAQ 100",
-      "price": 27827.9,
-      "chg_1d": 0.0,
-      "chg_1w": 7.23,
-      "chg_1m": 4.94
+      "price": 27814.72,
+      "chg_1d": -0.04,
+      "chg_1w": 7.18,
+      "chg_1m": 4.89
     },
     {
       "name": "US 10Y YIELD",
-      "price": 5.01,
-      "chg_1d": 0.68,
-      "chg_1w": 3.17,
-      "chg_1m": -0.77
+      "price": 5.02,
+      "chg_1d": 0.74,
+      "chg_1w": 3.23,
+      "chg_1m": -0.71
     },
     {
       "name": "BRENT CRUDE",
-      "price": 88.12,
-      "chg_1d": -2.11,
-      "chg_1w": 3.94,
-      "chg_1m": -4.2
+      "price": 88.15,
+      "chg_1d": -2.08,
+      "chg_1w": 3.97,
+      "chg_1m": -4.16
     },
     {
       "name": "GOLD",
-      "price": 3638.9,
-      "chg_1d": -1.06,
-      "chg_1w": -1.37,
-      "chg_1m": -1.26
-    },
-    {
-      "name": "USD / INR",
-      "price": 92.36,
-      "chg_1d": 0.07,
-      "chg_1w": -0.02,
-      "chg_1m": -1.0
+      "price": 3639.9,
+      "chg_1d": -1.03,
+      "chg_1w": -1.35,
+      "chg_1m": -1.24
     }
   ],
   "levels": {
@@ -1191,53 +1184,65 @@
     ]
   },
   "breadth": {
-    "universe": "Nifty Liquid 100",
-    "valid_stocks": 98,
-    "advances": 23,
-    "declines": 75,
-    "ad_ratio": 0.31,
-    "pct_20dma": 39.8,
-    "pct_50dma": 67.3,
-    "pct_200dma": 63.3,
-    "near_52w_high": 23,
-    "near_52w_low": 12,
-    "health_score": 58,
+    "universe": "Nifty Top 250",
+    "valid_stocks": 247,
+    "advances": 56,
+    "declines": 191,
+    "ad_ratio": 0.29,
+    "pct_20dma": 40.9,
+    "pct_50dma": 54.3,
+    "pct_200dma": 51.4,
+    "near_52w_high": 50,
+    "near_52w_low": 41,
+    "health_score": 51,
     "regime": "Selective / Stock Picker's Market"
   },
   "movers": {
     "top_gainers_1w": [
       {
-        "stock": "SUNPHARMA",
-        "price": 2160.0,
-        "chg_1w": 8.49,
-        "chg_1m": 13.68
+        "stock": "BLS",
+        "price": 294.4,
+        "chg_1w": 22.42,
+        "chg_1m": 29.82
       },
       {
-        "stock": "ZYDUSLIFE",
-        "price": 1330.0,
-        "chg_1w": 6.01,
-        "chg_1m": 10.57
+        "stock": "BELRISE",
+        "price": 279.7,
+        "chg_1w": 18.46,
+        "chg_1m": 18.03
       },
       {
-        "stock": "BHEL",
-        "price": 452.4,
-        "chg_1w": 5.48,
-        "chg_1m": 4.0
+        "stock": "INOXINDIA",
+        "price": 2683.4,
+        "chg_1w": 12.73,
+        "chg_1m": 26.12
       },
       {
-        "stock": "HAL",
-        "price": 5762.5,
-        "chg_1w": 4.95,
-        "chg_1m": 21.06
+        "stock": "DATAPATTNS",
+        "price": 5190.7,
+        "chg_1w": 11.39,
+        "chg_1m": 26.2
       },
       {
-        "stock": "MAXHEALTH",
-        "price": 1136.5,
-        "chg_1w": 3.86,
-        "chg_1m": 9.21
+        "stock": "GLENMARK",
+        "price": 3290.0,
+        "chg_1w": 11.38,
+        "chg_1m": 26.13
       }
     ],
     "top_losers_1w": [
+      {
+        "stock": "MAHABANK",
+        "price": 87.8,
+        "chg_1w": -15.52,
+        "chg_1m": -10.35
+      },
+      {
+        "stock": "IIFL",
+        "price": 458.3,
+        "chg_1w": -13.91,
+        "chg_1m": -28.89
+      },
       {
         "stock": "AMBUJACEM",
         "price": 324.2,
@@ -1245,66 +1250,54 @@
         "chg_1m": -18.28
       },
       {
-        "stock": "PRESTIGE",
-        "price": 1644.2,
-        "chg_1w": -8.4,
-        "chg_1m": -0.65
+        "stock": "FINCABLES",
+        "price": 1049.9,
+        "chg_1w": -11.0,
+        "chg_1m": -13.29
       },
       {
-        "stock": "ADANIENT",
-        "price": 2265.8,
-        "chg_1w": -8.12,
-        "chg_1m": -16.18
-      },
-      {
-        "stock": "GAIL",
-        "price": 186.5,
-        "chg_1w": -7.16,
-        "chg_1m": -2.92
-      },
-      {
-        "stock": "INFY",
-        "price": 1115.0,
-        "chg_1w": -6.24,
-        "chg_1m": 2.12
+        "stock": "ACC",
+        "price": 1050.4,
+        "chg_1w": -10.34,
+        "chg_1m": -17.2
       }
     ],
     "fresh_52w_breakouts": [
       {
-        "stock": "SUNPHARMA",
-        "price": 2160.0,
-        "chg_1w": 8.49,
-        "chg_1m": 13.68
+        "stock": "BELRISE",
+        "price": 279.7,
+        "chg_1w": 18.46,
+        "chg_1m": 18.03
       },
       {
-        "stock": "ZYDUSLIFE",
-        "price": 1330.0,
-        "chg_1w": 6.01,
-        "chg_1m": 10.57
+        "stock": "INOXINDIA",
+        "price": 2683.4,
+        "chg_1w": 12.73,
+        "chg_1m": 26.12
       },
       {
-        "stock": "BHEL",
-        "price": 452.4,
-        "chg_1w": 5.48,
-        "chg_1m": 4.0
+        "stock": "DATAPATTNS",
+        "price": 5190.7,
+        "chg_1w": 11.39,
+        "chg_1m": 26.2
       },
       {
-        "stock": "HAL",
-        "price": 5762.5,
-        "chg_1w": 4.95,
-        "chg_1m": 21.06
+        "stock": "GLENMARK",
+        "price": 3290.0,
+        "chg_1w": 11.38,
+        "chg_1m": 26.13
       },
       {
-        "stock": "MAXHEALTH",
-        "price": 1136.5,
-        "chg_1w": 3.86,
-        "chg_1m": 9.21
+        "stock": "ATHERENERG",
+        "price": 2205.0,
+        "chg_1w": 8.62,
+        "chg_1m": 14.55
       },
       {
-        "stock": "LT",
-        "price": 4290.0,
-        "chg_1w": 2.74,
-        "chg_1m": 1.88
+        "stock": "AEGISLOG",
+        "price": 1479.0,
+        "chg_1w": 8.38,
+        "chg_1m": 26.5
       }
     ]
   },
@@ -1321,8 +1314,8 @@
     {
       "date": "2026-12-21",
       "nifty": 25562.55,
-      "health_score": 58,
-      "pct_50dma": 67.3,
+      "health_score": 51,
+      "pct_50dma": 54.3,
       "fii_net": null,
       "dii_net": null
     }
@@ -1371,137 +1364,146 @@
   ],
   "ipos": [
     {
-      "company": "Carlsberg India IPO Opens Today, December 17; Check Price Band, Lot Si\u2026",
-      "open": "17 Dec 2026",
-      "close": "Radar",
-      "band": "Watch",
-      "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRGNDc2tneThLYzZLRmhhSTZ6TkZsZWQyV1RibzNKbG00dHh1bVV3VTlyN0M3Q2pZTlNtSFh1QTJzM250QjQ4UVA0YVF0bnB5MUdKcVNrcDkwYTRRNVBqcFNEYnoyX0lheDFzVkQxN0NMakw5bWxpVzhEZF9KV0h0Tk1GY1hkdHYza3F4QXM0ZnF3WS05TzEta3hlT0VqVE5uLU1SSVliT1dpeHJKUXZCc0FETVFFSkk2X3R4VVF3MXY?oc=5"
+      "company": "APPL Containers Limited",
+      "open": "17-Dec-2026",
+      "close": "21-Dec-2026",
+      "band": "Rs.774 to Rs.819",
+      "size": "2621500",
+      "link": ""
     },
     {
-      "company": "Carlsberg India sets IPO price band, seeks valuation of up to $2.65 bi\u2026",
-      "open": "15 Dec 2026",
-      "close": "Radar",
-      "band": "Watch",
-      "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRjNJUTQ4THJLMkhhNi05MXNkeFROa2p0aUhpNUk0R0VDaElxNEpEOUxTSjhhN0tra2hDeGNvVTMtRk55NmFZNE1adnV3UjFkSjhXZmhncUJXdUh5S3hSM0RPejNIaGI2ZEhPbUJ2STVLSDNRY2ZVNE5oLUZrR2RpUFJwTVdCeWVPeHhHRldsSHRtXzU2enhWZWQ1Yk4wMXBwOFR2V3NPLThiblBqMzV0SkhreDBUTFJJMXZ4Sm55Tk1OaU9fSFlNS1dFZkFfRm9Wb1JuRDdFZFBiVHFRUUhHeTVaLWpoSnEyNmdNVtIB8gFBVV95cUxNd2FSSGZHd3pTZlVGdlJaYW4ycU1GcC1hTFBxNkJBUkpYdXdETDlpSDlNaFlLY1o3Umo3eGxsN2l6VXl5eENZSU44Qzlaa2JTWTh2WGREam94WWl1ZWpSaGtqbnRFUnIxeVlhNVlWUVpxUW00YWpRUFQ2b2F0Z2EyUm5HSllmYVZPdWRuWkxydXdVUG9CNUQwT3pkNjB1ZXFncWVpalRDVHZCYkFsNzZYVVFEYjdHUFhKLTU0UXFwdXlwRUJUU0Y5dktva09xWGFTZEUzc1ZLdHViSTdXR1VmUXEzTm5fWnF4UlpHbTg4dEJEdw?oc=5"
+      "company": "Carlsberg India Limited",
+      "open": "17-Dec-2026",
+      "close": "21-Dec-2026",
+      "band": "Rs.404 to Rs.425",
+      "size": "60493222",
+      "link": ""
     },
     {
-      "company": "Carlsberg India IPO subscribed 69% so far on Day 1: Check price band, \u2026",
-      "open": "17 Dec 2026",
-      "close": "Radar",
-      "band": "Watch",
-      "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNelRPQ2FCaW5Vdl9sUFdBLVJGSHh1a1lxalgtSnBnZEpBa0FKWG9zVXFRcFd3amFDeTh6TEw3Tk1FOWl4VndZMXJCeE9Jb3laQmd2LTNHN3l4cnhTMmtManRMYnh2dmFPWHhQa05vUGFBM3c3RGktNmlJVEZac204NUF2d0YzQmRzeXEzMEZUeW51WHB0eS1STG54YkROX1hmTC1lelpQTy1zV0xmNFZFeEZqZVRVa1NzZElDV3k0bHdTNy0zOXJUVzFsb2RzRUgzTFgtalBXTGE?oc=5"
+      "company": "Hotel Polo Towers Limited",
+      "open": "17-Dec-2026",
+      "close": "21-Dec-2026",
+      "band": "Rs.255 to Rs.268",
+      "size": "11154928",
+      "link": ""
     },
     {
-      "company": "Carlsberg India IPO: Global funds, mutual funds invest \u20b91,102 crore in\u2026",
-      "open": "16 Dec 2026",
-      "close": "Radar",
-      "band": "Watch",
-      "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSFlXR21SSUR5TlFJTGVwc3pYNUhUQ01TaGpVSWlCOTI0U24tZmdzb3l3MHNnSFVvNVhSaVR2SW5EUjl0aVhOU3RNU3RkUW56dngwdktRUVlndkdoR2JiVW5GRTRManFlbm8yN1JCU29ONFN2VUZtUVM5YkNvWUhyTk5BNDA2dlZDNEtRWjAyV1o0N2Jzb1NiZjdHRmlXSzNBaGxaUWJibEN2RWwzTmZWckZDbUhldTJzMF9qLThpamFWQUE0Q1BLZ2lmWl82OUMzRDlKRlhKOW5TRUpBbGfSAeQBQVVfeXFMT2ZNNjFoak9Ib1RYS0J3eFJLZFJabGRRSVdrSkJlUXJIY1Q3ZHJHZFk5M180eG1XYjZKejIyNWZoRENLQ25mR0JGNlpnUUlzNnZPVUtEM1ZNRngtMGhJcWd3YU84UFN5UHd3bThwUHFTX1FRZ0xiQk54YXNuZU40dXdyb2JkOXc3b2xpNmRHb1dNTkJtcHJtM2gzdHdEY0NzSWZnUUpYNUs1RDd1ejlZRVo5UnNZb2hWeVlrdzlFQ1J4ajUtemdJdjJ6b1E4bXpJM3RyU1hUY0dHbDZZNGVha090a0kz?oc=5"
+      "company": "Ujin Pharma Limited",
+      "open": "17-Dec-2026",
+      "close": "21-Dec-2026",
+      "band": "Rs.145 to Rs.153",
+      "size": "13405980",
+      "link": ""
     },
     {
-      "company": "Carlsberg India IPO Opens Today: \u20b93,673 Crore Offer, 5 Key Risks",
-      "open": "17 Dec 2026",
-      "close": "Radar",
-      "band": "Watch",
-      "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTktCcTNNY3kwWE5rR3d4RE1GTzlTQkpqREd2cWFBN0dfNy1nZ2RCd2FRWHg1dFM0ZzNwOHRKWkZITHpkdS1MWE53LVA1MU9lQm5CUGxkaWZfX1pBUzlDVE9adHFKNnRISFNDUTdYQ3FWN1RHM2hVdFlPbm5VNnpDR1d3?oc=5"
+      "company": "Anjali Labtech Limited",
+      "open": "18-Dec-2026",
+      "close": "22-Dec-2026",
+      "band": "Rs.512 to Rs.539",
+      "size": "15039062",
+      "link": ""
     },
     {
-      "company": "SEBI issues advisory asking regulated entities not to publish or promo\u2026",
-      "open": "16 Dec 2026",
-      "close": "Radar",
-      "band": "Watch",
-      "size": "Mainboard",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTXBibHlWTWxaSEVnTkZCQmVNWHJPbnRtMk41ck5ES3p1bmp3bld6bnliODg4MTlkeE5JclpQdnFIOGw4bG9LNEplYXBHcXB1WGlqS2QzdnZEbFoxRi1tNnJyUnRodUw2VXRLckNFeEZkbEVhUGhLTkRRX0NUMkdaQWdnOWJpa3k2NExSczVWWlk3LWFQb05Qc3haXzFmMFdKVjY0a0FabGIxSGZHcjVpaTJ3UmRPRTU0TEJsQ0xiOF8tN3J0NktuYWpkUGo?oc=5"
+      "company": "NDR InvIT Trust",
+      "open": "18-Dec-2026",
+      "close": "22-Dec-2026",
+      "band": "Rs.144 to Rs.145",
+      "size": "28645845",
+      "link": ""
+    },
+    {
+      "company": "Eco Fuel Systems (India) Limited",
+      "open": "21-Dec-2026",
+      "close": "23-Dec-2026",
+      "band": "Rs.102 to Rs.108",
+      "size": "6002400",
+      "link": ""
+    },
+    {
+      "company": "Harit Industries Limited",
+      "open": "17-Dec-2026",
+      "close": "21-Dec-2026",
+      "band": "Rs.114 to Rs.120",
+      "size": "6139200",
+      "link": ""
     }
   ],
   "overview": {
     "verdict": "Neutral / Selective",
-    "bullish_pct": 52,
-    "bearish_pct": 48,
-    "headline": "Nifty Slips Below 20 DMA as PSU Banks Drag Market Lower",
-    "simple_summary": "Nifty fell 0.65% as heavy selling in state-owned banks and metals offset gains in defensive pharma and capital goods. Rising US 10-year Treasury yields to 5.01% kept broad investor sentiment cautious despite selective stock breakouts.",
-    "tape_check": "Weak market breadth with 75 declines versus 23 advances confirms a stock-picker's market despite Nifty holding above its key 50 DMA.",
+    "bullish_pct": 51,
+    "bearish_pct": 49,
+    "headline": "Nifty holds above key support amid selective stock buying",
+    "simple_summary": "Nifty extended its decline as heavy selling in public sector banks and metals outweighed gains in defensives like pharma. Meanwhile, strong trade deals and infrastructure growth keep medium-term economic momentum resilient.",
+    "tape_check": "Market breadth remains weak with 191 declines against 56 advances, highlighting a selective stock picker's environment.",
     "bull_case": [
-      "Pharma leads market strength with Sun Pharma and Zydus Life reaching fresh 52-week highs.",
-      "Capital goods show breakout momentum with gains in HAL, BHEL, and Larsen & Toubro.",
-      "Nifty stays comfortably above its critical 50 DMA support level of 24,563.",
-      "Brent crude oil declined over 2% to $88.12 per barrel, easing importer cost pressures."
+      "Pharma sector remains in a strong leading quadrant with solid relative momentum.",
+      "India secures landmark trade agreements opening up multi-trillion-dollar export markets.",
+      "Infrastructure core sector growth continues to expand at a steady pace.",
+      "Fresh 52-week breakouts persist in select midcaps despite broader market consolidation."
     ],
     "bear_case": [
-      "PSU Banking stocks plunged 4.3% in a single session, dragging Bank Nifty down 1.57%.",
-      "US 10-year Treasury yield surged past 5.00%, threatening foreign institutional capital flows.",
-      "Market breadth deteriorated heavily with declines outnumbering advances more than three to one.",
-      "Nifty closed below its short-term 20 DMA level of 25,782, signaling short-term momentum loss."
+      "Heavy selling pressure drags PSU banks and metal stocks significantly lower.",
+      "US 10-year Treasury yields hovering near 5.02% keep global risk sentiment cautious.",
+      "Market breadth shows sharp weakness with only 40.9% of stocks above their 20-day average.",
+      "Rupee continues its losing streak against the US dollar amid foreign outflows."
     ],
-    "key_levels": "Nifty Support: 25,350 | 50 DMA: 24,563 | Resistance: 26,151 | RSI: 52.9",
+    "key_levels": "Nifty Support: 25,349 | 50 DMA: 24,563 | Resistance: 26,150 | RSI: 52.9",
     "sector_verdicts": [
       {
         "sector": "Pharma",
         "sentiment": "Bullish",
-        "reason": "Strongest sector overall, gaining over 10% in 30 days backed by 52-week high breakouts."
+        "reason": "Leading the market with robust relative strength and steady buying interest."
       },
       {
         "sector": "IT",
-        "sentiment": "Neutral",
-        "reason": "Showing improving relative strength over the past month despite slight weekly consolidation."
+        "sentiment": "Bullish",
+        "reason": "Improving momentum and defensive characteristics provide strong downside cushion."
       },
       {
         "sector": "Realty",
         "sentiment": "Neutral",
-        "reason": "Holding flat performance while SEBI fractional property warnings create minor sentiment drag."
-      },
-      {
-        "sector": "FMCG",
-        "sentiment": "Neutral",
-        "reason": "Trading sideways as defensive institutional buying offsets muted short-term growth expectations."
+        "reason": "Consolidating near key moving averages despite regulatory warnings on fractional platforms."
       },
       {
         "sector": "Auto",
-        "sentiment": "Bearish",
-        "reason": "Slipping into the weakening quadrant on slowing short-term momentum and elevated interest rates."
+        "sentiment": "Neutral",
+        "reason": "Facing mild weakening trend as EV adoption concerns and valuations cap upside."
       },
       {
-        "sector": "Energy",
+        "sector": "FMCG",
         "sentiment": "Bearish",
-        "reason": "Lagging broader indices due to ongoing correction in major gas distributors and refiners."
+        "reason": "Lagging broader market performance with persistent selling pressure in defensive plays."
       },
       {
         "sector": "Bank",
         "sentiment": "Bearish",
-        "reason": "Broke under 20 DMA following severe sell-off in public sector banks and financial intermediaries."
+        "reason": "Sharp losses in heavyweight private and state-owned lenders drag the banking index down."
       },
       {
-        "sector": "Metal",
+        "sector": "Infra",
         "sentiment": "Bearish",
-        "reason": "Weakest performing sector, down nearly 7% over the past month on global demand concerns."
+        "reason": "Weighed down by slowing core sector growth prints and broader capital goods correction."
+      },
+      {
+        "sector": "PSU Bank",
+        "sentiment": "Bearish",
+        "reason": "Experiencing severe profit booking and steep weekly declines across state lenders."
       }
     ],
     "ai_powered": true,
-    "model": "gemini-3.6-flash",
+    "model": "gemini-3.5-flash-lite",
     "major_insights": [
       {
-        "title": "Pernod Ricard\u2019s Indian subsidiary confidentially files for IPO amid India-UK FTA dispute",
+        "title": "SEBI issues caution over unregulated real estate investment platforms",
         "sentiment": "Mixed",
-        "source_count": 8,
-        "summary": "According to Pernod\u2019s website, it sells 32 brands, employing more than 1,300 people and has a production network comprising 20 sites.",
-        "impacted": "Newspaper"
-      },
-      {
-        "title": "Sebi warns investors against unregulated fractional real estate platforms",
-        "sentiment": "Mixed",
-        "source_count": 6,
+        "source_count": 7,
         "summary": "The regulator said certain technology platforms and entities are offering fractional ownerships in real estate properties to the public, which falls outside of SEBI\u2019s Real Estate Investment Trusts (REITs) Regulations, 20",
-        "impacted": "Markets"
+        "impacted": "Newspaper"
       },
       {
         "title": "Three trade deals open up markets worth over $1 trillion in labour-intensive sectors: Goyal",
         "sentiment": "Mixed",
-        "source_count": 5,
+        "source_count": 4,
         "summary": "India's three major trade agreements with the United States, the European Union and Canada will open access to markets with a combined economic value of more than USD 60 trillion, nearly half of global GDP, Commerce and ",
         "impacted": "Macro"
       },
@@ -1513,18 +1515,25 @@
         "impacted": "Markets"
       },
       {
-        "title": "Air India crash report will be made public once probe is complete, government says",
+        "title": "Rupee falls 4 paise to close at 92.42 against US dollar",
         "sentiment": "Mixed",
-        "source_count": 5,
-        "summary": "India will publish the Air India crash report after required procedures, government told Parliament on Monday. The ministry said publication would follow sharing the draft report with accredited foreign representatives a",
-        "impacted": "Sectors"
+        "source_count": 3,
+        "summary": "The rupee slipped four paise to close at 92.42, extending its losses to a fourth straight session. A stronger dollar, crude oil pressures and weak equities weighed on the currency, though inflows offered some support. It",
+        "impacted": "Markets"
       },
       {
-        "title": "IIFL Finance share price crashes 13% to 6-month low on  \u20b99,292 crore tax penalty threat; key levels to watch",
+        "title": "India\u2019s core infrastructure sector growth rises 4.5% in November",
         "sentiment": "Mixed",
         "source_count": 4,
-        "summary": "The Bombay High Court has stayed proceedings related to the proposed \u20b99,292 crore income-tax penalty over alleged cash transaction violations until the tribunal rules on the case",
-        "impacted": "Markets"
+        "summary": "India's eight core infrastructure sectors grew 4.5% year-on-year in November, slowing sharply from 11.6% in October, as fertiliser, cement and crude oil output declined. Electricity led growth at 12.1%, followed by natur",
+        "impacted": "Macro"
+      },
+      {
+        "title": "Ownership concerns remain key hurdle to faster EV adoption: Honda Cars India",
+        "sentiment": "Mixed",
+        "source_count": 4,
+        "summary": "Ownership concerns major hurdle for faster EV adoption: Honda Cars India Asia Insurance Post",
+        "impacted": "Sectors"
       }
     ],
     "tailwinds": [],
@@ -1537,129 +1546,130 @@
     "items": []
   },
   "govt_radar": {
-    "portals_tracked": 106,
-    "releases_scanned": 325,
-    "summary": "Official updates tracked across Indian union ministries, RBI, SEBI, and sectoral regulators.",
+    "portals_tracked": 150,
+    "releases_scanned": 535,
+    "model": "gemini-3.8-flash",
+    "summary": "India is accelerating strategic economic reforms with landmark trade milestones, domestic semiconductor design push, and green finance taxonomy. Meanwhile, macro regulators are actively managing market liquidity and tightening oversight across fractional real estate and distressed aviation operators.",
     "items": [
       {
-        "ministry": "Adda247",
-        "sentiment": "Neutral",
-        "title": "Finance Ministry releases Framework of India\u2019s Climate Finance Taxonomy",
-        "simple_summary": "Finance Ministry releases India's Climate Finance Taxonomy Framework to boost green investments bfsi.economictimes.indiatimes.com",
-        "impacted": "Cabinet & Finance",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPY2xaaXdMSUFCZlZNWUdNN0hwQkhrSTV6eVB0bzFQbUpRVzZtQ3VmZW01ZTZKYzRoSlBIVUQyajE3UmdMUjMtUnBkSEZsSVlYMmZqeFRWMmRLeUVpTE5zWDFvSjloN2JYWEZNOFdjTURWbnVsSm1CclUxdkI3ZFVlQ0dUWHhEaUl1bjZXUXNHLWpCS1ZjWi00T3QycmMwNjM1bGU2QVRPYjNJM2lUQ1NZNDNMajJuQ0xHWThwaU5yVndOSnM3YjljT0tJMHfSAdMBQVVfeXFMT25ONlhrUWROeE1WQVo2eXZOb0VlY0U0Z3BYWmM3Rm01Tk81ZjRaZV9xU0tvbDJyc2wzWFp3MnQ2NWk1NEtkTEktMlRXSXpoWDIzSmdvQ2pDNklpTmpPRENreDFKSndqY3lwLXh3ZEI5ZUN1cFA4Q2NzQTF6XzdjbVo4M3c1VkVVQ2U5U0FWZHQ5QTM1cFp3LXZ5RmVZMVcweDY2VWtUWk5DblQ5VWZ5MXpnVnFTSHJ0VTJoQTJCSHljWXpkVmV4NVdyRUhYbHNzOERndw?oc=5"
+        "ministry": "Finance Ministry",
+        "sentiment": "Bullish",
+        "title": "Finance Ministry Releases Climate Finance Taxonomy Framework",
+        "simple_summary": "The government launched official taxonomy guidelines to define sustainable investments and adaptation projects. This will help green companies attract structured foreign climate funding and eliminate greenwashing concerns.",
+        "impacted": "Renewable Energy, ESG Funds, Infrastructure, Banking",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9mQXZTQTRLR1VmM1pCMklPNjZEeG9pdmhMeDRJN3Mzd1BvQldRMENSLXhDNEh3d0JUVkJlMGtBc0lvYlF5dExiVFFUR0Foc1lNajI0QldlN09YMzhjQ1hneXdqQmE2Uk5NQ0JnSHRDcWRPb05IRDFzOWNn?oc=5"
       },
       {
-        "ministry": "RBI Notifications",
-        "sentiment": "Neutral",
-        "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
-        "simple_summary": "RBI/2026-27/338 DOR.LIC.REC.No.282/07-01-000/2026-27 December 15, 2026 Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026 Please refer to the Reserve Bank of India (Rural C",
-        "impacted": "RBI",
-        "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13793&Mode=0"
+        "ministry": "Commerce Ministry",
+        "sentiment": "Bullish",
+        "title": "India and European Union Sign Comprehensive Free Trade Agreement",
+        "simple_summary": "India and the EU have concluded and signed their landmark free trade pact ahead of formal ratification. This will drastically reduce tariffs on Indian industrial exports, textiles, and services entering the European bloc.",
+        "impacted": "Textiles, Information Technology, Auto Components, Pharma, Exporters",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1zQjJnVUdSYVJCNW9mdGFpRDRnLXhobWF1ekpRSGY2Mlo3UmR0bGJrdTd5d2VEUnZ1VVd3RVZtWF9BT3pvZGhuWW1NV2lVV0t3LUVrYVg4VlhtUnpVUFAybm5icWNCYTJNSzBn?oc=5"
       },
       {
-        "ministry": "Autocar Professional",
-        "sentiment": "Neutral",
-        "title": "ABB India wins \u20b9271 crore order to supply traction technologies for 153 Indian Railways locomotives",
-        "simple_summary": "ABB India wins \u20b9271 crore order to supply traction technologies for 153 Indian Railways locomotives Manufacturing Today India",
-        "impacted": "Infra & Defence",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTWFNbjFXRGpuZjdkWGxRX2hnZ2NtUFJxWktsTUpkVjloaWc2ZS11V3daNUtPTmFpcGtMUDF6X182OW9OOGVZOWFwN29aTW05OWswMTFYREZtYUlPMXEtR2VJNm50OHAtSTZEWUhJNVNRMTkySFZkUEw3VW45RjhfOA?oc=5"
+        "ministry": "MeitY",
+        "sentiment": "Bullish",
+        "title": "Union Government Launches Design Pillar Under Semicon 2.0",
+        "simple_summary": "The IT ministry rolled out the design-linked incentive roadmap under Semicon 2.0 to nurture domestic chip design and IP ownership. This supports homegrown fabless semiconductor firms with subsidies and infrastructure access.",
+        "impacted": "Semiconductors, Electronics Manufacturing, IT Hardware",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1rMm95RkZ5bHN3R1dzRno2VDdYdHhOZVpnSmdyeFQ2b2ZQWENuYzFXX3FyUklWMkhaWGNaZE9nWXVLQjRzcUNBcHA3TFp3Z2FFaHRLdEl2SFBQRkxXVjQ3bFdFbzFTQjFHdTlMVWdLUXVDM2NDN1NPYVNn?oc=5"
       },
       {
-        "ministry": "Asia Insurance Post",
+        "ministry": "MoSPI",
         "sentiment": "Neutral",
-        "title": "Why has IRDAI fined Bajaj General Insurance Rs 3 crore?",
-        "simple_summary": "Rs 3 crore penalty on Bajaj General Insurance: What regulatory lapses did IRDAI flag? The Financial Express",
-        "impacted": "Regulators",
-        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMGlKQm83SjkyLWllLW9YQ0gwYU53cVIxQVQ4QUNucHRxVXJoVmZGczhmSl81V1hPb2RKSWRmNWNVMlpZVWdvS3dGUnotZ3A5RWNJb1JEMXl4RGkxdVdnM3NUM244TW84QlpEUE9sNk9nRlZWcnhOaGZyTVJfTEFaLUJSeDZ4MEszb3FRZC1Nc2xoRVpNX0I4TXNXako3MEl2ekJmNzJQNUFHdnlBdHRWNlVRcUllaUhSVXp6LTVEQTA5WmFJ0gHEAUFVX3lxTE8waUpCbzdKOTItaWUtb1hDSDBhTndxUjFBVDhBQ25wdHFVcmhWZkZzOGZKXzVXWE9vZEpJZGY1Y1UyWllVZ29Ld0ZSei1ncDlFY0lvUkQxeXhEaTF1V2czc1QzbjhNbzhCWkRQT2w2T2dGVlZyeE5oZnJNUl9MQVotQlJ4NngwSzNvcVFkLU1zbGhFWk1fQjhNc1dqSjcwSXZ6QmY3MlA1QUd2eUF0dFY2VVFxSWVpSFJVenotNURBMDlaYUk?oc=5"
+        "title": "MoSPI Issues Retail Inflation Print with New 2024 Base",
+        "simple_summary": "The statistics ministry published the monthly Consumer Price Index data updated to the revised 2024 base series. This modernization offers a clearer read on consumer price pressures to guide RBI's future rate path.",
+        "impacted": "Debt Markets, FMCG, Banking, Interest Rate Derivatives",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0xZWQ0blhKdzVLUnpPcjZ1YU9SWG1EY0JITzRCb3B2bkNRY3JOT1BEYTgtSkhmSXlBbDVYYmt4SmdFeXByVEhhSWliVkRMNmpCYTVhUUd1ekdUTjhQSDhuUkp0NlVvbEZobllj?oc=5"
       },
       {
-        "ministry": "Decode Civils",
-        "sentiment": "Neutral",
-        "title": "NITI Aayog Releases Quantum Risk Assessment Framework To Prepare India's Banking And Telecom Sectors For Emerging Cyber Threats",
-        "simple_summary": "NITI Aayog releases Quantum Risk Assessment Framework to strengthen India\u2019s digital trust and quantum resilience Press Information Bureau",
-        "impacted": "Cabinet & Finance",
-        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPV2tGRUNaSmNTY0tFWXdkMDZ1eWY5Zk5VZVJYSGlubWpEN2ZXMzB5ai1raE10R05hUEFEMVdiVGY1bDJwdW5jLXRUajZ1dDhlOF81M2pJRy10MlpacklIR3dUVlhXM1FRdkZ4ajVQZXNQMXRUeHQyZzBMQmU4dFlSb29IRjVEYXN5RjBFdTFQX3I0cy02Z3hFRUdxdmszUzdLU2J2N1hoVXFxVHg5NmMzeEFjWUVsTTJna0dGdUVsekUtTklzUjVENURnLUlfZlpfLUlnMU1GUWY4U2I1TmNiaTktd0hCYXBUdy130gH7AUFVX3lxTE9ZaTYtZ3VzbDFWLWFiVG5RVVNfNVRYb1VQd3BUMzYydGF5YmxZNjBiVG9zWnFQazhFbkR3akVPNWNTaDJBd0ZCWDFIZzNFUnlrdG05MWsxak1RNm1DSXBaQkwwdHJUeXJpLTk5cjA5dFJtMHh0TmI4LThXWmlHY05lMkI4bHBjc1J3enFjQUQ2WlB3RVY5dmhBVjMzVUswak5EUFpBaFlpMlVWcXJaZ0JaUGQzOUpxMHh2aVp2V1NZRGQ1Z0Jaa0RNZTNfQ1RjanVQV3NvQ1U3aGhqNTZ2TmRYZXdESmtCN25IVmZiZ3dXSzg3YlA1MnRVOGlV?oc=5"
-      },
-      {
-        "ministry": "Ministry of Micro, Small & Medium Enterprises",
-        "sentiment": "Neutral",
-        "title": "Terms of Use",
-        "simple_summary": "Terms and Conditions Trade Intelligence and Analytics Portal",
-        "impacted": "Energy & Infra",
-        "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9kTnBxMllkYkF4c2MyM0c1QWdWdEFvM1N0UFhIQWJJdElTLTlBSzBIMzc5bnZSdTNoeWw1eTVIUXR0UQ?oc=5"
-      },
-      {
-        "ministry": "NDTV",
-        "sentiment": "Neutral",
-        "title": "Finance Ministry releases climate finance taxonomy framework with focus on adaptation",
-        "simple_summary": "Department of Economic Affairs, Ministry of Finance, releases Framework of India\u2019s Climate Finance Taxonomy Press Information Bureau",
-        "impacted": "Cabinet & Finance",
-        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT1ZYUXlnMkw3R29Ic1FkUjhUQmNxOV9qMkZtUE04aGZ0VVltYkVJOXVnU2dtU0NTT3M4Si1SWm5yMTBNSEJCQjBTZWh3Sjk2RDUyajVQb2ptQUlHT1BBcXlHd1ZXRUVfaHBCYXh6X2dGQ1hEUVQwbHlMZjF4cm82cHZGbEFZNWJ6bEZVNw?oc=5"
-      },
-      {
-        "ministry": "Mathrubhumi English",
-        "sentiment": "Neutral",
-        "title": "SpiceJet financial crisis: ALPA India urges DGCA to withhold restart until staff dues are cleared",
-        "simple_summary": "SpiceJet crisis: Pilots' body asks DGCA to block flight restart until staff's salary dues are cleared The Economic Times",
-        "impacted": "Regulators",
-        "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOVVlaVVJXRGFwT0VGd3J2QWNzU252bWJmN0dOSHJhTWgtYTdwX1hPemE3LXNmVFFHdTFpN1lXa1Z4Vi1ZRFhKLTlxU1hQNW5BQ2JHNmVRcHoyXzEyTUxVT0ZIUkJvZGRnQVMwSjV5VGtTT0FyM1JvMjQ4cnVvWVp3Ni04cEJQeUhHSUgxdFVTbDAxTjJXcEFEa3g2VXdkQUZKdkJ6QnJJbklGNzRaWk5qOW8ySnVBWjI3bGMtS2d0aW9jdFJ6R3EtRWtzWW5yWlZValpUYmpXMzNNN0s5VERFQ0hORkRVMGRyUWx2MnJBbHRkT0luQkpBS0Y5TXZfYl9yU2YzOVo4eXpsancyeFpGMm1rdGZ2RFp0Q24tbDJfb9IBpAJBVV95cUxOVDZmeEVtVU9yalo4aUlOZk1nWnI1TV84Wm1IYkhsY1VsYnE4WUx3REhkM3ZIZ1VzbUtCUFU3YVJXX3FpSVdKbmh1Ti1MenAxOFZSdlhxRW1JOGk1d3NMV3Z4UVQ2VmFGVExPTjlGalZNX3d1RHI4andMb1NDdmZvWjZkNTFXVXUxZjhySEI5U3EyV0JJM29pY2IwbmJ1X3pTbkVpTXZSUmZhWlM3Q2FDYkF3eFBRYTlTVTZIM0l6cG03WGdiUnphVkN3UjJvaU9IRUlTUVlHZTJZakRlb0dld1ZGN0VDTGlTMzZJQk1mNVIzc1c5d3ZVak03bV9GX0czTkszNlI3cWZEU1pWWjJmNnB2RHd0cEJFd2M5T3hkS2l5VFVv?oc=5"
-      },
-      {
-        "ministry": "RBI Press Releases",
-        "sentiment": "Neutral",
-        "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
-        "simple_summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Tuesday, December 22, 2026, as under: Sl. No. Notified Amount (\u20b9 crore) Tenor (day) Window Ti",
-        "impacted": "RBI",
+        "ministry": "RBI",
+        "sentiment": "Bullish",
+        "title": "RBI Conducts 28-Day Variable Rate Repo Liquidity Auction",
+        "simple_summary": "The central bank announced a longer-tenor repo auction to inject liquidity into the banking system ahead of quarter-end obligations. This operation eases short-term interbank liquidity strain and cushions money market rates.",
+        "impacted": "Commercial Banks, NBFCs, Money Markets, Short-Term Debt",
         "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64232"
       },
       {
-        "ministry": "RBI Press Releases",
+        "ministry": "RBI",
         "sentiment": "Neutral",
-        "title": "Money Market Operations as on December 20, 2026",
-        "simple_summary": "(Amount in \u20b9 crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 0.00 - - I. Call Money 0.00 - - II. Triparty Repo 0.00 - - III. Market Repo 0.00 - - I",
-        "impacted": "RBI",
-        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64229"
-      },
-      {
-        "ministry": "SEBI Circulars",
-        "sentiment": "Neutral",
-        "title": "Appeal No. 7199 of 2026 filed by MANOJ JAIN",
-        "simple_summary": "Appeal No. 7190 of 2026 filed by Praveen Kumar Jain",
-        "impacted": "SEBI",
-        "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7199-of-2026-filed-by-manoj-jain_106372.html"
-      },
-      {
-        "ministry": "RBI Notifications",
-        "sentiment": "Neutral",
-        "title": "RBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
-        "simple_summary": "The Reserve Bank of India issued the draft Master Direction - Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 on June 25, 2026 , consolidating extant instructions for under",
-        "impacted": "RBI",
+        "title": "RBI Issues Master Directions for Secondary Government Securities Trading",
+        "simple_summary": "The central bank consolidated and updated directions governing secondary market trading in sovereign paper. The unified rules increase market transparency, settling standards, and institutional participation in G-Secs.",
+        "impacted": "Primary Dealers, Commercial Banks, Asset Management Companies",
         "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230"
       },
       {
-        "ministry": "Decode Civils",
-        "sentiment": "Neutral",
-        "title": "India and the EU sign their Free Trade Agreement; ratification next",
-        "simple_summary": "India and the EU sign their Free Trade Agreement; ratification next Decode Civils",
-        "impacted": "Cabinet & Finance",
-        "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOZUZxZGFOVlBTa1UxN3dzbE9hb2VxVUdheGpMVzRwbUpLSHFvY2diTnpKZkpwVWthZG1hRHZ1dEZ0UEo0eDdkeUJFWFVVS3dzYUo2Rlhzam0yMHlGRDN0LWlnLTA5Q1ZmLWRoWlFCRENRc2xoVU03bWg0T3BENDdpUDhRRnJMTFJKZmVMc0dKTnVmWmQ0dnFqc29FQlpiUUVMM21waFJqSXJ5S2NKRUY1ZTRPdERFYmVEbGl2MmZKUE9hd041V1FyN0VySDB5VndNdXpGdC1wSEk2TlVrTGJnalJtRXpkcXFHZHBfZGVzcXg?oc=5"
+        "ministry": "SEBI",
+        "sentiment": "Bearish",
+        "title": "SEBI Issues Warning Against Unregulated Fractional Real Estate Platforms",
+        "simple_summary": "The markets regulator cautioned retail investors against unregistered entities offering fractional property investment schemes. The move will force unaccredited proptech platforms to halt unlicensed offerings or register under SM REIT frameworks.",
+        "impacted": "Real Estate, Proptech, Wealth Management Platforms",
+        "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html"
       },
       {
-        "ministry": "International Monetary Fund | IMF",
-        "sentiment": "Neutral",
-        "title": "Canada Staff Concluding Statement of the 2026 Article IV Mission",
-        "simple_summary": "IMF Staff Completes 2026 Article IV Consultation Mission with Djibouti International Monetary Fund | IMF",
-        "impacted": "Global Policy",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOa2RnZ2R2c3FkUkppcHozNUd2cnQ4YjBKYTdWUGRaMmxBOTVaV2J2aGJOZW1PRlUxOGE3c1RRdVJGemZnMF9sM2cwemIyNlIyWTZjREFpbHF5Z3lOajhTUzE1V0JaalBXa3EzZ04yMVNreV9vZ19PZHZSOHZKYzBYNmFlU195cXpDcVR6OGZFTUdyMW1paWx4N0d3bGZtdWRQMHpxblJfUExaT1dhTW5VMm1qY1p1cFBzOU5XejdB?oc=5"
+        "ministry": "Power Ministry",
+        "sentiment": "Bearish",
+        "title": "Government Pauses New Applications for PM Surya Ghar Scheme",
+        "simple_summary": "The ministry temporarily halted fresh rooftop solar subsidy submissions to clear an extensive backlog of stagnant and non-viable applications. This pause may temporarily slow booking velocity for domestic rooftop solar installers.",
+        "impacted": "Solar Equipment Vendors, Rooftop Solar EPCs, Power Utilities",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRExLQmxubW9kelZvb2kyVUMzcFNTNHdmNm1reFJyeGpUMW9pUVFBQnlFYmQxaXFJTHd3UXFDREo3N1RaRDlWQWJuM0o1RnhCa0szc1o4ZkNkaGZOTC1id2dXSXVrMHJ2RDcybFBNNDZrcUM5M1RTWDJudWlLMXpnRQ?oc=5"
       },
       {
-        "ministry": "European Central Bank",
+        "ministry": "IRDAI",
+        "sentiment": "Bullish",
+        "title": "IRDAI to Issue Guidelines for Centralized Public Insurance Registry",
+        "simple_summary": "The insurance watchdog is rolling out directives to build a shared national insurance registry. The registry will streamline policyholder verification, curtail fraudulent claims, and cut operating costs for underwriters.",
+        "impacted": "Life Insurance, General Insurance, Insurtech",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1uZHhoYUdzTUF0WEJwMmo3NXg0anhmdHlQcThsTDFNOGMzN2NYWlVHeXNuRDdoblFkMG8yUF91aTJNSzRJTVNiSFhtWk82Z1FaN1NSS1JfektGazh6aGk0RTVWTjdYSVVUWlJLVHZPbnJYX0dVdzlyX0I4QTM?oc=5"
+      },
+      {
+        "ministry": "DGCA",
+        "sentiment": "Bearish",
+        "title": "Pilots Union Urges DGCA to Halt SpiceJet Fleet Operations",
+        "simple_summary": "A major pilot association requested the aviation regulator to block SpiceJet from resuming grounded aircraft until employee dues and statutory liabilities are settled. Heightened regulatory scrutiny adds headwinds to the airline's turnaround efforts.",
+        "impacted": "Aviation, Airlines, Travel and Tourism",
+        "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOVVlaVVJXRGFwT0VGd3J2QWNzU252bWJmN0dOSHJhTWgtYTdwX1hPemE3LXNmVFFHdTFpN1lXa1Z4Vi1ZRFhKLTlxU1hQNW5BQ2JHNmVRcHoyXzEyTUxVT0ZIUkJvZGRnQVMwSjV5VGtTT0FyM1JvMjQ4cnVvWVp3Ni04cEJQeUhHSUgxdFVTbDAxTjJXcEFEa3g2VXdkQUZKdkJ6QnJJbklGNzRaWk5qOW8ySnVBWjI3bGMtS2d0aW9jdFJ6R3EtRWtzWW5yWlZValpUYmpXMzNNN0s5VERFQ0hORkRVMGRyUWx2MnJBbHRkT0luQkpBS0Y5TXZfYl9yU2YzOVo4eXpsancyeFpGMm1rdGZ2RFp0Q24tbDJfb9IBpAJBVV95cUxOVDZmeEVtVU9yalo4aUlOZk1nWnI1TV84Wm1IYkhsY1VsYnE4WUx3REhkM3ZIZ1VzbUtCUFU3YVJXX3FpSVdKbmh1Ti1MenAxOFZSdlhxRW1JOGk1d3NMV3Z4UVQ2VmFGVExPTjlGalZNX3d1RHI4andMb1NDdmZvWjZkNTFXVXUxZjhySEI5U3EyV0JJM29pY2IwbmJ1X3pTbkVpTXZSUmZhWlM3Q2FDYkF3eFBRYTlTVTZIM0l6cG03WGdiUnphVkN3UjJvaU9IRUlTUVlHZTJZakRlb0dld1ZGN0VDTGlTMzZJQk1mNVIzc1c5d3ZVak03bV9GX0czTkszNlI3cWZEU1pWWjJmNnB2RHd0cEJFd2M5T3hkS2l5VFVv?oc=5"
+      },
+      {
+        "ministry": "MoSPI",
         "sentiment": "Neutral",
-        "title": "The December 2026 monetary policy decision",
-        "simple_summary": "Participants from the Reserve Bank of India: Shri Sanjay Malhotra - Governor, Reserve Bank of India Shri Swaminathan J - Deputy Governor, Reserve Bank of India Dr. Poonam Gupta - Deputy Governor, Reserve Bank of India Sh",
-        "impacted": "Global Policy",
-        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPLTA3S3I2Z1RXTk9NVjZjbkg3eVhOYlJXQ1g0TmJ1eExob0NvVzYtUUp3UDR4a2stYXV6WnkxMjNDTEJqOUFLVXlGRTVfTGlwODJqdUxQX1JmVU1LcW44U3VnSmptUlhfbUR2LUJlUS00aDNYUHZiY1M5cVB0cVdneFVqUWhrT2hN?oc=5"
+        "title": "MoSPI Releases November Labour Force Survey Employment Data Bulletin",
+        "simple_summary": "The monthly Periodic Labour Force Survey bulletin outlined recent formal and urban hiring trends across India. The data provides markets and policymakers with critical indicators on household purchasing power and consumer demand.",
+        "impacted": "Consumer Discretionary, Retail, Macro Strategy",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uRS16ZjhtRTZEalNwd2ZocGRFeG1LcVJhekdlckpwWWMwbEw1a0RhM0J6Z1pnZmxQRGJ2cktqbDg1bmR3a0FoNXNwUm1KSmNfQUxfNUhnaVFha25meE1OcmtOOEVBdzNJ?oc=5"
+      },
+      {
+        "ministry": "RBI",
+        "sentiment": "Neutral",
+        "title": "FSDC Sub-Committee Reviews Systemic Financial Sector Vulnerabilities",
+        "simple_summary": "Top regulators led by the RBI Governor convened the 34th FSDC Sub-Committee meeting to assess inter-regulatory stability and market stress points. Their collaborative stance signals heightened scrutiny on cross-market systemic risks.",
+        "impacted": "Banks, NBFCs, Mutual Funds, Capital Markets",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64233"
+      },
+      {
+        "ministry": "Cabinet",
+        "sentiment": "Bullish",
+        "title": "Parliament Advances Jan Vishwas Bill to Decriminalize Minor Offences",
+        "simple_summary": "The legislative update decriminalizes minor corporate non-compliances across several central commercial laws. This removes criminal liability for administrative mistakes, significantly enhancing ease of doing business.",
+        "impacted": "MSMEs, Conglomerates, Manufacturing, Corporate Services",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNLXV5N3BzZjlxUEhjZWxONTdodjdjWEhRZ3NDZ2UwQVRhYjZQYkVjTzVZNUswMnFPMlJ5QllEZGdRS25yUS1iT05ORUViTWs3YzJIdnRpd3NCZExaQ0NFLVJLSnkyUkswbTZ4UFdZRUlPN2p3Rk54aXctUHgydC1GY2ZhSzJUMTV4RFJHb1JZY25BTE5IU3c?oc=5"
+      },
+      {
+        "ministry": "RBI",
+        "sentiment": "Neutral",
+        "title": "Government of India Announces 33,000 Crore Sovereign Bond Auction",
+        "simple_summary": "The Centre notified the re-issuance of four government dated securities worth \u20b933,000 crore via the central bank. The supply absorption will serve as a key test for domestic benchmark yield levels.",
+        "impacted": "Government Bond Yields, Treasury Desks, Institutional Investors",
+        "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64231"
+      },
+      {
+        "ministry": "NITI Aayog",
+        "sentiment": "Bullish",
+        "title": "NITI Aayog Releases Quantum Risk Assessment Framework for Security",
+        "simple_summary": "The policy think tank introduced a nationwide framework to safeguard financial and digital infrastructure against emerging quantum computing decryption threats. This accelerates compliance-driven spending on post-quantum cybersecurity.",
+        "impacted": "Cybersecurity, FinTech, IT Infrastructure, Banking Software",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9NSHBhaGg2Y0lNM2ZTWF9CZkE5V3BWb2hURjI1WERPTTUtdU1CdGhubGFEQWFqb0dXcHJrZnlCXzNqSDV4UUdjVTJxSzdJMVRSZlkybWZJZVlxQ1EtcWFtQUpsYzloZlA1?oc=5"
       }
     ]
   }
