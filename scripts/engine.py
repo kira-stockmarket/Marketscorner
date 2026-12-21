@@ -3,6 +3,7 @@ import json
 import os
 import re
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -116,9 +117,6 @@ DIRECT_MARKET_FEEDS = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# LAYER 2: WIDE-NET 500+ SITES, BROKERAGES, PLATFORMS & SECTORAL FEEDS
-# ---------------------------------------------------------------------------
 def build_wide_market_feeds(is_weekly: bool):
     w = "7d" if is_weekly else "2d"
     queries = [
@@ -154,9 +152,6 @@ def build_wide_market_feeds(is_weekly: bool):
     ]
 
 
-# ---------------------------------------------------------------------------
-# LAYER 3: 150 OFFICIAL INDIAN & GLOBAL GOVERNMENT / REGULATORY PORTALS
-# ---------------------------------------------------------------------------
 GOVT_DOMAINS_TRACKED = [
     "pib.gov.in", "pmindia.gov.in", "finmin.nic.in", "dea.gov.in", "doe.gov.in",
     "dor.gov.in", "dfs.gov.in", "dipam.gov.in", "dpe.gov.in", "mospi.gov.in",
@@ -303,25 +298,335 @@ def compute_index_levels(series: pd.Series) -> dict:
     }
 
 
+def normalize_sector_name(industry: str) -> str:
+    ind = str(industry or "").strip().lower()
+    if not ind:
+        return "Other"
+    if "financial" in ind or "bank" in ind:
+        return "Financials & Banks"
+    if "information technology" in ind or "software" in ind:
+        return "IT"
+    if "healthcare" in ind or "pharma" in ind:
+        return "Pharma & Healthcare"
+    if "automobile" in ind or "auto" in ind:
+        return "Auto"
+    if "fast moving" in ind or "fmcg" in ind:
+        return "FMCG"
+    if "metal" in ind or "mining" in ind:
+        return "Metal & Mining"
+    if "realty" in ind or "real estate" in ind:
+        return "Realty"
+    if "oil" in ind or "gas" in ind or "power" in ind or "energy" in ind:
+        return "Energy & Power"
+    if "capital goods" in ind or "construction" in ind or "infra" in ind:
+        return "Infra & Cap Goods"
+    if "chemical" in ind:
+        return "Chemicals"
+    if "telecomm" in ind or "media" in ind:
+        return "Telecom & Media"
+    if "consumer durables" in ind or "consumer services" in ind:
+        return "Consumer & Retail"
+    return industry.strip()[:22]
+
+
 def load_breadth_universe():
+    """Returns (yf_tickers, label, symbol_to_sector_map) from NSE Nifty 500 CSV."""
+    sector_map = {}
     if RELAY_URL:
         try:
             r = requests.get(f"{RELAY_URL}?route=nifty500", timeout=15)
             if r.status_code == 200 and len(r.text) > 1000:
                 df = pd.read_csv(io.StringIO(r.text))
-                sym_col = next((c for c in df.columns if c.strip().lower() == "symbol"), None)
+                df.columns = [c.strip() for c in df.columns]
+                sym_col = next((c for c in df.columns if c.lower() == "symbol"), None)
+                ind_col = next((c for c in df.columns if c.lower() == "industry"), None)
                 if sym_col:
-                    syms = [
-                        f"{str(s).strip()}.NS"
-                        for s in df[sym_col].dropna().unique()
-                        if "DUMMY" not in str(s).upper() and str(s).strip()
-                    ]
+                    syms = []
+                    for _, row in df.iterrows():
+                        s = str(row.get(sym_col, "")).strip().upper()
+                        if not s or "DUMMY" in s:
+                            continue
+                        syms.append(f"{s}.NS")
+                        if ind_col:
+                            sector_map[s] = normalize_sector_name(row.get(ind_col, ""))
+                    syms = list(dict.fromkeys(syms))
                     if len(syms) >= 200:
-                        print(f"Loaded {len(syms)} symbols from NSE Nifty 500 relay (using top 250).")
-                        return syms[:250], f"Nifty Top {min(len(syms), 250)}"
+                        print(f"Loaded {len(syms)} symbols + sector map from NSE Nifty 500 relay (using top 250).")
+                        return syms[:250], f"Nifty Top {min(len(syms), 250)}", sector_map
         except Exception as e:
             print(f"Nifty 500 relay fallback: {e}")
-    return FALLBACK_UNIVERSE, f"Nifty Liquid {len(FALLBACK_UNIVERSE)}"
+    return FALLBACK_UNIVERSE, f"Nifty Liquid {len(FALLBACK_UNIVERSE)}", sector_map
+
+
+# ---------------------------------------------------------------------------
+# SMART MONEY ROTATION: SECTOR DELIVERY % + F&O OI LONG BUILDUP (NSE ARCHIVES)
+# ---------------------------------------------------------------------------
+NSE_ARCHIVE_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/csv,application/zip,application/octet-stream,*/*;q=0.8",
+    "Accept-Language": "en-IN,en;q=0.9",
+    "Referer": "https://www.nseindia.com/all-reports",
+}
+
+
+def _download_cm_delivery_csv(dt: datetime.date):
+    url = f"https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{dt.strftime('%d%m%Y')}.csv"
+    try:
+        r = requests.get(url, headers=NSE_ARCHIVE_HEADERS, timeout=15)
+        if r.status_code == 200 and len(r.content) > 10000 and b"DELIV_PER" in r.content[:600]:
+            df = pd.read_csv(io.BytesIO(r.content))
+            df.columns = [c.strip() for c in df.columns]
+            if "SERIES" in df.columns:
+                df["SERIES"] = df["SERIES"].astype(str).str.strip()
+                df = df[df["SERIES"] == "EQ"].copy()
+            df["SYMBOL"] = df["SYMBOL"].astype(str).str.strip().str.upper()
+            for col in ("PREV_CLOSE", "CLOSE_PRICE", "TTL_TRD_QNTY", "TURNOVER_LACS", "DELIV_QTY", "DELIV_PER"):
+                if col in df.columns:
+                    df[col] = pd.to_numeric(df[col].astype(str).str.strip(), errors="coerce")
+            df = df.dropna(subset=["SYMBOL", "CLOSE_PRICE", "TTL_TRD_QNTY", "DELIV_QTY"])
+            return df
+    except Exception:
+        pass
+    return None
+
+
+def _download_fo_bhavcopy(dt: datetime.date):
+    url = f"https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{dt.strftime('%Y%m%d')}_F_0000.csv.zip"
+    try:
+        r = requests.get(url, headers=NSE_ARCHIVE_HEADERS, timeout=18)
+        if r.status_code == 200 and len(r.content) > 5000:
+            with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
+                csv_name = next((n for n in zf.namelist() if n.lower().endswith(".csv")), None)
+                if not csv_name:
+                    return None
+                df = pd.read_csv(zf.open(csv_name), low_memory=False)
+                df.columns = [c.strip() for c in df.columns]
+                if "FinInstrmTp" not in df.columns or "TckrSymb" not in df.columns:
+                    return None
+                df["FinInstrmTp"] = df["FinInstrmTp"].astype(str).str.strip()
+                stf = df[df["FinInstrmTp"] == "STF"].copy()
+                if stf.empty:
+                    return None
+                stf["TckrSymb"] = stf["TckrSymb"].astype(str).str.strip().str.upper()
+                for col in ("OpnIntrst", "ChngInOpnIntrst", "ClsPric", "PrvsClsgPric", "TtlTrfVal"):
+                    if col in stf.columns:
+                        stf[col] = pd.to_numeric(stf[col], errors="coerce").fillna(0.0)
+                return stf
+    except Exception:
+        pass
+    return None
+
+
+def _sector_delivery_from_df(cm_df: pd.DataFrame, sector_map: dict) -> dict:
+    sub = cm_df[cm_df["SYMBOL"].isin(sector_map)].copy()
+    if sub.empty:
+        return {}
+    sub["SECTOR"] = sub["SYMBOL"].map(sector_map)
+    sub["DELIV_VAL"] = (sub["DELIV_QTY"] / sub["TTL_TRD_QNTY"].replace(0, np.nan)).clip(0, 1) * sub["TURNOVER_LACS"]
+    grp = sub.groupby("SECTOR").agg(
+        turn=("TURNOVER_LACS", "sum"),
+        deliv_val=("DELIV_VAL", "sum"),
+        cnt=("SYMBOL", "count"),
+    )
+    out = {}
+    for sec, row in grp.iterrows():
+        if row["turn"] > 0 and row["cnt"] >= 3:
+            out[sec] = round((row["deliv_val"] / row["turn"]) * 100, 2)
+    return out
+
+
+def fetch_smart_money_rotation(sector_map: dict) -> dict:
+    """Computes sector-wise cash Delivery % delta + all-expiry F&O Stock Futures OI Buildup."""
+    empty = {
+        "as_of": None, "sectors": [], "top_accumulation_stocks": [],
+        "rotation_in": [], "rotation_out": [], "status": "unavailable",
+    }
+    if not sector_map:
+        return empty
+
+    today = datetime.now(IST).date()
+    cm_df, fo_df, valid_dt = None, None, None
+    for delta in range(0, 8):
+        cand = today - timedelta(days=delta)
+        if cand.weekday() >= 5:
+            continue
+        df_try = _download_cm_delivery_csv(cand)
+        if df_try is not None and not df_try.empty:
+            cm_df = df_try
+            valid_dt = cand
+            fo_df = _download_fo_bhavcopy(cand)
+            break
+
+    if cm_df is None or valid_dt is None:
+        print("[Smart Money] Could not fetch NSE EOD delivery bhavcopy in last 7 days.")
+        return empty
+
+    # Load or backfill rolling 10-day sector delivery baseline
+    dh_path = DATA_DIR / "delivery_history.json"
+    deliv_hist = json.loads(dh_path.read_text()) if dh_path.exists() else {}
+
+    today_key = valid_dt.strftime("%Y-%m-%d")
+    today_sec_deliv = _sector_delivery_from_df(cm_df, sector_map)
+    deliv_hist[today_key] = today_sec_deliv
+
+    # If fewer than 4 historical sessions stored, backfill up to 4 prior trading days once
+    if len(deliv_hist) < 4:
+        backfilled = 0
+        for delta in range(1, 10):
+            if backfilled >= 4:
+                break
+            prev_dt = valid_dt - timedelta(days=delta)
+            if prev_dt.weekday() >= 5:
+                continue
+            pk = prev_dt.strftime("%Y-%m-%d")
+            if pk in deliv_hist:
+                continue
+            prev_cm = _download_cm_delivery_csv(prev_dt)
+            if prev_cm is not None and not prev_cm.empty:
+                deliv_hist[pk] = _sector_delivery_from_df(prev_cm, sector_map)
+                backfilled += 1
+
+    # Keep latest 12 sessions sorted
+    sorted_keys = sorted(deliv_hist.keys())[-12:]
+    deliv_hist = {k: deliv_hist[k] for k in sorted_keys}
+    dh_path.write_text(json.dumps(deliv_hist, indent=2))
+
+    prior_keys = [k for k in sorted_keys if k != today_key]
+
+    # Aggregate Stock Futures OI across ALL expiries per symbol (avoids rollover noise)
+    fo_by_sym = {}
+    if fo_df is not None and not fo_df.empty:
+        for sym, g in fo_df.groupby("TckrSymb"):
+            tot_oi = float(g["OpnIntrst"].sum())
+            chg_oi = float(g["ChngInOpnIntrst"].sum())
+            prev_oi = tot_oi - chg_oi
+            oi_pct = round((chg_oi / prev_oi) * 100, 2) if prev_oi > 0 else 0.0
+            # Near-month (largest OI contract) price move
+            top_row = g.sort_values("OpnIntrst", ascending=False).iloc[0]
+            p_prev = float(top_row.get("PrvsClsgPric", 0))
+            p_cls = float(top_row.get("ClsPric", 0))
+            p_chg = round(((p_cls - p_prev) / p_prev) * 100, 2) if p_prev > 0 else 0.0
+            fo_by_sym[sym] = {
+                "oi": tot_oi, "chg_oi": chg_oi, "oi_pct": oi_pct, "fo_pchg": p_chg,
+            }
+
+    # Combine Cash Delivery + F&O OI at stock level, then roll up to sector level
+    sub = cm_df[cm_df["SYMBOL"].isin(sector_map)].copy()
+    sub["SECTOR"] = sub["SYMBOL"].map(sector_map)
+    sub["P_CHG"] = ((sub["CLOSE_PRICE"] - sub["PREV_CLOSE"]) / sub["PREV_CLOSE"].replace(0, np.nan)) * 100
+    sub["DELIV_RATIO"] = (sub["DELIV_QTY"] / sub["TTL_TRD_QNTY"].replace(0, np.nan)).clip(0, 1) * 100
+
+    stock_signals = []
+    sector_rows = []
+
+    for sec, g in sub.groupby("SECTOR"):
+        if len(g) < 3:
+            continue
+        sec_deliv = today_sec_deliv.get(sec, round(float(g["DELIV_RATIO"].mean()), 2))
+        prior_vals = [deliv_hist[k][sec] for k in prior_keys if sec in deliv_hist[k]]
+        avg_deliv = round(sum(prior_vals) / len(prior_vals), 2) if prior_vals else sec_deliv
+        deliv_delta = round(sec_deliv - avg_deliv, 2)
+
+        # Turnover-weighted sector 1D price change
+        tot_turn = float(g["TURNOVER_LACS"].sum())
+        sec_pchg = round(float((g["P_CHG"].fillna(0) * g["TURNOVER_LACS"]).sum() / tot_turn), 2) if tot_turn > 0 else 0.0
+
+        # F&O stocks in this sector
+        fo_oi_pcts, long_cnt, short_cnt, sc_cnt, lu_cnt = [], 0, 0, 0, 0
+        sec_top_stocks = []
+        for _, row in g.iterrows():
+            sym = row["SYMBOL"]
+            fo = fo_by_sym.get(sym)
+            if not fo:
+                continue
+            fo_oi_pcts.append(fo["oi_pct"])
+            p_c = float(row["P_CHG"]) if pd.notna(row["P_CHG"]) else fo["fo_pchg"]
+            oi_c = fo["oi_pct"]
+            d_pct = round(float(row["DELIV_RATIO"]), 1)
+
+            if p_c >= 0.2 and oi_c >= 0.5:
+                long_cnt += 1
+                if d_pct >= max(35.0, avg_deliv):
+                    sec_top_stocks.append({
+                        "symbol": sym, "sector": sec, "price": round(float(row["CLOSE_PRICE"]), 1),
+                        "price_chg": round(p_c, 2), "oi_chg": oi_c, "deliv_pct": d_pct,
+                        "signal": "Long Buildup + High Delivery",
+                    })
+            elif p_c <= -0.2 and oi_c >= 0.5:
+                short_cnt += 1
+            elif p_c >= 0.2 and oi_c <= -0.5:
+                sc_cnt += 1
+            elif p_c <= -0.2 and oi_c <= -0.5:
+                lu_cnt += 1
+
+        stock_signals.extend(sec_top_stocks)
+        avg_oi_chg = round(sum(fo_oi_pcts) / len(fo_oi_pcts), 2) if fo_oi_pcts else 0.0
+
+        # Classify OI stance & Institutional Rotation Signal
+        if sec_pchg >= 0.15 and avg_oi_chg >= 0.4:
+            oi_stance = "Long Buildup"
+        elif sec_pchg >= 0.15 and avg_oi_chg <= -0.4:
+            oi_stance = "Short Covering"
+        elif sec_pchg <= -0.15 and avg_oi_chg >= 0.4:
+            oi_stance = "Short Buildup"
+        elif sec_pchg <= -0.15 and avg_oi_chg <= -0.4:
+            oi_stance = "Long Unwinding"
+        else:
+            oi_stance = "Neutral OI"
+
+        if oi_stance == "Long Buildup" and deliv_delta >= 1.5:
+            rot_signal = "Fund Rotation In"
+            rot_score = 3
+        elif (sec_pchg > 0 and deliv_delta >= 2.5) or (oi_stance == "Long Buildup" and deliv_delta >= 0):
+            rot_signal = "Accumulation"
+            rot_score = 2
+        elif oi_stance == "Short Covering":
+            rot_signal = "Short Covering"
+            rot_score = 1
+        elif oi_stance == "Short Buildup":
+            rot_signal = "Fund Rotation Out"
+            rot_score = -3
+        elif oi_stance == "Long Unwinding" or (sec_pchg < -0.3 and deliv_delta <= -2.0):
+            rot_signal = "Distribution"
+            rot_score = -2
+        else:
+            rot_signal = "Neutral"
+            rot_score = 0
+
+        sec_top_stocks.sort(key=lambda x: (x["oi_chg"] + x["deliv_pct"] * 0.2), reverse=True)
+        sector_rows.append({
+            "sector": sec,
+            "delivery_pct": sec_deliv,
+            "delivery_avg": avg_deliv,
+            "delivery_delta": deliv_delta,
+            "oi_chg_pct": avg_oi_chg,
+            "price_chg_1d": sec_pchg,
+            "oi_stance": oi_stance,
+            "rotation_signal": rot_signal,
+            "rotation_score": rot_score,
+            "fo_stocks": len(fo_oi_pcts),
+            "long_buildup_cnt": long_cnt,
+            "short_buildup_cnt": short_cnt,
+            "leaders": [x["symbol"] for x in sec_top_stocks[:3]],
+        })
+
+    sector_rows.sort(key=lambda x: (x["rotation_score"], x["delivery_delta"], x["oi_chg_pct"]), reverse=True)
+    stock_signals.sort(key=lambda x: (x["oi_chg"] * 0.6 + x["deliv_pct"] * 0.25 + x["price_chg"] * 1.5), reverse=True)
+
+    rot_in = [x["sector"] for x in sector_rows if x["rotation_score"] >= 2][:3]
+    rot_out = [x["sector"] for x in sector_rows if x["rotation_score"] <= -2][-3:]
+
+    print(f"[Smart Money] EOD {today_key} loaded ({len(sector_rows)} sectors, {len(fo_by_sym)} F&O stocks, {len(prior_keys)}D baseline). In: {rot_in} | Out: {rot_out}")
+    return {
+        "as_of": valid_dt.strftime("%d %b %Y"),
+        "baseline_days": len(prior_keys),
+        "fo_available": bool(fo_by_sym),
+        "rotation_in": rot_in,
+        "rotation_out": rot_out,
+        "sectors": sector_rows,
+        "top_accumulation_stocks": stock_signals[:12],
+        "status": "ok",
+    }
 
 
 def fetch_macro_sectors_and_chart():
@@ -367,7 +672,6 @@ def fetch_macro_sectors_and_chart():
             "Improving" if rs_ratio < 100 and rs_mom >= 0 else
             "Weakening" if rs_ratio >= 100 and rs_mom < 0 else "Lagging"
         )
-        # Hard Quantitative Tape Score (0-40)
         q_base = {"Leading": 30, "Improving": 24, "Weakening": 15, "Lagging": 8}[quad]
         mom_adj = max(-8, min(10, int(round(rs_mom * 1.4))))
         tape_score = max(2, min(40, q_base + mom_adj))
@@ -380,8 +684,7 @@ def fetch_macro_sectors_and_chart():
     return macro, sectors, {"nifty": chart_price, "dma50": chart_dma50}, levels
 
 
-def fetch_breadth_and_movers(vix_val: float):
-    tickers, label = load_breadth_universe()
+def fetch_breadth_and_movers(vix_val: float, tickers: list, label: str):
     close = yf.download(tickers, period="1y", progress=False, auto_adjust=True)["Close"]
     adv = dec = a20 = a50 = a200 = hi52 = lo52 = valid = 0
     movers, breakouts = [], []
@@ -681,17 +984,13 @@ def update_filing_scorecard(new_picks: list, date_str: str) -> dict:
         if not sym or len(sym) > 15 or (sym, date_str) in existing_keys:
             continue
         records.append({
-            "date": date_str,
-            "symbol": sym,
+            "date": date_str, "symbol": sym,
             "tag": p.get("tag", "Catalyst"),
             "headline": p.get("headline", "")[:90],
-            "entry_price": None,
-            "current_price": None,
-            "return_pct": None,
+            "entry_price": None, "current_price": None, "return_pct": None,
         })
         existing_keys.add((sym, date_str))
 
-    # Keep last 30 days of picks (max 45 entries)
     records = sorted(records, key=lambda x: x["date"], reverse=True)[:45]
     unique_syms = sorted({f"{r['symbol']}.NS" for r in records})
 
@@ -723,8 +1022,7 @@ def update_filing_scorecard(new_picks: list, date_str: str) -> dict:
     avg_ret = round(sum(r["return_pct"] for r in matured) / len(matured), 2) if matured else 0.0
 
     return {
-        "total_tracked": len(tracked),
-        "matured_count": len(matured),
+        "total_tracked": len(tracked), "matured_count": len(matured),
         "win_rate_pct": round((wins / len(matured)) * 100, 1) if matured else None,
         "avg_return_pct": avg_ret if matured else None,
         "recent_picks": tracked[:10],
@@ -737,9 +1035,7 @@ def update_filing_scorecard(new_picks: list, date_str: str) -> dict:
 def pass1_macro_and_tailwinds(client, market_clusters: list, market_meta: dict, mode: str, now_ist: datetime) -> dict:
     fallback = {
         "editorial_digest": "Market themes clustered across Indian newspapers and research desks.",
-        "tailwinds": [],
-        "headwinds": [],
-        "second_order_map": [],
+        "tailwinds": [], "headwinds": [], "second_order_map": [],
     }
     if not client or not market_clusters:
         return fallback
@@ -860,8 +1156,7 @@ Pick strictly 15 to 20 distinct companies using ONLY exact IDs from above. Sort 
 
     return {
         "total_scanned": total, "exchange": source_used, "model": model_used,
-        "sector_waves": parsed.get("sector_waves", ""),
-        "items": picks,
+        "sector_waves": parsed.get("sector_waves", ""), "items": picks,
     }
 
 
@@ -944,10 +1239,8 @@ def save_thesis_memory(mode: str, overview: dict, date_str: str):
             data = {}
     hist = [x for x in data.get(mode, []) if x.get("date") != date_str]
     hist.append({
-        "date": date_str,
-        "verdict": overview.get("verdict"),
-        "bullish_pct": overview.get("bullish_pct"),
-        "headline": overview.get("headline"),
+        "date": date_str, "verdict": overview.get("verdict"),
+        "bullish_pct": overview.get("bullish_pct"), "headline": overview.get("headline"),
         "best_sectors": overview.get("best_sectors", []),
         "avoid_sectors": overview.get("avoid_sectors", []),
     })
@@ -965,7 +1258,6 @@ def pass4_chief_strategist(
     mode: str,
     now_ist: datetime,
 ) -> dict:
-    """Pass 4: Chief Strategist builds the 60-Second Actionable One-Pager, Delta Engine & 0-100 Sector Leaderboard."""
     b = snapshot["breadth"]
     n50 = snapshot["levels"].get("nifty50", {})
     bull_pct = min(85, max(15, b["health_score"]))
@@ -990,8 +1282,7 @@ def pass4_chief_strategist(
         "tape_check": f"{b['pct_20dma']}% above 20 DMA vs {b['pct_50dma']}% above 50 DMA.",
         "best_sectors": [x["sector"] for x in fallback_ranking[:2]],
         "avoid_sectors": [x["sector"] for x in fallback_ranking[-2:]],
-        "what_changed": [],
-        "sector_ranking": fallback_ranking,
+        "what_changed": [], "sector_ranking": fallback_ranking,
         "bull_case": [f"{b['pct_50dma']}% of tracked stocks hold above their 50-day trend."],
         "bear_case": ["Global rates and crude volatility remain key watchpoints."],
         "key_levels": f"Support {n50.get('support_20d', '—')} · 50 DMA {n50.get('dma_50', '—')} · Resistance {n50.get('resistance_20d', '—')}",
@@ -1003,32 +1294,42 @@ def pass4_chief_strategist(
         return fallback
 
     sector_tape_lookup = {s["name"]: s for s in snapshot["sectors"]}
+    sm = snapshot.get("smart_money", {})
+    sm_compact = [
+        {
+            "sector": x["sector"], "deliv": x["delivery_pct"], "deliv_delta": x["delivery_delta"],
+            "oi_chg": x["oi_chg_pct"], "signal": x["rotation_signal"],
+        }
+        for x in sm.get("sectors", [])[:10]
+    ]
 
     prompt = f"""
 You are Chief Investment Strategist writing the 60-SECOND ACTIONABLE {mode.upper()} ONE-PAGER for `marketscorner by Aastik Agarwal`.
 CURRENT DATE: {now_ist.strftime("%A, %d %B %Y, %I:%M %p IST")}.
 
-RULES (STRICT — THIS IS AN INSTITUTIONAL DECISION ENGINE, NOT A NEWS AGGREGATOR):
+RULES (STRICT — INSTITUTIONAL DECISION ENGINE, NOT A NEWS AGGREGATOR):
 1. Plain, sharp English. Zero fluff, zero generic news recaps.
-2. DELTA FIRST: Compare today against `THESIS_MEMORY` (prior runs) and tell the investor strictly WHAT CHANGED (`what_changed`): New Inflections, Escalating Trends, or Fading Hype.
-3. SCORE EVERY SECTOR (10 sectors): Python already computed each sector's hard `tape_score` (0–40) from price & relative strength. You score the other 3 pillars for each sector:
+2. DELTA FIRST: Compare today against `THESIS_MEMORY` and tell the investor strictly WHAT CHANGED (`what_changed`): New Inflections, Escalating Trends, or Fading Hype.
+3. USE SMART MONEY ROTATION DATA: Factor in NSE Sector Delivery % Delta + F&O OI Long/Short Buildup (`SMART_MONEY_ROTATION`) when explaining where institutional funds are moving.
+4. SCORE EVERY SECTOR (10 sectors): Python computed hard `tape_score` (0–40). You score:
    - `filing_score` (0–20): Based on Pass 2 corporate filings & order-book waves
    - `policy_score` (0–20): Based on Pass 3 govt/regulator decisions
    - `narrative_score` (0–20): Based on Pass 1 media, brokerage & macro consensus
-4. SPOT DIVERGENCES: If a sector has high `narrative_score` (>=14) but weak `tape_score` (<=16), tag it `"Narrative Trap"`. If it has low `narrative_score` (<=9) but strong `tape_score` (>=26), tag it `"Quiet Accumulation"`.
-5. NEVER invent numbers or call past dates (< {now_ist.strftime("%Y-%m-%d")}) upcoming.
+5. SPOT DIVERGENCES: High `narrative_score` (>=14) + weak `tape_score` (<=16) -> `"Narrative Trap"`. Low `narrative_score` (<=9) + strong `tape_score` (>=26) -> `"Quiet Accumulation"`.
+6. NEVER invent numbers or call past dates (< {now_ist.strftime("%Y-%m-%d")}) upcoming.
 
-THESIS_MEMORY (Recent Runs for Delta Tracking):
+THESIS_MEMORY:
 {json.dumps(memory) if memory else "First run — highlight the freshest shifts in today's tape, filings, and policy."}
+
+SMART_MONEY_ROTATION (NSE Cash Delivery % Delta + F&O Stock Futures OI):
+{json.dumps({'as_of': sm.get('as_of'), 'rotation_in': sm.get('rotation_in'), 'rotation_out': sm.get('rotation_out'), 'sectors': sm_compact})}
 
 HARD MARKET TAPE:
 - Levels: {json.dumps(snapshot['levels'])}
 - Breadth ({b['universe']}): {json.dumps(b)}
 - FII/DII Flows (₹ Cr): {json.dumps(snapshot['fii_dii'])} | History: {json.dumps(snapshot['history'][-5:])}
 - Sector Tape Scores (0–40): {json.dumps([{'sector': s['name'], 'tape_score': s['tape_score'], 'chg_1w': s['chg_1w'], 'chg_1m': s['chg_1m'], 'quadrant': s['quadrant']} for s in snapshot['sectors']])}
-- 52W Breakouts & Movers: {json.dumps(snapshot['movers'])}
 - Global Macro: {json.dumps(snapshot['macro'])}
-- Upcoming Catalysts (>= Today): {json.dumps(snapshot['events'][:6])}
 
 DISTILLED ANALYST OUTPUTS:
 - Pass 1 (Macro & Tailwinds): {json.dumps({'digest': p1_macro.get('editorial_digest'), 'tailwinds': [x['title'] for x in p1_macro.get('tailwinds', [])], 'headwinds': [x['title'] for x in p1_macro.get('headwinds', [])]})}
@@ -1041,8 +1342,8 @@ RETURN STRICT JSON ONLY:
   "bullish_pct": 62,
   "bearish_pct": 38,
   "headline": "Sharp 6-10 word actionable market verdict",
-  "simple_summary": "2 crisp sentences stating where capital is rotating, what changed, and how to position right now.",
-  "tape_check": "1 plain sentence checking whether news hype matches actual Nifty breadth, VIX, and FII/DII money flows.",
+  "simple_summary": "2 crisp sentences stating where institutional capital is rotating, what changed, and how to position right now.",
+  "tape_check": "1 plain sentence checking whether news hype matches actual Nifty breadth, delivery %, OI buildup, and FII/DII flows.",
   "what_changed": [
     {{
       "type": "New Inflection | Escalating | Fading / Trap",
@@ -1057,7 +1358,7 @@ RETURN STRICT JSON ONLY:
       "policy_score": 15,
       "narrative_score": 14,
       "signal": "High-Conviction Leader | Quiet Accumulation | Improving | Narrative Trap | Avoid / Headwind | Neutral",
-      "reason": "1 sharp sentence explaining the exact actionable angle (tape + orders + policy)"
+      "reason": "1 sharp sentence explaining the exact actionable angle (tape + delivery/OI + orders + policy)"
     }}
   ],
   "bull_case": ["4 short, concrete bullish drivers (max 15 words each)"],
@@ -1070,7 +1371,6 @@ Provide strictly 3 to 4 items in `what_changed` and ALL 10 sectors in `sector_sc
     if not parsed:
         return fallback
 
-    # Fuse Python's hard tape_score (0-40) with AI's 3 pillar scores (0-60) -> deterministic 0-100 Conviction Score
     ranked = []
     ai_sec_map = {str(x.get("sector", "")).strip().lower(): x for x in parsed.get("sector_scores", [])}
     for sec_name, tape in sector_tape_lookup.items():
@@ -1088,23 +1388,16 @@ Provide strictly 3 to 4 items in `what_changed` and ALL 10 sectors in `sector_sc
             sig = "Quiet Accumulation"
 
         ranked.append({
-            "sector": sec_name,
-            "conviction_score": total,
-            "tape_score": t_sc,
-            "filing_score": f_sc,
-            "policy_score": p_sc,
-            "narrative_score": n_sc,
-            "signal": sig,
-            "chg_1w": tape["chg_1w"],
-            "chg_1m": tape["chg_1m"],
+            "sector": sec_name, "conviction_score": total,
+            "tape_score": t_sc, "filing_score": f_sc, "policy_score": p_sc, "narrative_score": n_sc,
+            "signal": sig, "chg_1w": tape["chg_1w"], "chg_1m": tape["chg_1m"],
             "quadrant": tape["quadrant"],
             "reason": ai_s.get("reason", f"1W {tape['chg_1w']:+}% ({tape['quadrant']})"),
         })
     ranked.sort(key=lambda x: x["conviction_score"], reverse=True)
 
     return {
-        "ai_powered": True,
-        "model": model_used,
+        "ai_powered": True, "model": model_used,
         "verdict": parsed.get("verdict", fallback["verdict"]),
         "bullish_pct": parsed.get("bullish_pct", bull_pct),
         "bearish_pct": parsed.get("bearish_pct", 100 - bull_pct),
@@ -1271,7 +1564,9 @@ def main():
     vix_val = next((m["price"] for m in macro if m["name"] == "INDIA VIX"), 14.0)
     nifty_val = next((m["price"] for m in macro if m["name"] == "NIFTY 50"), 0.0)
 
-    breadth, movers = fetch_breadth_and_movers(vix_val)
+    tickers, uni_label, sector_map = load_breadth_universe()
+    breadth, movers = fetch_breadth_and_movers(vix_val, tickers, uni_label)
+    smart_money = fetch_smart_money_rotation(sector_map)
     fii_dii = fetch_fii_dii()
     events = fetch_events()
     ipos = fetch_ipos()
@@ -1291,13 +1586,13 @@ def main():
         "charts": charts,
         "breadth": breadth,
         "movers": movers,
+        "smart_money": smart_money,
         "fii_dii": fii_dii,
         "history": history[-30:],
         "events": events,
         "ipos": ipos,
     }
 
-    # 4-Pass Institutional AI Pipeline
     memory = load_thesis_memory(mode)
     p1_macro = pass1_macro_and_tailwinds(client, market_clusters, market_meta, mode, now_ist)
     p2_filings = pass2_filings_analyst(client, raw_filings, filing_exchange, now_ist)
@@ -1319,7 +1614,7 @@ def main():
         if not p.exists():
             p.write_text(json.dumps(snapshot, indent=2))
 
-    print(f"Saved {target} successfully (Institutional 4-Pass Intelligence Engine complete).")
+    print(f"Saved {target} successfully (Institutional 4-Pass + Smart Money Rotation complete).")
 
 
 if __name__ == "__main__":
