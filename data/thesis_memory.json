@@ -17,15 +17,15 @@
     {
       "date": "2026-12-22",
       "verdict": "Neutral / Selective",
-      "bullish_pct": 54,
-      "headline": "Defensive Rotation Holds as Heavy FII Outflows Cap Upside",
+      "bullish_pct": 48,
+      "headline": "Pharma Leads, IT Accumulates While Auto Breaks Down",
       "best_sectors": [
         "Pharma",
-        "Auto"
+        "IT"
       ],
       "avoid_sectors": [
-        "PSU Bank",
-        "Metal"
+        "Metal",
+        "Realty"
       ]
     }
   ]
