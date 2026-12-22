@@ -27,6 +27,20 @@
         "Realty",
         "Metal"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 46,
+      "headline": "Defend Cash in Weak Breadth; Accumulate Pharma and IT",
+      "best_sectors": [
+        "Pharma",
+        "IT"
+      ],
+      "avoid_sectors": [
+        "PSU Bank",
+        "Metal"
+      ]
     }
   ]
 }
