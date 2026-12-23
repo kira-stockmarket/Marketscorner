@@ -25,10 +25,10 @@
   },
   {
     "date": "2026-12-23",
-    "nifty": 25458.8,
+    "nifty": 25526.0,
     "health_score": 46,
     "pct_50dma": 50.0,
-    "fii_net": -2534.31,
-    "dii_net": 3331.44
+    "fii_net": 14.33,
+    "dii_net": 160.5
   }
 ]
