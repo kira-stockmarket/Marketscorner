@@ -46,14 +46,14 @@
       "date": "2026-12-24",
       "verdict": "Neutral / Selective",
       "bullish_pct": 46,
-      "headline": "Stay Defensive as Breadth Weakens Despite Sharp Crude Relief",
+      "headline": "Defend Cash as Weakening Market Breadth Drags Nifty Below 25,300",
       "best_sectors": [
         "Pharma",
-        "IT"
+        "Energy"
       ],
       "avoid_sectors": [
-        "PSU Bank",
-        "Metal"
+        "FMCG",
+        "PSU Bank"
       ]
     }
   ]
