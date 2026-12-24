@@ -44,16 +44,16 @@
     },
     {
       "date": "2026-12-24",
-      "verdict": "Neutral / Selective",
-      "bullish_pct": 46,
-      "headline": "Defend Cash as Weakening Market Breadth Drags Nifty Below 25,300",
+      "verdict": "Moderately Bearish",
+      "bullish_pct": 42,
+      "headline": "Defend Cash as Breadth Erodes Below 25,300",
       "best_sectors": [
         "Pharma",
         "Energy"
       ],
       "avoid_sectors": [
-        "FMCG",
-        "PSU Bank"
+        "Realty",
+        "FMCG"
       ]
     }
   ]
