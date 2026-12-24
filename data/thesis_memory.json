@@ -55,6 +55,20 @@
         "Realty",
         "FMCG"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 48,
+      "headline": "Rebound Lifts Breadth, But Smart Money Stays Defensive",
+      "best_sectors": [
+        "Pharma",
+        "IT"
+      ],
+      "avoid_sectors": [
+        "FMCG",
+        "Metal"
+      ]
     }
   ]
 }
