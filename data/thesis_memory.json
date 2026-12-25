@@ -70,5 +70,21 @@
         "PSU Bank"
       ]
     }
+  ],
+  "weekly": [
+    {
+      "date": "2026-12-26",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 45,
+      "headline": "Rotate Into Pharma Strength; Fade Crowded Infra Hype",
+      "best_sectors": [
+        "Pharma",
+        "Energy"
+      ],
+      "avoid_sectors": [
+        "PSU Bank",
+        "FMCG"
+      ]
+    }
   ]
 }

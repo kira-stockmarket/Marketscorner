@@ -1,5 +1,113 @@
 [
   {
+    "date": "2026-12-26",
+    "symbol": "BEL",
+    "tag": "Order Win",
+    "headline": "Bharat Electronics Secures Significant New Defense And Radar Contracts",
+    "entry_price": 412.4,
+    "current_price": 412.4,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "WAAREERTL",
+    "tag": "Order Win",
+    "headline": "Waaree Renewable Technologies Secures Major Solar Project EPC Contract",
+    "entry_price": 616.8,
+    "current_price": 616.8,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "CAPACITE",
+    "tag": "Contract",
+    "headline": "Capacite Infraprojects Bags Letter of Award From K Raheja Corp",
+    "entry_price": 152.27,
+    "current_price": 152.27,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "IONEXCHANG",
+    "tag": "Order Win",
+    "headline": "Ion Exchange Secures Substantial Water Treatment Engineering Contract Confirmation",
+    "entry_price": 255.95,
+    "current_price": 255.95,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "HAPPYFORGE",
+    "tag": "Order Win",
+    "headline": "Happy Forgings Wins Material Automotive And Industrial Component Supply Order",
+    "entry_price": 1789.6,
+    "current_price": 1789.6,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "LUPIN",
+    "tag": "USFDA",
+    "headline": "Lupin Receives Regulatory Product Approval Expanding Global Formulation Portfolio",
+    "entry_price": 2122.8,
+    "current_price": 2122.8,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "JIOFIN",
+    "tag": "M&A / JV",
+    "headline": "Jio Financial Forms Strategic JV With Allianz For Reinsurance Business",
+    "entry_price": 203.1,
+    "current_price": 203.1,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "UTLSOLAR",
+    "tag": "Capex",
+    "headline": "UTL Solar Successfully Commissions Point Five Gigawatt Hour Battery Plant",
+    "entry_price": 282.9,
+    "current_price": 282.9,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "ONGC",
+    "tag": "Earnings",
+    "headline": "ONGC Discovers Significant New Hydrocarbon Pool In Assam Arakan Basin",
+    "entry_price": 216.54,
+    "current_price": 216.54,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "JUBLINGREA",
+    "tag": "Contract",
+    "headline": "Jubilant Ingrevia Enters Strategic Multi-Year High-Value Chemical Supply Tie-Up",
+    "entry_price": 662.4,
+    "current_price": 662.4,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "AEROFLEX",
+    "tag": "Capex",
+    "headline": "Aeroflex Industries Undertakes Major Production Capacity Expansion For Flexible Hoses",
+    "entry_price": 531.1,
+    "current_price": 531.1,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "INDOTECH",
+    "tag": "Order Win",
+    "headline": "Indo Tech Transformers Bags Substantial Transmission Equipment Supply Order",
+    "entry_price": 2338.2,
+    "current_price": 2338.2,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-25",
     "symbol": "WAAREERTL",
     "tag": "Order Win",
@@ -295,113 +403,5 @@
     "entry_price": 537.75,
     "current_price": 530.15,
     "return_pct": -1.41
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "RAILTEL",
-    "tag": "Order Win",
-    "headline": "RailTel Corporation Wins New Telecom Infrastructure Order",
-    "entry_price": 235.46,
-    "current_price": 234.96,
-    "return_pct": -0.21
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "UTLSOLAR",
-    "tag": "Capex",
-    "headline": "Fujiyama Power Commissions 0.5 GWh Battery Plant",
-    "entry_price": 290.6,
-    "current_price": 282.9,
-    "return_pct": -2.65
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "JUBLINGREA",
-    "tag": "Contract",
-    "headline": "Jubilant Ingrevia inks strategic high-value manufacturing supply deal",
-    "entry_price": 658.0,
-    "current_price": 662.4,
-    "return_pct": 0.67
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "GRINFRA",
-    "tag": "Contract",
-    "headline": "GR Infraprojects revives previously terminated EPC infrastructure contract",
-    "entry_price": 718.35,
-    "current_price": 717.8,
-    "return_pct": -0.08
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "CAPACITE",
-    "tag": "Order Win",
-    "headline": "Capacite Infraprojects wins LoA from K. Raheja Corp Real Estate",
-    "entry_price": 152.67,
-    "current_price": 152.27,
-    "return_pct": -0.26
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "SKIPPER",
-    "tag": "Order Win",
-    "headline": "Skipper bags massive orders worth Rs. 1,520 Crores for infrastructure",
-    "entry_price": 487.0,
-    "current_price": 483.45,
-    "return_pct": -0.73
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "ABB",
-    "tag": "Order Win",
-    "headline": "ABB India wins significant major contract in power segment",
-    "entry_price": 7534.5,
-    "current_price": 7570.0,
-    "return_pct": 0.47
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "RAILTEL",
-    "tag": "Order Win",
-    "headline": "RailTel bags multiple new railway and telecom infrastructure orders",
-    "entry_price": 237.84,
-    "current_price": 234.96,
-    "return_pct": -1.21
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "NBCC",
-    "tag": "Order Win",
-    "headline": "NBCC secures multiple lucrative domestic work orders",
-    "entry_price": 72.62,
-    "current_price": 72.26,
-    "return_pct": -0.5
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "AZAD",
-    "tag": "Order Win",
-    "headline": "Azad Engineering secures high-precision manufacturing export contract",
-    "entry_price": 2843.3,
-    "current_price": 2784.8,
-    "return_pct": -2.06
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "INDOTECH",
-    "tag": "Order Win",
-    "headline": "Indo Tech Transformers bags major domestic transformer supply order",
-    "entry_price": 2182.5,
-    "current_price": 2338.2,
-    "return_pct": 7.13
-  },
-  {
-    "date": "2026-12-23",
-    "symbol": "ZAGGLE",
-    "tag": "Order Win",
-    "headline": "Zaggle secures high-value corporate expense management order",
-    "entry_price": 158.82,
-    "current_price": 161.59,
-    "return_pct": 1.74
   }
 ]
