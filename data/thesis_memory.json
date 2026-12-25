@@ -60,14 +60,14 @@
       "date": "2026-12-25",
       "verdict": "Neutral / Selective",
       "bullish_pct": 48,
-      "headline": "Rebound Lifts Breadth, But Smart Money Stays Defensive",
+      "headline": "Defend Capital as Softening Breadth Masked by Selective Defense",
       "best_sectors": [
         "Pharma",
-        "IT"
+        "Energy"
       ],
       "avoid_sectors": [
-        "FMCG",
-        "Metal"
+        "PSU Bank",
+        "FMCG"
       ]
     }
   ]
