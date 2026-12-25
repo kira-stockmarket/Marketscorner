@@ -58,16 +58,16 @@
     },
     {
       "date": "2026-12-25",
-      "verdict": "Neutral / Selective",
-      "bullish_pct": 48,
-      "headline": "Defend Capital as Softening Breadth Masked by Selective Defense",
+      "verdict": "Moderately Bearish",
+      "bullish_pct": 43,
+      "headline": "Defend Cash as FII Selling Returns; Hide in Pharma",
       "best_sectors": [
         "Pharma",
-        "Energy"
+        "Metal"
       ],
       "avoid_sectors": [
-        "PSU Bank",
-        "FMCG"
+        "FMCG",
+        "PSU Bank"
       ]
     }
   ]
