@@ -108,6 +108,69 @@
     "return_pct": 0.0
   },
   {
+    "date": "2026-12-26",
+    "symbol": "NBCC",
+    "tag": "Order Win",
+    "headline": "NBCC secures fresh project work orders",
+    "entry_price": 72.26,
+    "current_price": 72.26,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "RAILTEL",
+    "tag": "Order Win",
+    "headline": "RailTel wins new telecom and digital infrastructure contracts",
+    "entry_price": 234.96,
+    "current_price": 234.96,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "BONDADA",
+    "tag": "Order Win",
+    "headline": "Bondada Engineering secures new infrastructure and energy contracts",
+    "entry_price": 253.85,
+    "current_price": 253.85,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "NHPC",
+    "tag": "Capex",
+    "headline": "NHPC starts commercial operations of 50 MW part capacity",
+    "entry_price": 76.48,
+    "current_price": 76.48,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "NTPCGREEN",
+    "tag": "Capex",
+    "headline": "NTPC Green subsidiary declares commercial renewable power operations",
+    "entry_price": 79.02,
+    "current_price": 79.02,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "JNPR",
+    "tag": "Capex",
+    "headline": "Juniper Green Energy commissions additional renewable power capacity",
+    "entry_price": 252.47,
+    "current_price": 252.47,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-26",
+    "symbol": "STAR",
+    "tag": "M&A / JV",
+    "headline": "Strides Pharma completes acquisition and in-licensing of Sandoz portfolio",
+    "entry_price": 962.95,
+    "current_price": 962.95,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-25",
     "symbol": "WAAREERTL",
     "tag": "Order Win",
@@ -340,68 +403,5 @@
     "entry_price": 420.45,
     "current_price": 412.4,
     "return_pct": -1.91
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "NHPC",
-    "tag": "Capex",
-    "headline": "NHPC Commissions First 50 MW of 600 MW Project",
-    "entry_price": 76.65,
-    "current_price": 76.48,
-    "return_pct": -0.22
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "AZAD",
-    "tag": "Order Win",
-    "headline": "Azad Engineering Wins New Precision Manufacturing Contract",
-    "entry_price": 2816.0,
-    "current_price": 2784.8,
-    "return_pct": -1.11
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "BEML",
-    "tag": "Order Win",
-    "headline": "BEML Secures Fresh Order Across Core Segments",
-    "entry_price": 2402.5,
-    "current_price": 2383.5,
-    "return_pct": -0.79
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "PTCIL",
-    "tag": "Order Win",
-    "headline": "PTC Industries Receives New Precision Casting Order",
-    "entry_price": 25735.0,
-    "current_price": 25465.0,
-    "return_pct": -1.05
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "NBCC",
-    "tag": "Order Win",
-    "headline": "NBCC Bags New Construction and Redevelopment Orders",
-    "entry_price": 71.8,
-    "current_price": 72.26,
-    "return_pct": 0.64
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "HGINFRA",
-    "tag": "Order Win",
-    "headline": "H.G. Infra Receives LOI from REC Power Development",
-    "entry_price": 358.0,
-    "current_price": 361.15,
-    "return_pct": 0.88
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "DEEDEV",
-    "tag": "Order Win",
-    "headline": "DEE Development Engineers Bags Order from Bharat",
-    "entry_price": 537.75,
-    "current_price": 530.15,
-    "return_pct": -1.41
   }
 ]

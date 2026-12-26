@@ -75,14 +75,14 @@
     {
       "date": "2026-12-26",
       "verdict": "Neutral / Selective",
-      "bullish_pct": 45,
-      "headline": "Rotate Into Pharma Strength; Fade Crowded Infra Hype",
+      "bullish_pct": 42,
+      "headline": "Hold Pharma Strength; Fade Infra Trap and Auto Weakness",
       "best_sectors": [
-        "Pharma",
-        "Energy"
+        "Energy",
+        "Bank"
       ],
       "avoid_sectors": [
-        "PSU Bank",
+        "Realty",
         "FMCG"
       ]
     }
