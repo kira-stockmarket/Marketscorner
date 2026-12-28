@@ -69,6 +69,20 @@
         "FMCG",
         "PSU Bank"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "verdict": "Moderately Bearish",
+      "bullish_pct": 44,
+      "headline": "Defend Cash; Pharma Accumulates While Capex Hype Traps",
+      "best_sectors": [
+        "Pharma",
+        "Energy"
+      ],
+      "avoid_sectors": [
+        "Realty",
+        "FMCG"
+      ]
     }
   ],
   "weekly": [

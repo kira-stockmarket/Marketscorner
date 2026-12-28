@@ -1,12 +1,120 @@
 [
   {
+    "date": "2026-12-28",
+    "symbol": "WAAREERTL",
+    "tag": "Order Win",
+    "headline": "Waaree Renewable Technologies bags new solar EPC order",
+    "entry_price": 603.15,
+    "current_price": 603.15,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "OLECTRA",
+    "tag": "Order Win",
+    "headline": "Olectra Greentech secures fresh electric mobility order",
+    "entry_price": 1015.3,
+    "current_price": 1015.3,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "RAILTEL",
+    "tag": "Order Win",
+    "headline": "RailTel Corporation wins new telecom and IT infrastructure order",
+    "entry_price": 232.98,
+    "current_price": 232.98,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "AUROPHARMA",
+    "tag": "M&A / JV",
+    "headline": "Aurobindo Pharma announces strategic acquisition",
+    "entry_price": 1931.1,
+    "current_price": 1931.1,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "SONACOMS",
+    "tag": "Capex",
+    "headline": "Sona BLW Precision Forgings completes capacity addition",
+    "entry_price": 1005.0,
+    "current_price": 1005.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "PGEL",
+    "tag": "Capex",
+    "headline": "PG Electroplast commences commercial production at new facility",
+    "entry_price": 549.45,
+    "current_price": 549.45,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "TANFACIND",
+    "tag": "Capex",
+    "headline": "Tanfac Industries starts commercial operations at downstream chemical plant",
+    "entry_price": 3447.6,
+    "current_price": 3447.6,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "SHARDAMOTR",
+    "tag": "Capex",
+    "headline": "Sharda Motor Industries commences commercial production operations",
+    "entry_price": 1173.0,
+    "current_price": 1173.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "NEWGEN",
+    "tag": "Order Win",
+    "headline": "Newgen Software Technologies bags enterprise software order",
+    "entry_price": 361.05,
+    "current_price": 361.05,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "ZAGGLE",
+    "tag": "Contract",
+    "headline": "Zaggle Prepaid Ocean Services wins new corporate contract",
+    "entry_price": 158.82,
+    "current_price": 158.82,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "INDIAMART",
+    "tag": "M&A / JV",
+    "headline": "IndiaMART InterMESH Board approves strategic acquisition",
+    "entry_price": 1432.9,
+    "current_price": 1432.9,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "JKCEMENT",
+    "tag": "Capex",
+    "headline": "JK Cement declared preferred bidder for mining lease e-auction",
+    "entry_price": 4990.0,
+    "current_price": 4990.0,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-26",
     "symbol": "BEL",
     "tag": "Order Win",
     "headline": "Bharat Electronics Secures Significant New Defense And Radar Contracts",
     "entry_price": 412.4,
-    "current_price": 412.4,
-    "return_pct": 0.0
+    "current_price": 413.8,
+    "return_pct": 0.34
   },
   {
     "date": "2026-12-26",
@@ -14,8 +122,8 @@
     "tag": "Order Win",
     "headline": "Waaree Renewable Technologies Secures Major Solar Project EPC Contract",
     "entry_price": 616.8,
-    "current_price": 616.8,
-    "return_pct": 0.0
+    "current_price": 603.15,
+    "return_pct": -2.21
   },
   {
     "date": "2026-12-26",
@@ -23,8 +131,8 @@
     "tag": "Contract",
     "headline": "Capacite Infraprojects Bags Letter of Award From K Raheja Corp",
     "entry_price": 152.27,
-    "current_price": 152.27,
-    "return_pct": 0.0
+    "current_price": 148.09,
+    "return_pct": -2.75
   },
   {
     "date": "2026-12-26",
@@ -32,8 +140,8 @@
     "tag": "Order Win",
     "headline": "Ion Exchange Secures Substantial Water Treatment Engineering Contract Confirmation",
     "entry_price": 255.95,
-    "current_price": 255.95,
-    "return_pct": 0.0
+    "current_price": 251.8,
+    "return_pct": -1.62
   },
   {
     "date": "2026-12-26",
@@ -41,8 +149,8 @@
     "tag": "Order Win",
     "headline": "Happy Forgings Wins Material Automotive And Industrial Component Supply Order",
     "entry_price": 1789.6,
-    "current_price": 1789.6,
-    "return_pct": 0.0
+    "current_price": 1754.1,
+    "return_pct": -1.98
   },
   {
     "date": "2026-12-26",
@@ -50,8 +158,8 @@
     "tag": "USFDA",
     "headline": "Lupin Receives Regulatory Product Approval Expanding Global Formulation Portfolio",
     "entry_price": 2122.8,
-    "current_price": 2122.8,
-    "return_pct": 0.0
+    "current_price": 2110.4,
+    "return_pct": -0.58
   },
   {
     "date": "2026-12-26",
@@ -59,8 +167,8 @@
     "tag": "M&A / JV",
     "headline": "Jio Financial Forms Strategic JV With Allianz For Reinsurance Business",
     "entry_price": 203.1,
-    "current_price": 203.1,
-    "return_pct": 0.0
+    "current_price": 203.8,
+    "return_pct": 0.34
   },
   {
     "date": "2026-12-26",
@@ -68,8 +176,8 @@
     "tag": "Capex",
     "headline": "UTL Solar Successfully Commissions Point Five Gigawatt Hour Battery Plant",
     "entry_price": 282.9,
-    "current_price": 282.9,
-    "return_pct": 0.0
+    "current_price": 276.25,
+    "return_pct": -2.35
   },
   {
     "date": "2026-12-26",
@@ -77,8 +185,8 @@
     "tag": "Earnings",
     "headline": "ONGC Discovers Significant New Hydrocarbon Pool In Assam Arakan Basin",
     "entry_price": 216.54,
-    "current_price": 216.54,
-    "return_pct": 0.0
+    "current_price": 217.0,
+    "return_pct": 0.21
   },
   {
     "date": "2026-12-26",
@@ -86,8 +194,8 @@
     "tag": "Contract",
     "headline": "Jubilant Ingrevia Enters Strategic Multi-Year High-Value Chemical Supply Tie-Up",
     "entry_price": 662.4,
-    "current_price": 662.4,
-    "return_pct": 0.0
+    "current_price": 641.65,
+    "return_pct": -3.13
   },
   {
     "date": "2026-12-26",
@@ -95,8 +203,8 @@
     "tag": "Capex",
     "headline": "Aeroflex Industries Undertakes Major Production Capacity Expansion For Flexible Hoses",
     "entry_price": 531.1,
-    "current_price": 531.1,
-    "return_pct": 0.0
+    "current_price": 512.65,
+    "return_pct": -3.47
   },
   {
     "date": "2026-12-26",
@@ -104,8 +212,8 @@
     "tag": "Order Win",
     "headline": "Indo Tech Transformers Bags Substantial Transmission Equipment Supply Order",
     "entry_price": 2338.2,
-    "current_price": 2338.2,
-    "return_pct": 0.0
+    "current_price": 2311.3,
+    "return_pct": -1.15
   },
   {
     "date": "2026-12-26",
@@ -113,8 +221,8 @@
     "tag": "Order Win",
     "headline": "NBCC secures fresh project work orders",
     "entry_price": 72.26,
-    "current_price": 72.26,
-    "return_pct": 0.0
+    "current_price": 71.02,
+    "return_pct": -1.72
   },
   {
     "date": "2026-12-26",
@@ -122,8 +230,8 @@
     "tag": "Order Win",
     "headline": "RailTel wins new telecom and digital infrastructure contracts",
     "entry_price": 234.96,
-    "current_price": 234.96,
-    "return_pct": 0.0
+    "current_price": 232.98,
+    "return_pct": -0.84
   },
   {
     "date": "2026-12-26",
@@ -131,8 +239,8 @@
     "tag": "Order Win",
     "headline": "Bondada Engineering secures new infrastructure and energy contracts",
     "entry_price": 253.85,
-    "current_price": 253.85,
-    "return_pct": 0.0
+    "current_price": 257.45,
+    "return_pct": 1.42
   },
   {
     "date": "2026-12-26",
@@ -140,8 +248,8 @@
     "tag": "Capex",
     "headline": "NHPC starts commercial operations of 50 MW part capacity",
     "entry_price": 76.48,
-    "current_price": 76.48,
-    "return_pct": 0.0
+    "current_price": 77.26,
+    "return_pct": 1.02
   },
   {
     "date": "2026-12-26",
@@ -149,8 +257,8 @@
     "tag": "Capex",
     "headline": "NTPC Green subsidiary declares commercial renewable power operations",
     "entry_price": 79.02,
-    "current_price": 79.02,
-    "return_pct": 0.0
+    "current_price": 78.57,
+    "return_pct": -0.57
   },
   {
     "date": "2026-12-26",
@@ -158,8 +266,8 @@
     "tag": "Capex",
     "headline": "Juniper Green Energy commissions additional renewable power capacity",
     "entry_price": 252.47,
-    "current_price": 252.47,
-    "return_pct": 0.0
+    "current_price": 247.22,
+    "return_pct": -2.08
   },
   {
     "date": "2026-12-26",
@@ -167,8 +275,8 @@
     "tag": "M&A / JV",
     "headline": "Strides Pharma completes acquisition and in-licensing of Sandoz portfolio",
     "entry_price": 962.95,
-    "current_price": 962.95,
-    "return_pct": 0.0
+    "current_price": 988.65,
+    "return_pct": 2.67
   },
   {
     "date": "2026-12-25",
@@ -176,8 +284,8 @@
     "tag": "Order Win",
     "headline": "Waaree Renewable Technologies bags significant new renewable energy contracts",
     "entry_price": 634.1,
-    "current_price": 616.8,
-    "return_pct": -2.73
+    "current_price": 603.15,
+    "return_pct": -4.88
   },
   {
     "date": "2026-12-25",
@@ -185,8 +293,8 @@
     "tag": "Order Win",
     "headline": "Bondada Engineering secures large new infrastructure and engineering contracts",
     "entry_price": 237.4,
-    "current_price": 253.85,
-    "return_pct": 6.93
+    "current_price": 257.45,
+    "return_pct": 8.45
   },
   {
     "date": "2026-12-25",
@@ -194,8 +302,8 @@
     "tag": "Order Win",
     "headline": "Bharat Electronics bags major high-value defense order wins",
     "entry_price": 423.95,
-    "current_price": 412.4,
-    "return_pct": -2.72
+    "current_price": 413.8,
+    "return_pct": -2.39
   },
   {
     "date": "2026-12-25",
@@ -203,8 +311,8 @@
     "tag": "Order Win",
     "headline": "RailTel Corporation bags multiple new telecommunication infrastructure orders",
     "entry_price": 237.81,
-    "current_price": 234.96,
-    "return_pct": -1.2
+    "current_price": 232.98,
+    "return_pct": -2.03
   },
   {
     "date": "2026-12-25",
@@ -212,8 +320,8 @@
     "tag": "Order Win",
     "headline": "Krystal Integrated Services secures fresh institutional service orders",
     "entry_price": 609.15,
-    "current_price": 599.9,
-    "return_pct": -1.52
+    "current_price": 581.55,
+    "return_pct": -4.53
   },
   {
     "date": "2026-12-25",
@@ -221,8 +329,8 @@
     "tag": "Order Win",
     "headline": "Indo Tech Transformers bags significant new power transformer orders",
     "entry_price": 2182.5,
-    "current_price": 2338.2,
-    "return_pct": 7.13
+    "current_price": 2311.3,
+    "return_pct": 5.9
   },
   {
     "date": "2026-12-25",
@@ -230,8 +338,8 @@
     "tag": "Order Win",
     "headline": "Knowledge Marine & Engineering Works secures valuable marine project contracts",
     "entry_price": 749.85,
-    "current_price": 762.0,
-    "return_pct": 1.62
+    "current_price": 741.9,
+    "return_pct": -1.06
   },
   {
     "date": "2026-12-25",
@@ -239,8 +347,8 @@
     "tag": "Order Win",
     "headline": "Capacit'e Infraprojects receives prestigious Letter of Award from major developer",
     "entry_price": 155.82,
-    "current_price": 152.27,
-    "return_pct": -2.28
+    "current_price": 148.09,
+    "return_pct": -4.96
   },
   {
     "date": "2026-12-25",
@@ -248,8 +356,8 @@
     "tag": "Order Win",
     "headline": "Atlanta Electricals secures major electrical infrastructure contract",
     "entry_price": 1370.6,
-    "current_price": 1356.3,
-    "return_pct": -1.04
+    "current_price": 1375.4,
+    "return_pct": 0.35
   },
   {
     "date": "2026-12-25",
@@ -257,8 +365,8 @@
     "tag": "Order Win",
     "headline": "ION Exchange wins major water treatment and management contract",
     "entry_price": 250.85,
-    "current_price": 255.95,
-    "return_pct": 2.03
+    "current_price": 251.8,
+    "return_pct": 0.38
   },
   {
     "date": "2026-12-25",
@@ -266,8 +374,8 @@
     "tag": "USFDA",
     "headline": "Lupin receives key regulatory approval for new pharmaceutical product",
     "entry_price": 2153.3,
-    "current_price": 2122.8,
-    "return_pct": -1.42
+    "current_price": 2110.4,
+    "return_pct": -1.99
   },
   {
     "date": "2026-12-25",
@@ -275,8 +383,8 @@
     "tag": "Capex",
     "headline": "Juniper Green Energy successfully commissions additional clean energy capacity",
     "entry_price": 254.85,
-    "current_price": 252.47,
-    "return_pct": -0.93
+    "current_price": 247.22,
+    "return_pct": -2.99
   },
   {
     "date": "2026-12-25",
@@ -284,8 +392,8 @@
     "tag": "Order Win",
     "headline": "HG Infra Engineering receives Letter of Intent from REC Power Development",
     "entry_price": 361.15,
-    "current_price": 361.15,
-    "return_pct": 0.0
+    "current_price": 356.9,
+    "return_pct": -1.18
   },
   {
     "date": "2026-12-25",
@@ -293,115 +401,7 @@
     "tag": "Order Win",
     "headline": "NBCC secures fresh infrastructure work orders across multiple projects",
     "entry_price": 72.26,
-    "current_price": 72.26,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "HAPPYFORGE",
-    "tag": "Order Win",
-    "headline": "Happy Forgings secures new supply contracts for precision components",
-    "entry_price": 1789.6,
-    "current_price": 1789.6,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "NHPC",
-    "tag": "Capex",
-    "headline": "NHPC declares commercial operation of 50 MW solar power capacity",
-    "entry_price": 76.48,
-    "current_price": 76.48,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "UTLSOLAR",
-    "tag": "Capex",
-    "headline": "UTL Solar commissions 0.5 GWh tubular battery manufacturing plant",
-    "entry_price": 282.9,
-    "current_price": 282.9,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "SAMBHV",
-    "tag": "Capex",
-    "headline": "Sambhv Steel Tubes completes new capacity addition for manufacturing",
-    "entry_price": 183.31,
-    "current_price": 183.31,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "NTPCGREEN",
-    "tag": "Capex",
-    "headline": "NTPC Green subsidiary declares commercial operation of project",
-    "entry_price": 79.02,
-    "current_price": 79.02,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "JUBLINGREA",
-    "tag": "Contract",
-    "headline": "Jubilant Ingrevia signs strategic high-value manufacturing supply deal",
-    "entry_price": 662.4,
-    "current_price": 662.4,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "STAR",
-    "tag": "M&A / JV",
-    "headline": "Strides Pharma completes acquisition and in-licensing from Sandoz",
-    "entry_price": 962.95,
-    "current_price": 962.95,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "LLOYDSME",
-    "tag": "M&A / JV",
-    "headline": "Lloyds Metals signs term sheet for Panguna copper-gold project",
-    "entry_price": 1562.8,
-    "current_price": 1562.8,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "ONGC",
-    "tag": "Capex",
-    "headline": "ONGC announces new hydrocarbon pool discoveries in Assam Arakan",
-    "entry_price": 216.54,
-    "current_price": 216.54,
-    "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "SKIPPER",
-    "tag": "Order Win",
-    "headline": "Skipper Wins Fresh Orders Worth Rs 1,520 Crore",
-    "entry_price": 486.2,
-    "current_price": 483.45,
-    "return_pct": -0.57
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "LUPIN",
-    "tag": "USFDA",
-    "headline": "Lupin Receives USFDA Approval for Key Product",
-    "entry_price": 2149.7,
-    "current_price": 2122.8,
-    "return_pct": -1.25
-  },
-  {
-    "date": "2026-12-24",
-    "symbol": "BEL",
-    "tag": "Order Win",
-    "headline": "Bharat Electronics Bags Fresh Defence Equipment Orders",
-    "entry_price": 420.45,
-    "current_price": 412.4,
-    "return_pct": -1.91
+    "current_price": 71.02,
+    "return_pct": -1.72
   }
 ]
