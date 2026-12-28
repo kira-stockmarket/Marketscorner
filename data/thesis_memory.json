@@ -88,14 +88,14 @@
       "date": "2026-12-29",
       "verdict": "Moderately Bearish",
       "bullish_pct": 41,
-      "headline": "Defend Cash as FII Inflows Mask Broad Market Breakdown",
+      "headline": "Defend Cash as FII Inflows Fail to Lift Breadth",
       "best_sectors": [
         "Pharma",
         "Bank"
       ],
       "avoid_sectors": [
-        "Realty",
-        "FMCG"
+        "FMCG",
+        "Realty"
       ]
     }
   ],

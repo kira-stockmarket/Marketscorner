@@ -108,6 +108,24 @@
     "return_pct": 0.0
   },
   {
+    "date": "2026-12-29",
+    "symbol": "LT",
+    "tag": "Order Win",
+    "headline": "Larsen & Toubro Secures Major New Project Mandate",
+    "entry_price": 4220.0,
+    "current_price": 4220.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "JKCEMENT",
+    "tag": "Capex",
+    "headline": "JK Cement Declared Preferred Bidder For Limestone Mining Lease",
+    "entry_price": 4989.5,
+    "current_price": 4989.5,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-28",
     "symbol": "WAAREERTL",
     "tag": "Order Win",
@@ -385,23 +403,5 @@
     "entry_price": 962.95,
     "current_price": 962.95,
     "return_pct": 0.0
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "WAAREERTL",
-    "tag": "Order Win",
-    "headline": "Waaree Renewable Technologies bags significant new renewable energy contracts",
-    "entry_price": 634.1,
-    "current_price": 616.8,
-    "return_pct": -2.73
-  },
-  {
-    "date": "2026-12-25",
-    "symbol": "BONDADA",
-    "tag": "Order Win",
-    "headline": "Bondada Engineering secures large new infrastructure and engineering contracts",
-    "entry_price": 237.4,
-    "current_price": 253.85,
-    "return_pct": 6.93
   }
 ]
