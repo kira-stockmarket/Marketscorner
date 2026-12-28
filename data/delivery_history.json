@@ -142,5 +142,21 @@
     "Services": 32.46,
     "Telecom & Media": 48.64,
     "Textiles": 41.02
+  },
+  "2026-12-28": {
+    "Auto": 24.47,
+    "Chemicals": 42.18,
+    "Consumer & Retail": 40.76,
+    "Energy & Power": 47.57,
+    "FMCG": 49.62,
+    "Financials & Banks": 43.24,
+    "IT": 35.54,
+    "Infra & Cap Goods": 36.32,
+    "Metal & Mining": 44.87,
+    "Pharma & Healthcare": 47.82,
+    "Realty": 48.69,
+    "Services": 46.97,
+    "Telecom & Media": 43.21,
+    "Textiles": 39.24
   }
 }
