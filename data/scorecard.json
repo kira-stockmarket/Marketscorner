@@ -162,6 +162,42 @@
     "return_pct": 0.0
   },
   {
+    "date": "2026-12-29",
+    "symbol": "JIOFIN",
+    "tag": "M&A / JV",
+    "headline": "Jio Financial JV gets IRDAI nod for general insurance",
+    "entry_price": 201.61,
+    "current_price": 201.61,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "UTLSOLAR",
+    "tag": "Capex",
+    "headline": "Fujiyama Power commissions 2 GWh lithium-ion battery plant",
+    "entry_price": 269.15,
+    "current_price": 269.15,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "JNPR",
+    "tag": "Contract",
+    "headline": "Juniper Green signs power purchase agreement with SJVN",
+    "entry_price": 244.71,
+    "current_price": 244.71,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "WAAREEENER",
+    "tag": "M&A / JV",
+    "headline": "Waaree Energies signs strategic manufacturing joint venture agreement",
+    "entry_price": 1915.5,
+    "current_price": 1915.5,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-28",
     "symbol": "WAAREERTL",
     "tag": "Order Win",
@@ -367,41 +403,5 @@
     "entry_price": 531.1,
     "current_price": 507.65,
     "return_pct": -4.42
-  },
-  {
-    "date": "2026-12-26",
-    "symbol": "INDOTECH",
-    "tag": "Order Win",
-    "headline": "Indo Tech Transformers Bags Substantial Transmission Equipment Supply Order",
-    "entry_price": 2338.2,
-    "current_price": 2284.5,
-    "return_pct": -2.3
-  },
-  {
-    "date": "2026-12-26",
-    "symbol": "NBCC",
-    "tag": "Order Win",
-    "headline": "NBCC secures fresh project work orders",
-    "entry_price": 72.26,
-    "current_price": 70.7,
-    "return_pct": -2.16
-  },
-  {
-    "date": "2026-12-26",
-    "symbol": "RAILTEL",
-    "tag": "Order Win",
-    "headline": "RailTel wins new telecom and digital infrastructure contracts",
-    "entry_price": 234.96,
-    "current_price": 231.03,
-    "return_pct": -1.67
-  },
-  {
-    "date": "2026-12-26",
-    "symbol": "BONDADA",
-    "tag": "Order Win",
-    "headline": "Bondada Engineering secures new infrastructure and energy contracts",
-    "entry_price": 253.85,
-    "current_price": 264.75,
-    "return_pct": 4.29
   }
 ]
