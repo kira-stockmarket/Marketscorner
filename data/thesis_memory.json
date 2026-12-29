@@ -97,6 +97,20 @@
         "FMCG",
         "IT"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "verdict": "Moderately Bearish",
+      "bullish_pct": 45,
+      "headline": "FIIs Buy Support; Hide in Pharma, Avoid Infra Trap",
+      "best_sectors": [
+        "Bank",
+        "Pharma"
+      ],
+      "avoid_sectors": [
+        "Realty",
+        "IT"
+      ]
     }
   ],
   "weekly": [
