@@ -101,15 +101,15 @@
     {
       "date": "2026-12-30",
       "verdict": "Moderately Bearish",
-      "bullish_pct": 45,
-      "headline": "FIIs Buy Support; Hide in Pharma, Avoid Infra Trap",
+      "bullish_pct": 40,
+      "headline": "Breadth Weakens Below 25,275; Hide in Pharma, Auto",
       "best_sectors": [
-        "Bank",
-        "Pharma"
+        "Pharma",
+        "Bank"
       ],
       "avoid_sectors": [
-        "Realty",
-        "IT"
+        "Metal",
+        "PSU Bank"
       ]
     }
   ],
