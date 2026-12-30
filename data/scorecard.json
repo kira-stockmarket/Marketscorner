@@ -153,6 +153,42 @@
     "return_pct": 0.0
   },
   {
+    "date": "2026-12-30",
+    "symbol": "TEJASNET",
+    "tag": "Contract",
+    "headline": "Tejas Networks Signs International Supply Agreement with Global Customer",
+    "entry_price": 386.2,
+    "current_price": 386.2,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-30",
+    "symbol": "BHEL",
+    "tag": "Order Win",
+    "headline": "Bharat Heavy Electricals Bags Substantial Power Sector Contract",
+    "entry_price": 426.0,
+    "current_price": 426.0,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-30",
+    "symbol": "IOLCP",
+    "tag": "Contract",
+    "headline": "IOL Chemicals Secures ANVISA Regulatory Approval from Brazil",
+    "entry_price": 150.2,
+    "current_price": 150.2,
+    "return_pct": 0.0
+  },
+  {
+    "date": "2026-12-30",
+    "symbol": "PREMEXPLN",
+    "tag": "Order Win",
+    "headline": "Premier Explosives Bags Actionable New Defense Supply Order",
+    "entry_price": 555.6,
+    "current_price": 555.6,
+    "return_pct": 0.0
+  },
+  {
     "date": "2026-12-29",
     "symbol": "RVNL",
     "tag": "Order Win",
@@ -367,41 +403,5 @@
     "entry_price": 1015.3,
     "current_price": 962.5,
     "return_pct": -5.2
-  },
-  {
-    "date": "2026-12-28",
-    "symbol": "RAILTEL",
-    "tag": "Order Win",
-    "headline": "RailTel Corporation wins new telecom and IT infrastructure order",
-    "entry_price": 232.98,
-    "current_price": 208.51,
-    "return_pct": -10.5
-  },
-  {
-    "date": "2026-12-28",
-    "symbol": "AUROPHARMA",
-    "tag": "M&A / JV",
-    "headline": "Aurobindo Pharma announces strategic acquisition",
-    "entry_price": 1931.1,
-    "current_price": 1948.0,
-    "return_pct": 0.88
-  },
-  {
-    "date": "2026-12-28",
-    "symbol": "SONACOMS",
-    "tag": "Capex",
-    "headline": "Sona BLW Precision Forgings completes capacity addition",
-    "entry_price": 1005.0,
-    "current_price": 1034.0,
-    "return_pct": 2.89
-  },
-  {
-    "date": "2026-12-28",
-    "symbol": "PGEL",
-    "tag": "Capex",
-    "headline": "PG Electroplast commences commercial production at new facility",
-    "entry_price": 549.45,
-    "current_price": 521.15,
-    "return_pct": -5.15
   }
 ]

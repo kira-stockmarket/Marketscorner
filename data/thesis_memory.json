@@ -101,15 +101,15 @@
     {
       "date": "2026-12-30",
       "verdict": "Moderately Bearish",
-      "bullish_pct": 40,
-      "headline": "Breadth Weakens Below 25,275; Hide in Pharma, Auto",
+      "bullish_pct": 36,
+      "headline": "Breadth Cracks Below 25,100; Rotate to Auto, Defend Cash",
       "best_sectors": [
         "Pharma",
         "Bank"
       ],
       "avoid_sectors": [
-        "Metal",
-        "PSU Bank"
+        "Realty",
+        "Metal"
       ]
     }
   ],
