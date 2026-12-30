@@ -111,6 +111,20 @@
         "Realty",
         "Metal"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "verdict": "Moderately Bearish",
+      "bullish_pct": 41,
+      "headline": "Defend 25,275 Support; Accumulate Auto as Leaders Cool",
+      "best_sectors": [
+        "Pharma",
+        "Bank"
+      ],
+      "avoid_sectors": [
+        "FMCG",
+        "Metal"
+      ]
     }
   ],
   "weekly": [

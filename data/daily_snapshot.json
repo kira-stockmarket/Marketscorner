@@ -1,9 +1,9 @@
 {
-  "updated_at": "30 Dec 2026 \u00b7 11:27 PM IST",
+  "updated_at": "31 Dec 2026 \u00b7 01:56 AM IST",
   "mode": "daily",
   "coverage": {
-    "raw_items_scanned": 1107,
-    "unique_publishers": 237,
+    "raw_items_scanned": 1070,
+    "unique_publishers": 239,
     "sample_publishers": [
       "AL Circle",
       "ANI News",
@@ -11,9 +11,9 @@
       "Adda247",
       "AgroLatam",
       "AgroSpectrum India",
-      "Alpha Ideas",
       "Anadolu Ajans\u0131",
       "Analytics India Magazine",
+      "Asian Hospitality",
       "Auto Components India",
       "Autocar India",
       "Autocar Professional",
@@ -26,75 +26,75 @@
       "Babushahi.com",
       "BigMint",
       "BioEnergy Times",
+      "Bloomberg",
       "Bloomberg.com",
       "Bold News",
-      "Business Standard",
-      "Business Standard Companies"
+      "Business Standard"
     ]
   },
   "macro": [
     {
       "name": "NIFTY 50",
-      "price": 25078.65,
-      "chg_1d": -0.78,
-      "chg_1w": -1.52,
-      "chg_1m": -4.1
+      "price": 25274.85,
+      "chg_1d": -0.46,
+      "chg_1w": -1.13,
+      "chg_1m": -1.3
     },
     {
       "name": "SENSEX",
-      "price": 81642.69,
-      "chg_1d": -0.66,
-      "chg_1w": -1.44,
-      "chg_1m": -3.97
+      "price": 82181.98,
+      "chg_1d": -0.41,
+      "chg_1w": -1.32,
+      "chg_1m": -1.39
     },
     {
       "name": "NIFTY BANK",
-      "price": 62653.45,
-      "chg_1d": -0.31,
-      "chg_1w": -0.14,
-      "chg_1m": -3.29
+      "price": 62849.75,
+      "chg_1d": -0.86,
+      "chg_1w": -0.09,
+      "chg_1m": -0.3
     },
     {
       "name": "INDIA VIX",
-      "price": 13.39,
-      "chg_1d": 2.19,
-      "chg_1w": 0.06,
-      "chg_1m": -17.16
+      "price": 13.1,
+      "chg_1d": 1.16,
+      "chg_1w": -3.82,
+      "chg_1m": -20.85
     },
     {
       "name": "S&P 500",
-      "price": 7332.74,
-      "chg_1d": -0.82,
-      "chg_1w": 0.2,
-      "chg_1m": -0.16
+      "price": 7323.03,
+      "chg_1d": -0.95,
+      "chg_1w": 0.07,
+      "chg_1m": -0.3
     },
     {
       "name": "NASDAQ 100",
-      "price": 27532.13,
-      "chg_1d": -0.81,
-      "chg_1w": 0.01,
-      "chg_1m": 1.72
+      "price": 27507.26,
+      "chg_1d": -0.9,
+      "chg_1w": -0.08,
+      "chg_1m": 1.63
     },
     {
       "name": "US 10Y YIELD",
       "price": 5.06,
-      "chg_1d": -0.04,
-      "chg_1w": 1.02,
-      "chg_1m": 2.82
+      "chg_1d": -0.16,
+      "chg_1w": 0.9,
+      "chg_1m": 2.7
     },
     {
       "name": "BRENT CRUDE",
-      "price": 84.94,
-      "chg_1d": -4.96,
-      "chg_1w": -9.54,
-      "chg_1m": -11.21
+      "price": 84.39,
+      "chg_1d": -5.57,
+      "chg_1w": -10.13,
+      "chg_1m": -11.78
     },
     {
       "name": "GOLD",
-      "price": 3529.5,
-      "chg_1d": -0.97,
-      "chg_1w": -2.16,
-      "chg_1m": -3.72
+      "price": 3532.4,
+      "chg_1d": -0.89,
+      "chg_1w": -2.08,
+      "chg_1m": -3.64
     },
     {
       "name": "USD / INR",
@@ -106,136 +106,140 @@
   ],
   "levels": {
     "nifty50": {
-      "close": 25078.7,
-      "chg_1d": -0.78,
-      "chg_1w": -1.52,
-      "chg_1m": -4.1,
-      "rsi_14": 41.9,
-      "dma_20": 25647.2,
-      "dma_50": 24894.4,
-      "dma_200": 24027.0,
-      "support_20d": 25078.7,
+      "close": 25274.8,
+      "chg_1d": -0.46,
+      "chg_1w": -1.13,
+      "chg_1m": -1.3,
+      "rsi_14": 46.2,
+      "dma_20": 25688.0,
+      "dma_50": 24852.7,
+      "dma_200": 24023.8,
+      "support_20d": 25274.8,
       "resistance_20d": 25963.3,
-      "pct_from_52w_high": -4.75
+      "pct_from_52w_high": -4.0
     },
     "banknifty": {
-      "close": 62653.4,
-      "chg_1d": -0.31,
-      "chg_1w": -0.14,
-      "chg_1m": -3.29,
-      "rsi_14": 49.1,
-      "dma_20": 63602.1,
-      "dma_50": 60831.5,
-      "dma_200": 57181.5,
-      "support_20d": 62653.4,
+      "close": 62849.8,
+      "chg_1d": -0.86,
+      "chg_1w": -0.09,
+      "chg_1m": -0.3,
+      "rsi_14": 50.6,
+      "dma_20": 63677.8,
+      "dma_50": 60694.7,
+      "dma_200": 57157.1,
+      "support_20d": 62739.0,
       "resistance_20d": 64552.9,
-      "pct_from_52w_high": -3.29
+      "pct_from_52w_high": -2.99
     }
   },
   "sectors": [
     {
       "name": "Pharma",
-      "chg_1d": -0.25,
-      "chg_1w": 0.51,
-      "chg_1m": 6.42,
-      "rs_ratio": 104.82,
-      "rs_mom": 10.97,
+      "chg_1d": 0.54,
+      "chg_1w": 1.51,
+      "chg_1m": 9.41,
+      "rs_ratio": 104.78,
+      "rs_mom": 10.85,
       "quadrant": "Leading",
       "tape_score": 40
     },
     {
       "name": "Bank",
-      "chg_1d": -0.31,
-      "chg_1w": -0.14,
-      "chg_1m": -3.29,
-      "rs_ratio": 100.74,
-      "rs_mom": 0.84,
+      "chg_1d": -0.86,
+      "chg_1w": -0.09,
+      "chg_1m": -0.3,
+      "rs_ratio": 100.31,
+      "rs_mom": 1.01,
       "quadrant": "Leading",
       "tape_score": 31
     },
     {
       "name": "Auto",
-      "chg_1d": -0.83,
-      "chg_1w": -1.37,
-      "chg_1m": -3.53,
-      "rs_ratio": 100.32,
-      "rs_mom": 0.59,
+      "chg_1d": -0.1,
+      "chg_1w": -1.01,
+      "chg_1m": -0.86,
+      "rs_ratio": 100.44,
+      "rs_mom": 0.44,
       "quadrant": "Leading",
       "tape_score": 31
     },
     {
-      "name": "Infra",
-      "chg_1d": -0.16,
-      "chg_1w": -1.09,
-      "chg_1m": -5.89,
-      "rs_ratio": 100.02,
-      "rs_mom": -1.86,
+      "name": "Energy",
+      "chg_1d": -0.41,
+      "chg_1w": -0.68,
+      "chg_1m": -2.36,
+      "rs_ratio": 100.04,
+      "rs_mom": -1.08,
       "quadrant": "Weakening",
-      "tape_score": 12
+      "tape_score": 13
     },
     {
       "name": "IT",
-      "chg_1d": -0.01,
-      "chg_1w": -3.12,
-      "chg_1m": -5.07,
-      "rs_ratio": 98.23,
-      "rs_mom": -1.01,
-      "quadrant": "Lagging",
-      "tape_score": 7
-    },
-    {
-      "name": "Energy",
-      "chg_1d": -1.15,
-      "chg_1w": -1.34,
-      "chg_1m": -4.98,
-      "rs_ratio": 99.75,
-      "rs_mom": -0.92,
-      "quadrant": "Lagging",
-      "tape_score": 7
-    },
-    {
-      "name": "FMCG",
-      "chg_1d": -1.81,
-      "chg_1w": -3.33,
-      "chg_1m": -5.94,
-      "rs_ratio": 98.17,
-      "rs_mom": -1.92,
+      "chg_1d": -0.37,
+      "chg_1w": -3.02,
+      "chg_1m": -3.07,
+      "rs_ratio": 97.4,
+      "rs_mom": -1.8,
       "quadrant": "Lagging",
       "tape_score": 5
     },
     {
-      "name": "PSU Bank",
-      "chg_1d": -0.07,
-      "chg_1w": -0.5,
-      "chg_1m": -6.46,
-      "rs_ratio": 98.69,
-      "rs_mom": -2.46,
+      "name": "FMCG",
+      "chg_1d": -0.35,
+      "chg_1w": -2.08,
+      "chg_1m": -3.39,
+      "rs_ratio": 99.06,
+      "rs_mom": -2.12,
       "quadrant": "Lagging",
       "tape_score": 5
     },
     {
       "name": "Realty",
-      "chg_1d": 0.04,
-      "chg_1w": -0.87,
-      "chg_1m": -6.97,
-      "rs_ratio": 99.8,
+      "chg_1d": -0.86,
+      "chg_1w": -1.39,
+      "chg_1m": -4.47,
+      "rs_ratio": 98.87,
+      "rs_mom": -3.21,
+      "quadrant": "Lagging",
+      "tape_score": 4
+    },
+    {
+      "name": "PSU Bank",
+      "chg_1d": -1.49,
+      "chg_1w": -0.42,
+      "chg_1m": -3.87,
+      "rs_ratio": 97.89,
+      "rs_mom": -2.61,
+      "quadrant": "Lagging",
+      "tape_score": 4
+    },
+    {
+      "name": "Infra",
+      "chg_1d": -0.44,
+      "chg_1w": -1.52,
+      "chg_1m": -4.25,
+      "rs_ratio": 99.32,
       "rs_mom": -2.99,
       "quadrant": "Lagging",
       "tape_score": 4
     },
     {
       "name": "Metal",
-      "chg_1d": -2.24,
-      "chg_1w": -3.13,
-      "chg_1m": -7.76,
-      "rs_ratio": 97.31,
-      "rs_mom": -3.81,
+      "chg_1d": -0.63,
+      "chg_1w": -1.19,
+      "chg_1m": -4.75,
+      "rs_ratio": 98.56,
+      "rs_mom": -3.5,
       "quadrant": "Lagging",
       "tape_score": 3
     }
   ],
   "charts": {
     "nifty": [
+      {
+        "time": "2026-07-07",
+        "value": 24398.7
+      },
       {
         "time": "2026-07-08",
         "value": 23882.05
@@ -711,13 +715,13 @@
       {
         "time": "2026-12-29",
         "value": 25274.85
-      },
-      {
-        "time": "2026-12-30",
-        "value": 25078.65
       }
     ],
     "dma50": [
+      {
+        "time": "2026-07-07",
+        "value": 23828.34
+      },
       {
         "time": "2026-07-08",
         "value": 23828.03
@@ -1193,128 +1197,124 @@
       {
         "time": "2026-12-29",
         "value": 24852.74
-      },
-      {
-        "time": "2026-12-30",
-        "value": 24894.37
       }
     ]
   },
   "breadth": {
     "universe": "Nifty Top 250",
     "valid_stocks": 248,
-    "advances": 68,
-    "declines": 180,
-    "ad_ratio": 0.38,
-    "pct_20dma": 25.4,
-    "pct_50dma": 38.3,
-    "pct_200dma": 42.7,
-    "near_52w_high": 44,
-    "near_52w_low": 66,
-    "health_score": 39,
+    "advances": 99,
+    "declines": 149,
+    "ad_ratio": 0.66,
+    "pct_20dma": 26.6,
+    "pct_50dma": 45.2,
+    "pct_200dma": 43.5,
+    "near_52w_high": 45,
+    "near_52w_low": 55,
+    "health_score": 42,
     "regime": "Weak / Cautious Tape"
   },
   "movers": {
     "top_gainers_1w": [
       {
-        "stock": "CPPLUS",
-        "price": 4720.5,
-        "chg_1w": 12.53,
-        "chg_1m": 9.47
+        "stock": "ABDL",
+        "price": 854.4,
+        "chg_1w": 8.93,
+        "chg_1m": 1.96
       },
       {
-        "stock": "AEGISLOG",
-        "price": 1618.6,
-        "chg_1w": 9.22,
-        "chg_1m": 25.81
+        "stock": "ENDURANCE",
+        "price": 3070.6,
+        "chg_1w": 7.3,
+        "chg_1m": 18.68
       },
       {
-        "stock": "AETHER",
-        "price": 2150.0,
-        "chg_1w": 8.2,
-        "chg_1m": 20.18
+        "stock": "IIFL",
+        "price": 488.5,
+        "chg_1w": 6.6,
+        "chg_1m": -18.37
       },
       {
-        "stock": "CGCL",
-        "price": 215.1,
-        "chg_1w": 8.04,
-        "chg_1m": -3.96
+        "stock": "COHANCE",
+        "price": 590.4,
+        "chg_1w": 6.3,
+        "chg_1m": 18.66
       },
       {
-        "stock": "GROWW",
-        "price": 253.9,
-        "chg_1w": 7.86,
-        "chg_1m": 13.12
+        "stock": "EMAMILTD",
+        "price": 432.8,
+        "chg_1w": 5.92,
+        "chg_1m": 4.45
       }
     ],
     "top_losers_1w": [
       {
-        "stock": "CUPID",
-        "price": 292.0,
-        "chg_1w": -27.51,
-        "chg_1m": -30.46
-      },
-      {
         "stock": "DOMS",
-        "price": 2044.9,
-        "chg_1w": -15.28,
-        "chg_1m": -12.06
+        "price": 2146.2,
+        "chg_1w": -13.61,
+        "chg_1m": -5.99
       },
       {
         "stock": "BBOX",
-        "price": 961.2,
-        "chg_1w": -14.18,
-        "chg_1m": 9.38
+        "price": 981.7,
+        "chg_1w": -12.56,
+        "chg_1m": 14.05
       },
       {
-        "stock": "AVANTIFEED",
-        "price": 720.5,
-        "chg_1w": -11.64,
-        "chg_1m": 4.06
+        "stock": "CUPID",
+        "price": 379.3,
+        "chg_1w": -12.14,
+        "chg_1m": -2.62
+      },
+      {
+        "stock": "CGCL",
+        "price": 215.2,
+        "chg_1w": -9.71,
+        "chg_1m": -5.45
       },
       {
         "stock": "AZAD",
-        "price": 2538.5,
-        "chg_1w": -11.57,
-        "chg_1m": 4.05
+        "price": 2599.7,
+        "chg_1w": -9.25,
+        "chg_1m": 8.07
       }
     ],
     "fresh_52w_breakouts": [
       {
-        "stock": "CPPLUS",
-        "price": 4720.5,
-        "chg_1w": 12.53,
-        "chg_1m": 9.47
+        "stock": "ENDURANCE",
+        "price": 3070.6,
+        "chg_1w": 7.3,
+        "chg_1m": 18.68
+      },
+      {
+        "stock": "COHANCE",
+        "price": 590.4,
+        "chg_1w": 6.3,
+        "chg_1m": 18.66
       },
       {
         "stock": "AEGISLOG",
-        "price": 1618.6,
-        "chg_1w": 9.22,
-        "chg_1m": 25.81
+        "price": 1560.6,
+        "chg_1w": 5.52,
+        "chg_1m": 20.24
       },
       {
-        "stock": "AETHER",
-        "price": 2150.0,
-        "chg_1w": 8.2,
-        "chg_1m": 20.18
+        "stock": "ENGINERSIN",
+        "price": 343.1,
+        "chg_1w": 5.37,
+        "chg_1m": 14.1
       },
       {
-        "stock": "GROWW",
-        "price": 253.9,
-        "chg_1w": 7.86,
-        "chg_1m": 13.12
+        "stock": "DIVISLAB",
+        "price": 13253.0,
+        "chg_1w": 5.18,
+        "chg_1m": 14.65
       },
       {
         "stock": "CRAFTSMAN",
-        "price": 14193.0,
-        "chg_1w": 7.77,
-        "chg_1m": 16.81
-      },
-      {
-        "stock": "ENDURANCE",
-        "price": 3089.5,
-        "chg_1w": 5.83,
-        "chg_1m": 18.03
+        "price": 13641.0,
+        "chg_1w": 4.73,
+        "chg_1m": 13.63
       }
     ]
   },
@@ -1774,6 +1774,14 @@
       "pct_50dma": 38.3,
       "fii_net": -369.08,
       "dii_net": 2479.38
+    },
+    {
+      "date": "2026-12-31",
+      "nifty": 25274.85,
+      "health_score": 42,
+      "pct_50dma": 45.2,
+      "fii_net": -369.08,
+      "dii_net": 2479.38
     }
   ],
   "events": [
@@ -1783,7 +1791,7 @@
       "title": "India Core Sector & Fiscal Deficit Data",
       "region": "India",
       "note": "Tracks government capex pace and factory output",
-      "status": "THIS WEEK"
+      "status": "TODAY"
     },
     {
       "date": "2027-01-12",
@@ -1828,75 +1836,91 @@
   ],
   "ipos": [
     {
-      "company": "Oswal Cables Limited",
-      "open": "28-Dec-2026",
-      "close": "30-Dec-2026",
-      "band": "Rs.100 to Rs.106",
-      "size": "29685953",
-      "link": ""
+      "company": "Supreet Chemicals IPO allotment finalised: How to check status online \u2026",
+      "open": "28 Dec 2026",
+      "close": "Radar",
+      "band": "Watch",
+      "size": "Mainboard",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNallxSUlpMENJYk9WRzJkNFR3aHlWNXhseG1zWjVMbTJYajdjVjJ0RHJNNE9JUTR2WXNHNU9WYlJNZWV5RWY2WlZqbTJMVE05M0FlV0hhazNfRWZzZWl5S3ZZWlVkRl9ZVXRsbTNiZDluVi1oRXJOZzQxU01FMEJRTE1xSFd1U2FlcnF3T2ctYThVeV9ITU1LZTlMM3FYRGNob05ZRXcwNUFfaEEySzZGdGpPMHdtSGRVYVotRDBQcWJyZU5NYjY3RG5xYWFYcHpmcERMS0NyWEh0dEU?oc=5"
     },
     {
-      "company": "Shriram Food Industry Limited",
-      "open": "28-Dec-2026",
-      "close": "30-Dec-2026",
-      "band": "Rs.52 to Rs.57",
-      "size": "26400000",
-      "link": ""
+      "company": "Sagar Defence Engineering shares list at 7% premium over IPO price",
+      "open": "30 Dec 2026",
+      "close": "Radar",
+      "band": "Watch",
+      "size": "Mainboard",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOEJwdWJQYkdBU3QwSUpEdDdZZW53UmdUdkxTU3pIZUttMzg1M2t1SHdSVTN2UTF4YTQ2NG1KYkFmQS15aHA1YWN0UEVVem94WnJxazYwdXRORDVWNUdXQ0lZMkxqVmszMVNyMER1TVBLR05mbUtyRHBLZzU0d1VLZFJRLXI3STV0RzUtQVMtQWo2dEpOam4yUDVLdWt1dUJBeE93b1JqR3dOTkE1cS03dTFPY9IBwAFBVV95cUxPaXl3alpmVEN0V2RrM2lTVTdZUXRPLXFuc0pKQy1jMXdJSmtsMjJXTnJyVUM3bi1sTzB2d2d1c0RpM3l0WTUwTnNob0ZFWWltWW9GRTVzZTU3MHQ4QzhKUVFIT3A3MVZQeHEyS05LTm1VVnlPMmZTWkQyZmc2SlVuUG1mcENHLUpKeGxMSFB4a0FjSDVEa1NQeDhPTTRINndPcndaLU9GSUI5N0FLMHZUNnhpRzZhLWxXbmZxNXV0WC0?oc=5"
     },
     {
-      "company": "Transline Technologies Limited",
-      "open": "28-Dec-2026",
-      "close": "30-Dec-2026",
-      "band": "Rs.252 to Rs.265",
-      "size": "11334050",
-      "link": ""
+      "company": "Quest Global files for up to $1.2 billion India IPO",
+      "open": "24 Dec 2026",
+      "close": "Radar",
+      "band": "Watch",
+      "size": "Mainboard",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcU9vZUhQcE1OTHhpZ0xWZVZHX21lUHp5aGU0X3lSbmNMWS1nNzhOcE04Uk40X1o0Vmw4UGRLLXlYeEtBRmJOM2p5ZDlWMEYtTzg5ZEdrd0oyaEw5YnpZOEE2NHpqTWN6dUhVRmYtQWY0ZkhhVlVpeUxPWU9oZU00SE51TjNmekRiellPYWMxMVFFcGF5?oc=5"
     },
     {
-      "company": "Conceptia Technologies Limited",
-      "open": "28-Dec-2026",
-      "close": "30-Dec-2026",
-      "band": "Rs.77 to Rs.81",
-      "size": "1865600",
-      "link": ""
+      "company": "Sebi raises profit bar for SME IPOs, opens QIB route for ineligible fi\u2026",
+      "open": "29 Dec 2026",
+      "close": "Radar",
+      "band": "Watch",
+      "size": "Mainboard",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNWEpROW1vTDF0ZGZpZWN0Q1lqZjRjemFLTmdYWU9RWU5qZ2tCaE9EYU0tRUk4dUpGS2F1ZWxLcnFlREx5WEUxamJ6NFloNXVCM1NLenJzSW5LS2I1S3JKSTdoQ3g2cE0xMkFPNjVFZEtfczVjbGtUcFJIbHZqamxoR2p4U3czaVBIZTFUamJabExab3dEamhGeVlNaXc3azdLcDJ1TS0xY1NkaERsNlBOenpROEFlRzczYVVhZDZHajhhQ3BiTHRkWElRV0hGWWRncEZRLThn0gHbAUFVX3lxTE5HaTl6eDYxRFlvS3gxNzdFMnNzSW5ic2h3dGFncXgxTkNXVWhHN0gxaUswcXVETWFwTlB0V0tkc2R0b3RLVHFzb1hwVGlJUU9HOUV6X285eHFTWHBJTEQzY2tjc3dIcjZkUDJvbWpUMUQwZU52Q0RZNDlrcERUaGQtXzZVVlc1RTVOanZNNW9nWFo4R29qVFZPQWhiWGQ2aVNfUUw2aE5COUxXSWRqZnBWdHBUa0tmR3YtcFA1S0VWcWRWSFJETUh5ckZfa3pQVS1OMWxDYWdLdnlGSQ?oc=5"
+    },
+    {
+      "company": "Steamhouse India Ltd. IPO Review - Steamhouse India Ltd. IPO Dates, Is\u2026",
+      "open": "26 Dec 2026",
+      "close": "Radar",
+      "band": "Watch",
+      "size": "Mainboard",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdVJsTGRfOFBVSVhIcGZDdVZRc3Q2VjhNVVNVaDBuUGpVYVJRRjFnc0ItZ3FfSm5TRndnNlhoeWxCdkhjcmlNZ1F6YUZTTDZTR1hhTzh0Qk1hQTlPRGQ4MGNvSjVibi14Ukp4QjBrbDlYeVhMWmV4OG5yUXRTRnpEdy1CcTluaFZTdExSaw?oc=5"
+    },
+    {
+      "company": "Carlsberg India shares score 20% listing pop. Should investors chase t\u2026",
+      "open": "24 Dec 2026",
+      "close": "Radar",
+      "band": "Watch",
+      "size": "Mainboard",
+      "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNSXNNR2d6c2V4WHRGU1hWUVpOUHZrVzRhVVFlc1dLV3ZOY0lkQkttcnFTdmZnZldDOWN2cDd5b0ZuNTVXSEdwUDNnUXpvaEt0WjNBNXNMNGdhZnp2VlNHZmlsVUFxcm0zOERrdUU5S1NBcWFTb0J0cnRSdDFwTzdIT0lKX01kUGhXOXBWNDVGd1NiekVIdjFfd0NkWGhKbEZMZjJVYTlqUDd6S1ptcUt5VGhXclZIWW5KRF9DOXZWN19nOWdzZkdHTmVYRjVQOU13TUMxajVpRHJzT0tuT2hDanB1ZC05RjNzSkdxMWNqNUJ5NnhNUUVDVHJxQTdtcnhOOUtmUUVZVWdoM1psUEFPelhKdHDSAZoCQVVfeXFMTjdCcHNnWEg2NHN4N2pDamY4dTh5UEl5NVlad3dkclNldGlxX1BDZzd3UHAzc1dsanlzX2s3d1VKWndsZlB1cnhvNnJORzd6NkZDa1V2U0VJeWQ4MzFzYlo0akxnSVBlRm5PTW9ZbWlLMU16cmtVOXhOR2dvLXJDUlpQTG5kX2tyMXVLYzNVV190ZkU2Ukw2Wl9iNzNDcEZxYTViZXJCSUFDQzhtdklOaUtyRlVtdXFxX2g3ekIwbWRqOXM5V2JhS0dJZC1TVjc3Njl2dFBYbVUyaEE2UWlnUHZiaVZCSk5iYVpKbGxpSDZkSHhtWmtLMTBOYmhLYzNVOUMwT1UxeTJsR1FDRC1KTFpiaXllT09hOGRR?oc=5"
     }
   ],
   "overview": {
     "ai_powered": true,
     "model": "gemini-4-hydrogen",
     "verdict": "Moderately Bearish",
-    "bullish_pct": 36,
-    "bearish_pct": 64,
-    "headline": "Breadth Cracks Below 25,100; Rotate to Auto, Defend Cash",
-    "simple_summary": "Market health eroded further as Nifty breached 25,275 to test 25,078.7 with 50-DMA participation sinking to 38.3% and FIIs flipping back to net sellers. Stay defensive with high cash: hold Pharma and selective private Banks, accumulate unhyped Auto on rising delivery, and avoid Infra and Energy capex traps.",
-    "tape_check": "Heavy media and filing hype around Infra, Defence, and Energy clashes with weak sector tape scores (7\u201312/40), Fund Rotation Out in Infra/IT, and deteriorating Top-250 breadth (0.38 A/D ratio).",
+    "bullish_pct": 41,
+    "bearish_pct": 59,
+    "headline": "Defend 25,275 Support; Accumulate Auto as Leaders Cool",
+    "simple_summary": "Nifty bounced back to its 25,275 support as Brent crude tumbled 5.6% and FII selling cooled to \u20b9369 Cr, yet weak 0.66 breadth keeps the tape cautious below the 20 DMA. Institutions are quietly accumulating Auto and bottom-fishing Realty while booking profits in Pharma, Financials, and hyped Infra plays.",
+    "tape_check": "Capex, renewable, and GCC office headlines stay loud, but 26.6% stocks above 20 DMA, 0.66 A/D ratio, and institutional rotation out of Infra and Pharma confirm selective defensive positioning over broad risk-on buying.",
     "best_sectors": [
       "Pharma",
       "Bank"
     ],
     "avoid_sectors": [
-      "Realty",
+      "FMCG",
       "Metal"
     ],
     "what_changed": [
       {
-        "type": "Escalating",
-        "title": "Breadth Breaks Lower Below 25,275 Support",
-        "detail": "Nifty fell 0.78% to 25,078.7 as stocks above 50-DMA plunged from 45.2% to 38.3% and health score slid from 42 to 39, leaving 24,894 (50-DMA) as the final near-term floor."
+        "type": "New Inflection",
+        "title": "Nifty Reclaims 25,275; Crude Slumps 5.6%",
+        "detail": "After cracking below 25,100 on Dec 30, Nifty defended 25,275 as >50 DMA breadth recovered from 38.3% to 45.2% and Brent fell to $84.39."
       },
       {
         "type": "New Inflection",
-        "title": "FII Inflow Reverses; Crude Plunges Below $85",
-        "detail": "Yesterday's \u20b94,731 Cr FII buying vanished into \u20b9369 Cr net selling alongside rupee weakness at 93.68, while Brent crude slumped 4.96% today (-9.54% weekly) to $84.94."
-      },
-      {
-        "type": "New Inflection",
-        "title": "Smart Money Shifts Into Realty and Auto Delivery",
-        "detail": "NSE data flags fresh Fund Rotation In for Realty (+15.81% delivery delta, +6.55% OI) and a +19.97% delivery jump in Auto, while IT and Financials/Banks face institutional outflows."
+        "title": "Smart Money Rotates Into Lagging Realty",
+        "detail": "Despite sitting on our avoid list with a 4/40 tape, Realty saw cash delivery jump +15.81% to 62.85% with +6.55% OI buildup, signaling early contrarian buying."
       },
       {
         "type": "Fading / Trap",
-        "title": "Defence and Power Filings Fail to Lift Tape",
-        "detail": "Despite major order wins (Solar Industries, BHEL, RVNL) and rail cabinet approvals, Infra (tape 12) and Energy (tape 7) remain lagging with Fund Rotation Out (+4.38% OI distribution in Infra)."
+        "title": "Profit-Taking Hits Pharma and Financials Leaders",
+        "detail": "Multi-day leaders Pharma (40/40 tape) and Financials (31/40) moved into NSE's rotation-out list as funds trimmed winners while FII outflows slowed to \u20b9369 Cr."
+      },
+      {
+        "type": "Escalating",
+        "title": "Infra and Energy Order Hype Traps Tape",
+        "detail": "Heavy renewable/defence filings and \u20b929,901 Cr Cabinet digital approvals failed to lift Infra (4/40) or Energy (13/40), with Infra showing distribution (+4.38% OI on rotation out)."
       }
     ],
     "sector_ranking": [
@@ -1904,682 +1928,698 @@
         "sector": "Pharma",
         "conviction_score": 75,
         "tape_score": 40,
-        "filing_score": 16,
-        "policy_score": 8,
-        "narrative_score": 11,
+        "filing_score": 12,
+        "policy_score": 10,
+        "narrative_score": 13,
         "signal": "High-Conviction Leader",
-        "chg_1w": 0.51,
-        "chg_1m": 6.42,
+        "chg_1w": 1.51,
+        "chg_1m": 9.41,
         "quadrant": "Leading",
-        "reason": "Top tape score (40/40, +6.42% 1M) backed by Alembic USFDA and IOL Chemicals ANVISA approvals, though watch partial institutional profit-taking."
+        "reason": "Top 40/40 tape (+9.41% 1M) and Alembic's USFDA nod anchor leadership, though rotation-out signals warrant trailing stops against profit-booking."
       },
       {
         "sector": "Bank",
-        "conviction_score": 70,
+        "conviction_score": 72,
         "tape_score": 31,
-        "filing_score": 12,
-        "policy_score": 13,
-        "narrative_score": 14,
+        "filing_score": 13,
+        "policy_score": 15,
+        "narrative_score": 13,
         "signal": "High-Conviction Leader",
-        "chg_1w": -0.14,
-        "chg_1m": -3.29,
+        "chg_1w": -0.09,
+        "chg_1m": -0.3,
         "quadrant": "Leading",
-        "reason": "Resilient tape (31/40, -0.14% 1W) and foreign interest in deposit-rich private lenders offset RBI's neutral stability check and broad financials rotation out."
-      },
-      {
-        "sector": "Infra",
-        "conviction_score": 62,
-        "tape_score": 12,
-        "filing_score": 18,
-        "policy_score": 16,
-        "narrative_score": 16,
-        "signal": "Narrative Trap",
-        "chg_1w": -1.09,
-        "chg_1m": -5.89,
-        "quadrant": "Weakening",
-        "reason": "Strongest order wave (Solar, BHEL, RVNL) and Odisha rail PPP approvals are clashing with a weak 12/40 tape and Fund Rotation Out (+4.38% OI)."
-      },
-      {
-        "sector": "Energy",
-        "conviction_score": 51,
-        "tape_score": 7,
-        "filing_score": 15,
-        "policy_score": 14,
-        "narrative_score": 15,
-        "signal": "Narrative Trap",
-        "chg_1w": -1.34,
-        "chg_1m": -4.98,
-        "quadrant": "Lagging",
-        "reason": "Data-centre power hype, Fujiyama's 2 GWh battery commissioning, and clean-energy policy support fail to lift a lagging 7/40 tape (-4.98% 1M)."
+        "reason": "RBI's \u20b984,625 Cr liquidity infusion, Jio Allianz IRDAI nod, and 31/40 tape support banks, but watch near-term Financials rotation-out pressure."
       },
       {
         "sector": "Auto",
-        "conviction_score": 49,
+        "conviction_score": 58,
         "tape_score": 31,
-        "filing_score": 5,
-        "policy_score": 6,
-        "narrative_score": 7,
+        "filing_score": 9,
+        "policy_score": 10,
+        "narrative_score": 8,
         "signal": "Quiet Accumulation",
-        "chg_1w": -1.37,
-        "chg_1m": -3.53,
+        "chg_1w": -1.01,
+        "chg_1m": -0.86,
         "quadrant": "Leading",
-        "reason": "Strong 31/40 tape and a massive +19.97% cash delivery surge (56.28% delivery) are occurring with zero media hype or retail crowding."
+        "reason": "Strong 31/40 tape backed by a +19.97% delivery jump and Brent's 10.1% weekly plunge creates low-hype accumulation despite quiet filings."
+      },
+      {
+        "sector": "Energy",
+        "conviction_score": 57,
+        "tape_score": 13,
+        "filing_score": 18,
+        "policy_score": 12,
+        "narrative_score": 14,
+        "signal": "Narrative Trap",
+        "chg_1w": -0.68,
+        "chg_1m": -2.36,
+        "quadrant": "Weakening",
+        "reason": "Heavy renewable capacity filings (NTPC Green, Waaree, Fujiyama) and +14.51% delivery fail to rescue a weakening 13/40 tape as crude slides."
+      },
+      {
+        "sector": "Infra",
+        "conviction_score": 53,
+        "tape_score": 4,
+        "filing_score": 17,
+        "policy_score": 16,
+        "narrative_score": 16,
+        "signal": "Narrative Trap",
+        "chg_1w": -1.52,
+        "chg_1m": -4.25,
+        "quadrant": "Lagging",
+        "reason": "Strong defence/rail order wins (Solar Inds, RVNL, BHEL) and data-center capex hype mask a 4/40 tape and +4.38% OI fund rotation out."
       },
       {
         "sector": "IT",
-        "conviction_score": 41,
-        "tape_score": 7,
-        "filing_score": 11,
-        "policy_score": 12,
-        "narrative_score": 11,
-        "signal": "Avoid / Headwind",
-        "chg_1w": -3.12,
-        "chg_1m": -5.07,
-        "quadrant": "Lagging",
-        "reason": "Weak 7/40 tape (-3.12% 1W) and Fund Rotation Out (+16.61% delivery delta with distribution) outweigh rupee weakness and PDS e-governance wins."
-      },
-      {
-        "sector": "FMCG",
-        "conviction_score": 31,
+        "conviction_score": 34,
         "tape_score": 5,
-        "filing_score": 6,
+        "filing_score": 10,
         "policy_score": 12,
-        "narrative_score": 8,
-        "signal": "Avoid / Headwind",
-        "chg_1w": -3.33,
-        "chg_1m": -5.94,
-        "quadrant": "Lagging",
-        "reason": "El Nino food inflation risks, Consumer/Retail rotation out, and a weak 5/40 tape (-3.33% 1W) override GST amendment relief."
-      },
-      {
-        "sector": "PSU Bank",
-        "conviction_score": 27,
-        "tape_score": 5,
-        "filing_score": 5,
-        "policy_score": 10,
         "narrative_score": 7,
         "signal": "Avoid / Headwind",
-        "chg_1w": -0.5,
-        "chg_1m": -6.46,
+        "chg_1w": -3.02,
+        "chg_1m": -3.07,
         "quadrant": "Lagging",
-        "reason": "Lagging 5/40 tape (-6.46% 1M), credit-deposit squeeze, and institutional rotation toward large private banks leave no margin of safety."
+        "reason": "Despite Cabinet GovTech spending and Tejas Networks' order, AI disruption, wage inflation, DPDP compliance, and rotation-out weigh on a 5/40 tape."
       },
       {
         "sector": "Realty",
-        "conviction_score": 23,
+        "conviction_score": 33,
         "tape_score": 4,
-        "filing_score": 6,
-        "policy_score": 7,
-        "narrative_score": 6,
+        "filing_score": 8,
+        "policy_score": 9,
+        "narrative_score": 12,
         "signal": "Improving",
-        "chg_1w": -0.87,
-        "chg_1m": -6.97,
+        "chg_1w": -1.39,
+        "chg_1m": -4.47,
         "quadrant": "Lagging",
-        "reason": "Tape remains lagging (4/40, -6.97% 1M), but NSE data confirms sharp Fund Rotation In (62.85% delivery, +15.81% delta, +6.55% OI) signaling early bottom-fishing."
+        "reason": "Record GCC office leasing aligns with a +15.81% delivery surge and +6.55% OI buildup, though the 4/40 tape needs confirmation before aggressive longs."
+      },
+      {
+        "sector": "PSU Bank",
+        "conviction_score": 33,
+        "tape_score": 4,
+        "filing_score": 8,
+        "policy_score": 13,
+        "narrative_score": 8,
+        "signal": "Avoid / Headwind",
+        "chg_1w": -0.42,
+        "chg_1m": -3.87,
+        "quadrant": "Lagging",
+        "reason": "RBI liquidity support fails to lift a lagging 4/40 tape (-3.87% 1M) as institutional money exits broader financials and compliance costs rise."
+      },
+      {
+        "sector": "FMCG",
+        "conviction_score": 30,
+        "tape_score": 5,
+        "filing_score": 7,
+        "policy_score": 12,
+        "narrative_score": 6,
+        "signal": "Avoid / Headwind",
+        "chg_1w": -2.08,
+        "chg_1m": -3.39,
+        "quadrant": "Lagging",
+        "reason": "Weak rural demand, winter crop risks, sugar stock limits, and Consumer rotation-out keep FMCG trapped in a lagging 5/40 tape despite GST relief."
       },
       {
         "sector": "Metal",
-        "conviction_score": 22,
+        "conviction_score": 28,
         "tape_score": 3,
-        "filing_score": 5,
-        "policy_score": 8,
+        "filing_score": 9,
+        "policy_score": 10,
         "narrative_score": 6,
         "signal": "Avoid / Headwind",
-        "chg_1w": -3.13,
-        "chg_1m": -7.76,
+        "chg_1w": -1.19,
+        "chg_1m": -4.75,
         "quadrant": "Lagging",
-        "reason": "Lowest tape score (3/40, -7.76% 1M) pressured by cheaper Chinese imports and slowing 2.8% domestic factory output."
+        "reason": "Cheap Chinese steel imports and global yield pressure keep Metal at a rock-bottom 3/40 tape (-4.75% 1M) despite Surya Roshni's export order."
       }
     ],
     "bull_case": [
-      "Brent crude plunges 9.5% weekly to $84.94, easing India's imported inflation pressure.",
-      "DIIs absorb FII selling with \u20b92,479 Cr net buying support.",
-      "Pharma leads tape (40/40) with USFDA and ANVISA export approvals.",
-      "MSME GST amendments and Odisha rail PPP boost medium-term capex."
+      "Brent crude plunged 5.57% to $84.39, sharply easing imported inflation pressure.",
+      "DIIs bought \u20b92,479 Cr as FII outflows slowed to \u20b9369 Cr.",
+      "RBI injected \u20b984,625 Cr via 14-day VRR, stabilizing banking liquidity conditions.",
+      "Nifty defended 25,275 support as >50 DMA breadth recovered to 45.2%."
     ],
     "bear_case": [
-      "Nifty Top 250 breadth deteriorates sharply; 50-DMA participation drops to 38.3%.",
-      "Rupee slides to 93.68 while US 10Y yield holds elevated at 5.06%.",
-      "FIIs flip back to net sellers (-\u20b9369 Cr) after single-day inflow.",
-      "Slowing 2.8% factory output and Chinese dumping weigh on cyclical metals."
+      "US 10Y yield at 5.06% and INR at 93.68 deter foreign inflows.",
+      "Weak 0.66 A/D ratio with only 26.6% stocks above 20 DMA.",
+      "Institutions are rotating out of market leaders Pharma and Financials.",
+      "Heavy capex order hype in Infra masks a 4/40 lagging tape."
     ],
-    "key_levels": "Nifty 25,078.7 (20d Support) | 50 DMA 24,894.4 | Resistance 25,647 (20 DMA) / 25,963 | RSI 41.9",
+    "key_levels": "Support: 25,275 | 50 DMA: 24,853 | Resistance: 25,688 (20 DMA) / 25,963 | RSI: 46.2",
     "tailwinds": [
       {
-        "title": "Data centre boom driving power capex",
+        "title": "Data Center Capacity Doubling to 3.9 GW",
         "horizon": "Structural",
-        "source_count": 13,
-        "simple_explanation": "India's data centre capacity is set to double to 3.9 GW by March 2029, attracting Rs 1.7 lakh crore in new construction and equipment spending. Because cloud operators need round-the-clock clean electricity, power producers like Tata Power are chasing 3,800 MW in direct supply contracts.",
-        "winners": "Renewable energy utilities, power transmission equipment makers, and industrial cooling and construction firms"
+        "source_count": 11,
+        "simple_explanation": "India's operating data center capacity is projected to double to 3.9 GW by 2029, driving Rs 1.7 lakh crore in direct capital investments. This massive infrastructure expansion creates long-term revenue visibility for power generation, grid equipment, and industrial infrastructure providers.",
+        "winners": "Power generation companies, renewable energy developers, industrial electrical equipment makers, power transmission firms"
       },
       {
-        "title": "Foreign capital anchoring large private banks",
+        "title": "Record Office Leasing Driven by GCC Demand",
         "horizon": "Structural",
-        "source_count": 8,
-        "simple_explanation": "Japan's SMBC won board approval to inject up to Rs 53,180 crore in fresh equity to take a 62% controlling stake in Yes Bank, signaling strong global appetite for Indian lenders. Combined with 17.7% bank credit growth and an expected balance-of-payments surplus, large banks are well-positioned to gain market share.",
-        "winners": "Large private sector banks, corporate lenders, and wealth management platforms"
+        "source_count": 4,
+        "simple_explanation": "Commercial office space absorption reached an all-time high of over 81 million square feet in 2026, with Global Capability Centers (GCCs) accounting for 42% of total space. High absorption rates ensure stable rental yields, low vacancy rates, and sustained cash flows for commercial property developers.",
+        "winners": "Commercial real estate developers, REITs, facility management companies, office fit-out contractors"
       },
       {
-        "title": "Global capability centres and electronics exports",
-        "horizon": "Structural",
-        "source_count": 6,
-        "simple_explanation": "Office leasing hit a record 84 million sq ft in 2026, with multinational back-offices accounting for 42% of all workspace demand. Simultaneously, electronics exports reached $45.59 billion between April and November 2026 and are on track to cross $60 billion by March 2027.",
-        "winners": "Grade-A commercial real estate developers, office REITs, and domestic electronics contract manufacturers"
-      },
-      {
-        "title": "Domestic market depth and IPO momentum",
+        "title": "Massive Foreign Capital Infusion in Banking",
         "horizon": "Near-Term",
-        "source_count": 10,
-        "simple_explanation": "Primary markets remain flush with domestic cash, with 252 IPOs raising over Rs 1.6 lakh crore in the first eight months of FY27 while options trading volumes rebounded 86%. Regulators are also rolling back strict foreign-fund disclosure rules, which could draw boutique special-situation funds back to India.",
-        "winners": "Stock exchanges, retail brokerages, depositories, and investment banks"
+        "source_count": 6,
+        "simple_explanation": "Japan's SMBC secured approval for a $5.7 billion investment to acquire a 62% controlling stake in Yes Bank. This major foreign direct investment improves systemic balance sheet confidence, enhances credit expansion capacity, and re-rates valuations across mid-tier private lenders.",
+        "winners": "Private sector banks, mid-tier lenders, financial advisory firms, capital market intermediaries"
       },
       {
-        "title": "Solar installations and subsidized rooftop credit",
+        "title": "Rebound in Capital Market Derivatives Volume",
+        "horizon": "Near-Term",
+        "source_count": 5,
+        "simple_explanation": "Options trading volumes rebounded 86% following initial regulatory adjustments, supported by strong mainboard IPO activity raising over Rs 1.6 lakh crore. Rebounding trading turnover directly inflates fee-based income and average daily revenue for market infrastructure institutions.",
+        "winners": "Stock exchanges, retail discount brokerages, capital market technology vendors, depository participants"
+      },
+      {
+        "title": "Government Mandate for Sustainable Aviation Fuel",
         "horizon": "Structural",
         "source_count": 7,
-        "simple_explanation": "India crossed 300 GW of renewable power capacity in 2026, supported by rising government solar spending and nearly Rs 50,000 crore in public-bank loans disbursed under the PM Surya Ghar rooftop scheme. New state and utility tenders continue to lock in multi-year revenue pipelines for clean-power developers.",
-        "winners": "Solar panel assemblers, hybrid wind-solar power producers, and public-sector project financiers"
+        "simple_explanation": "Draft policy guidelines propose a mandatory 1% Sustainable Aviation Fuel (SAF) blending target by 2027, rising progressively to 20% by 2040. This regulatory mandate guarantees long-term supply contracts and pricing power for domestic biofuel refiners and bio-energy producers.",
+        "winners": "Biofuel manufacturers, sugar-to-ethanol refiners, state-run oil marketing companies, agricultural waste processors"
       },
       {
-        "title": "Trade deal utilization and exporter support",
+        "title": "Duty-Free Raw Material Import Quotas",
         "horizon": "Near-Term",
-        "source_count": 9,
-        "simple_explanation": "The government raised freight reimbursements to 40% for small exporters, extended textile incentive deadlines to February 2027, and moved to streamline rules for upcoming trade pacts. Meanwhile, basmati rice export revenues are projected to grow 18-20% this fiscal year despite West Asian shipping hurdles.",
-        "winners": "Basmati rice exporters, compliant textile manufacturers, and export-focused seafood and agri processors"
+        "source_count": 5,
+        "simple_explanation": "The central government opened duty-free import channels for raw commodities like sugar to stabilize domestic prices amid reduced crop yields. Access to cheaper imported raw materials helps downstream food processing companies protect gross profit margins.",
+        "winners": "FMCG food processors, packaged food manufacturers, beverage companies, industrial confectioners"
       }
     ],
     "headwinds": [
       {
-        "title": "Rupee slide and year-end equity sell-off",
-        "horizon": "Near-Term",
-        "source_count": 14,
-        "simple_explanation": "The rupee slid near 93.65 per dollar as state-run oil refiners shifted dollar purchases back to the open market, removing a key central bank buffer. Combined with elevated US yields and fading risk appetite, Indian benchmark indices face their first annual loss in a decade.",
-        "losers": "Import-heavy manufacturers, unhedged foreign-debt borrowers, and rate-sensitive mid- and small-cap stocks"
-      },
-      {
-        "title": "El Nino drought risk and food inflation",
-        "horizon": "Near-Term",
-        "source_count": 9,
-        "simple_explanation": "After a 2026 monsoon that was 12.6% below normal, the government has prepared drought contingency plans for 263 districts as El Nino risks persist into early 2027. Elevated food prices and slower winter crop sowing are expected to keep inflation near 5.3% in early 2027, squeezing household spending.",
-        "losers": "Mass-market consumer staples, rural two-wheeler makers, and budget apparel retailers"
-      },
-      {
-        "title": "Slowing factory output and Chinese dumping",
-        "horizon": "Near-Term",
-        "source_count": 7,
-        "simple_explanation": "India's industrial production growth cooled sharply to 2.8% in November from 14.2% in October as mining and manufacturing lost steam. At the same time, China's share in India's finished steel imports rose 10%, while domestic aluminium producers face a Rs 5,600 crore cost drag from import duties on primary metal.",
-        "losers": "Domestic steelmakers, primary metal fabricators, and industrial machinery suppliers"
-      },
-      {
-        "title": "Cyber fraud surge and credit-deposit squeeze",
+        "title": "Escalating Cyberattack Mandates and Fraud Expenses",
         "horizon": "Structural",
-        "source_count": 11,
-        "simple_explanation": "Payment frauds jumped nearly 30% to Rs 5,022 crore in 2026 alongside a cyber incident at Jio Payments Bank, prompting the central bank to order mandatory cyberattack simulations across lenders. Meanwhile, bank loan growth (17.7%) is outpacing deposit growth (16.8%), keeping funding costs tight and raising flags over bank linkages to non-bank lenders.",
-        "losers": "Wholesale-funded non-bank lenders, smaller digital lending apps, and banks with weak deposit franchises"
+        "source_count": 9,
+        "simple_explanation": "A 30% jump in payment frauds to Rs 5,022 crore has led the RBI to mandate strict cyberattack simulation drills for financial institutions. Banks and NBFCs face higher operating expenditures to upgrade legacy IT infrastructure, conduct mandatory audits, and secure third-party vendor integrations.",
+        "winners": "Small to mid-sized NBFCs, regional cooperative banks, legacy retail lenders, digital payment processors",
+        "losers": "Small to mid-sized NBFCs, regional cooperative banks, legacy retail lenders, digital payment processors"
       },
       {
-        "title": "Mutual fund liquidity and compliance strains",
+        "title": "Cheap Chinese Steel Import Influx",
         "horizon": "Near-Term",
         "source_count": 4,
-        "simple_explanation": "The central bank flagged that 27 debt mutual fund schemes managing Rs 4.18 lakh crore have breached risk thresholds, while warning of liquidity stress in mid- and small-cap equity funds. Tighter scrutiny on fund liquidity and rising retail lending complaints could force asset managers to hold more cash and curtail risky credit.",
-        "losers": "Lower-rated corporate bond issuers, small-cap speculative stocks, and high-yield credit funds"
+        "simple_explanation": "China's share of India's finished steel imports surged by 10%, driving down domestic realization prices despite strong domestic construction demand. This dumping squeezes operating margins and limits price hike capability for domestic primary metal manufacturers.",
+        "winners": "Primary steel producers, domestic alloy manufacturers, iron ore mining companies",
+        "losers": "Primary steel producers, domestic alloy manufacturers, iron ore mining companies"
       },
       {
-        "title": "Aviation disruptions and IT wage pressure",
+        "title": "Climate Risks and Weak Winter Crop Sowing",
         "horizon": "Near-Term",
         "source_count": 8,
-        "simple_explanation": "Air transport contracted amid West Asian disruptions while SpiceJet extended its flight suspension until at least January 20, highlighting ongoing airline capacity stress. Elsewhere, major IT firms like Infosys\u2014already down 33% in 2026\u2014face margin headwinds as annual 4-6% salary hikes and retroactive arrears kick in this January.",
-        "losers": "Cash-strapped airlines, airport retail operators, and large legacy IT outsourcers"
+        "simple_explanation": "Uneven monsoon distribution and persistent El Ni\u00f1o risks have slowed winter crop sowing, keeping food inflation elevated into early 2027. Prolonged food inflation erodes disposable income, weakening demand for rural consumer goods and entry-level vehicles.",
+        "winners": "Rural-focused FMCG brands, two-wheeler manufacturers, entry-level tractor makers, agrochemical firms",
+        "losers": "Rural-focused FMCG brands, two-wheeler manufacturers, entry-level tractor makers, agrochemical firms"
+      },
+      {
+        "title": "Data Center Water Stress Constraints",
+        "horizon": "Structural",
+        "source_count": 3,
+        "simple_explanation": "Nearly 40% of India's existing and planned data center capacity is located in water-stressed regions, creating operational bottlenecks for cooling systems. Stricter local environmental regulations could mandate expensive closed-loop cooling technology, raising capital expenditure and operational costs.",
+        "winners": "High-density data center operators, water-intensive IT hosting providers, regional industrial utilities",
+        "losers": "High-density data center operators, water-intensive IT hosting providers, regional industrial utilities"
+      },
+      {
+        "title": "IT Wage Cost Inflation and AI Disruption",
+        "horizon": "Near-Term",
+        "source_count": 5,
+        "simple_explanation": "Tier-1 IT exporters are rolling out delayed salary hikes with backdated arrears, raising baseline employee costs amid subdued global client spending. Simultaneously, long-term AI automation threatens legacy headcount-based IT billing models.",
+        "winners": "Tier-1 IT services exporters, staff augmentation agencies, offshore technology recruiters",
+        "losers": "Tier-1 IT services exporters, staff augmentation agencies, offshore technology recruiters"
+      },
+      {
+        "title": "Sugar Mill Stock Limits and Lower Yields",
+        "horizon": "Near-Term",
+        "source_count": 6,
+        "simple_explanation": "The extension of strict bulk consumer stockholding limits through March 2027 caps domestic selling prices while crop output shrinks. Reduced crushing volumes combined with government price controls compress operating margins for sugar producers.",
+        "winners": "Standalone sugar mills, sugarcane juice ethanol distillers, agricultural sugar traders",
+        "losers": "Standalone sugar mills, sugarcane juice ethanol distillers, agricultural sugar traders"
       }
     ],
     "second_order_map": [
       {
-        "trigger": "India's data centre capacity is set to double to 3.9 GW by 2029 (Rs 1.7 lakh crore capex), even as 40% of existing capacity sits in water-stressed states.",
-        "pnl_effect": "Cloud operators face steep penalties and downtime risks from water and grid shortages, forcing them to pay premiums for closed-loop cooling and dedicated green power contracts.",
-        "winners": "Hybrid renewable power utilities (like Tata Power), industrial water-treatment firms, and precision cooling equipment makers",
-        "losers": "Unhedged municipal water-dependent factories and legacy power-hungry real estate operators"
+        "trigger": "Government proposes 1% Sustainable Aviation Fuel (SAF) blending mandate by 2027, rising to 5% by 2030.",
+        "pnl_effect": "Airlines face higher jet fuel expenses due to the price premium of SAF, while bio-refineries secure long-term off-take volumes at favorable pricing.",
+        "winners": "Ethanol manufacturers, bio-refineries, agricultural waste collection aggregators",
+        "losers": "Domestic commercial airlines, low-cost passenger carriers, aviation ground services"
       },
       {
-        "trigger": "State-run oil refiners shift bulk dollar purchases back to the open currency market as the rupee hovers near 93.65 per dollar.",
-        "pnl_effect": "Stepping back central-bank dollar supply keeps the rupee weak, inflating import bills for raw inputs while expanding rupee revenue for dollar-earning exporters.",
-        "winners": "Electronics exporters ($60 billion FY27 pace), basmati rice exporters, and export-oriented IT and engineering firms",
-        "losers": "Airlines paying dollar lease and fuel bills, edible oil importers, and domestic retailers relying on imported goods"
+        "trigger": "RBI mandates live cyberattack simulation drills after financial payment frauds surge 30% to Rs 5,022 crore.",
+        "pnl_effect": "Lenders must increase technology capital expenditure by 10-15% for security overhauls, directly boosting revenues for specialized IT security providers.",
+        "winners": "Enterprise cybersecurity providers, IT compliance auditing firms, cloud security vendors",
+        "losers": "Mid-sized private banks, regional NBFCs, third-party payment gateways"
       },
       {
-        "trigger": "Bank loan growth (17.7%) outpaces deposit growth (16.8%) while 27 debt mutual funds (Rs 4.18 lakh crore AUM) breach risk thresholds and the RBI flags bank-NBFC linkages.",
-        "pnl_effect": "Wholesale funding costs remain sticky and debt-fund buyers turn selective, shifting pricing power toward large banks that gather cheap retail deposits.",
-        "winners": "Deposit-rich tier-1 private banks and newly capitalized lenders like Yes Bank",
-        "losers": "Mid-sized non-bank lenders reliant on bank credit lines and lower-rated corporate borrowers"
+        "trigger": "China's share of India's 4.9 million metric tonnes of finished steel imports rises by 10%.",
+        "pnl_effect": "Domestic primary steelmakers suffer profit margin compression due to lower realization prices, while auto component makers enjoy lower raw material procurement costs.",
+        "winners": "Auto component manufacturers, civil construction firms, infrastructure EPC contractors",
+        "losers": "Integrated primary steel producers, domestic iron ore miners, secondary metal processors"
       },
       {
-        "trigger": "Domestic sugar output shrinks as traders book 700,000-800,000 tonnes of duty-free raw sugar amid slumped global prices, while the government extends bulk stock limits till March 2027.",
-        "pnl_effect": "Port-based refiners capture healthy processing margins on cheap imported raw sugar, while inland mills lose domestic pricing power despite rising sugarcane costs.",
-        "winners": "Coastal sugar refiners, packaged food and beverage makers, and confectionery brands",
-        "losers": "Landlocked domestic sugar mills unable to offset higher cane prices with finished-sugar price hikes"
+        "trigger": "Data center capacity expands toward 3.9 GW by 2029, with 40% located in water-stressed states.",
+        "pnl_effect": "Operating expenditures rise for data centers requiring advanced dry-cooling and water-recycling systems, driving order books for specialized industrial HVAC makers.",
+        "winners": "Industrial HVAC equipment manufacturers, commercial water treatment firms, green power producers",
+        "losers": "Legacy water-cooled data center operators, local municipal utility suppliers"
       }
     ]
   },
   "bullish_filings": {
     "total_scanned": 2000,
     "exchange": "NSE",
-    "model": "gemini-3.6-flash",
-    "sector_waves": "Defence, Capital Goods, and Renewable Energy witnessed the strongest cluster of actionable developments, driven by export defence orders, power supply agreements, and significant battery manufacturing capacity expansion.",
+    "model": "gemini-4-hydrogen",
+    "sector_waves": "Renewable Energy, Power & Grid Infrastructure led the filings with a strong cluster of plant commissionings, PPAs, and JVs (NTPC Green, Fujiyama Power, Juniper Green, Saatvik Green, Waaree Energies, JSW Energy, and Power Grid), followed by Defence, Railways & Infra order wins (Solar Industries, Premier Explosives, BHEL, RVNL, and Annu Projects).",
     "items": [
       {
         "symbol": "SOLARINDS",
         "company": "Solar Industries India Limited",
         "tag": "Order Win",
         "conviction": "Very High",
-        "headline": "Solar Industries Bags Major Export Order for Defence Products",
-        "why_bullish": "Expanding international defence order book significantly boosts revenue visibility and high-margin export earnings.",
+        "headline": "Solar Industries wins defence products export order",
+        "why_bullish": "International defence orders expand high-margin export revenues and strengthen multi-year order book visibility.",
         "time": "29-Dec-2026 14:41:31",
         "pdf": "https://nsearchives.nseindia.in/corporate/SOLARINDS_29122026143843_order3400crsd.pdf"
-      },
-      {
-        "symbol": "TEJASNET",
-        "company": "Tejas Networks Limited",
-        "tag": "Contract",
-        "conviction": "Very High",
-        "headline": "Tejas Networks Signs International Supply Agreement with Global Customer",
-        "why_bullish": "Direct international contract expansion enhances global market penetration and accelerates top-line growth.",
-        "time": "30-Dec-2026 18:34:18",
-        "pdf": "https://nsearchives.nseindia.in/corporate/TEJAS2000_30122026183400_Covering_Letter.pdf"
       },
       {
         "symbol": "UTLSOLAR",
         "company": "Fujiyama Power Systems Limited",
         "tag": "Capex",
         "conviction": "Very High",
-        "headline": "Fujiyama Power Commissions 2 GWh Lithium-Ion Battery Plant",
-        "why_bullish": "Commercializing a 2 GWh energy storage facility positions the company to capture massive EV and energy storage growth.",
+        "headline": "Fujiyama Power commissions 2 GWh lithium-ion battery plant",
+        "why_bullish": "Commissioning a 2 GWh battery facility unlocks large-scale energy storage production and new revenue growth.",
         "time": "29-Dec-2026 15:56:33",
         "pdf": "https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_29122026155204_BSE_NSE_Ratlam_intimation_Signed.pdf"
       },
       {
-        "symbol": "BHEL",
-        "company": "Bharat Heavy Electricals Limited",
-        "tag": "Order Win",
+        "symbol": "APLLTD",
+        "company": "Alembic Pharmaceuticals Limited",
+        "tag": "USFDA",
         "conviction": "Very High",
-        "headline": "Bharat Heavy Electricals Bags Substantial Power Sector Contract",
-        "why_bullish": "Securing large capital goods orders strengthens order backlog and secures long-term revenue streams.",
-        "time": "30-Dec-2026 17:23:16",
-        "pdf": "https://nsearchives.nseindia.in/corporate/BHEL_30122026172308_order_opgcl30122026.pdf"
+        "headline": "Alembic Pharma gets USFDA approval for Labetalol injection",
+        "why_bullish": "Final USFDA clearance enables immediate US commercialization of this sterile injectable to drive export sales.",
+        "time": "30-Dec-2026 15:22:19",
+        "pdf": "https://nsearchives.nseindia.in/corporate/APLLTD_30122026152100_APL-SE-Intimation-USFDA-Labetalol_Hydrochloride-Injection-USP.pdf"
       },
       {
         "symbol": "JIOFIN",
         "company": "Jio Financial Services Limited",
         "tag": "M&A / JV",
         "conviction": "Very High",
-        "headline": "Jio Financial Receives IRDAI Registration for Insurance Business",
-        "why_bullish": "Regulatory clearance enables full commercial rollout of general insurance operations via its strategic joint venture.",
+        "headline": "Jio Financial arm receives IRDAI general insurance license",
+        "why_bullish": "Regulatory registration allows Jio Allianz General Insurance to launch operations and open a major financial services revenue stream.",
         "time": "29-Dec-2026 19:17:03",
         "pdf": "https://nsearchives.nseindia.in/corporate/JIOFIN_29122026191414_JFSL.pdf"
       },
       {
-        "symbol": "APLLTD",
-        "company": "Alembic Pharmaceuticals Limited",
-        "tag": "USFDA",
-        "conviction": "High",
-        "headline": "Alembic Pharma Receives Final USFDA Approval for Injectable Drug",
-        "why_bullish": "Final USFDA approval for Labetalol Hydrochloride injection expands lucrative revenue opportunities in US generics.",
-        "time": "30-Dec-2026 15:22:19",
-        "pdf": "https://nsearchives.nseindia.in/corporate/APLLTD_30122026152100_APL-SE-Intimation-USFDA-Labetalol_Hydrochloride-Injection-USP.pdf"
-      },
-      {
-        "symbol": "RVNL",
-        "company": "Rail Vikas Nigam Limited",
-        "tag": "Order Win",
-        "conviction": "High",
-        "headline": "Rail Vikas Nigam Emerges L1 Bidder for Railway Project",
-        "why_bullish": "Winning additional railway EPC projects reinforces the order book pipeline and long-term execution revenues.",
-        "time": "28-Dec-2026 18:23:55",
-        "pdf": "https://nsearchives.nseindia.in/corporate/RVNL_28122026182347_Coveringletter28122026.pdf"
-      },
-      {
-        "symbol": "IOLCP",
-        "company": "IOL Chemicals and Pharmaceuticals Limited",
+        "symbol": "TEJASNET",
+        "company": "Tejas Networks Limited",
         "tag": "Contract",
-        "conviction": "High",
-        "headline": "IOL Chemicals Secures ANVISA Regulatory Approval from Brazil",
-        "why_bullish": "Approval for additional API manufacturing grants access to high-margin Latin American pharmaceutical markets.",
-        "time": "29-Dec-2026 16:45:10",
-        "pdf": "https://nsearchives.nseindia.in/corporate/IOLCP_29122026164446_Intimation.pdf"
+        "conviction": "Very High",
+        "headline": "Tejas Networks signs supply deal with international customer",
+        "why_bullish": "Securing an overseas telecom supply agreement diversifies the customer base and boosts global order book momentum.",
+        "time": "30-Dec-2026 18:34:18",
+        "pdf": "https://nsearchives.nseindia.in/corporate/TEJAS2000_30122026183400_Covering_Letter.pdf"
       },
       {
-        "symbol": "PREMEXPLN",
-        "company": "Premier Explosives Limited",
-        "tag": "Order Win",
-        "conviction": "High",
-        "headline": "Premier Explosives Bags Actionable New Defense Supply Order",
-        "why_bullish": "Fresh orders in defense explosives directly bolster order book margins and future earnings trajectory.",
-        "time": "28-Dec-2026 17:44:59",
-        "pdf": "https://nsearchives.nseindia.in/corporate/PREMEXPLN_28122026174412_BSENSEReceiptofOrdersMOD28122026.pdf"
-      },
-      {
-        "symbol": "MCLOUD",
-        "company": "Magellanic Cloud Limited",
-        "tag": "Order Win",
-        "conviction": "High",
-        "headline": "Magellanic Cloud Wins LOI for Bank E-Surveillance Project",
-        "why_bullish": "Securing e-surveillance projects for Bank of Maharashtra expands recurring technology service revenues.",
-        "time": "30-Dec-2026 10:16:09",
-        "pdf": "https://nsearchives.nseindia.in/corporate/MCLOUD_30122026101529_SE.pdf"
+        "symbol": "NTPCGREEN",
+        "company": "NTPC Green Energy Limited",
+        "tag": "Capex",
+        "conviction": "Very High",
+        "headline": "NTPC Green subsidiary declares commercial renewable capacity operation",
+        "why_bullish": "Commercial operation commencement immediately begins power generation and recurring cash flow contributions.",
+        "time": "30-Dec-2026 22:22:46",
+        "pdf": "https://nsearchives.nseindia.in/corporate/gauravrai02_30122026222227_DisclosureCOD.pdf"
       },
       {
         "symbol": "SURYAROSNI",
         "company": "Surya Roshni Limited",
         "tag": "Order Win",
         "conviction": "High",
-        "headline": "Surya Roshni Bags Major Export Order from North America",
-        "why_bullish": "Winning North American export orders boosts foreign revenue mix and optimizes manufacturing capacity utilization.",
+        "headline": "Surya Roshni bags export order from North America",
+        "why_bullish": "Winning a North American export contract validates product competitiveness and supports higher-margin international revenue.",
         "time": "30-Dec-2026 13:01:46",
         "pdf": "https://nsearchives.nseindia.in/corporate/SURYAROSNI_30122026130122_Order_30122026.pdf"
       },
       {
-        "symbol": "ANNU",
-        "company": "Annu Projects Limited",
+        "symbol": "BHEL",
+        "company": "Bharat Heavy Electricals Limited",
         "tag": "Order Win",
         "conviction": "High",
-        "headline": "Annu Projects Secures Rs 52 Cr Namami Gange Contract",
-        "why_bullish": "Securing the \u20b952.42 crore wastewater project expands government infrastructure backlog and future cash flows.",
-        "time": "28-Dec-2026 17:00:39",
-        "pdf": "https://nsearchives.nseindia.in/corporate/ANNU2025_28122026170020_AnnouncementPressReleaseNamamiGanga.pdf"
+        "headline": "BHEL secures new industrial equipment order contract",
+        "why_bullish": "Fresh contract wins reinforce BHEL's execution pipeline and support sustained revenue conversion.",
+        "time": "30-Dec-2026 17:23:16",
+        "pdf": "https://nsearchives.nseindia.in/corporate/BHEL_30122026172308_order_opgcl30122026.pdf"
       },
       {
-        "symbol": "ASHOKA",
-        "company": "Ashoka Buildcon Limited",
+        "symbol": "RVNL",
+        "company": "Rail Vikas Nigam Limited",
         "tag": "Order Win",
         "conviction": "High",
-        "headline": "Ashoka Buildcon Secures New Highway Infrastructure Engineering Contract",
-        "why_bullish": "Continuous order wins reinforce leadership in Indian infrastructure development and support future revenue growth.",
-        "time": "29-Dec-2026 16:47:01",
-        "pdf": "https://nsearchives.nseindia.in/corporate/ASHOKA_29122026164606_524_ABL_BSE_NSE_Announcement_LoA_Raj_Metro_291226.pdf"
-      },
-      {
-        "symbol": "INTERARCH",
-        "company": "Interarch Building Solutions Limited",
-        "tag": "Order Win",
-        "conviction": "High",
-        "headline": "Interarch Building Products Bags Order for Pre-Engineered Buildings",
-        "why_bullish": "Winning pre-engineered steel structure contracts strengthens the order book in industrial construction.",
-        "time": "29-Dec-2026 16:34:58",
-        "pdf": "https://nsearchives.nseindia.in/corporate/INTERARCH1983_29122026163452_IntimationunderRegulation30BaggingAward29122026.pdf"
-      },
-      {
-        "symbol": "TRIDENT",
-        "company": "Trident Limited",
-        "tag": "Capex",
-        "conviction": "High",
-        "headline": "Trident Limited Commissions Additional Textile Manufacturing Production Capacity",
-        "why_bullish": "Expanding production capacity addresses growing global demand and expands operating margin potential.",
-        "time": "29-Dec-2026 19:07:01",
-        "pdf": "https://nsearchives.nseindia.in/corporate/TRIDENT_29122026185827_STX_Intimation_Filing.pdf"
+        "headline": "Rail Vikas Nigam emerges L1 for railway project",
+        "why_bullish": "Achieving lowest-bidder status from North Eastern Railway positions RVNL for imminent contract award and top-line growth.",
+        "time": "28-Dec-2026 18:23:55",
+        "pdf": "https://nsearchives.nseindia.in/corporate/RVNL_28122026182347_Coveringletter28122026.pdf"
       },
       {
         "symbol": "JNPR",
         "company": "Juniper Green Energy Limited",
         "tag": "Contract",
         "conviction": "High",
-        "headline": "Juniper Green Energy Signs Power Purchase Agreement with SJVN",
-        "why_bullish": "PPA execution ensures long-term revenue predictability and cash flow stability for renewable assets.",
+        "headline": "Juniper Green Energy signs power purchase pact with SJVN",
+        "why_bullish": "A signed PPA with SJVN locks in long-term power offtake and predictable tariff cash flows.",
         "time": "29-Dec-2026 19:26:07",
         "pdf": "https://nsearchives.nseindia.in/corporate/JGEL2025_29122026192545_2026_12_29-Reg_30_SJVN_PPA_JGEL.pdf"
       },
       {
-        "symbol": "PWL",
-        "company": "Physicswallah Limited",
-        "tag": "M&A / JV",
+        "symbol": "MCLOUD",
+        "company": "Magellanic Cloud Limited",
+        "tag": "Order Win",
         "conviction": "High",
-        "headline": "Physicswallah Acquires SmartSchool Education to Expand Digital Footprint",
-        "why_bullish": "Acquisition broadens K-12 edtech product reach and expands user base across digital learning.",
-        "time": "29-Dec-2026 19:18:23",
-        "pdf": "https://nsearchives.nseindia.in/corporate/NEAPSPW_29122026191811_IntimationAcquisitionsFinalSigned.pdf"
+        "headline": "Magellanic Cloud gets LOI for Bank of Maharashtra project",
+        "why_bullish": "Receiving a formal Letter of Intent for banking e-surveillance moves the large deployment closer to revenue billing.",
+        "time": "30-Dec-2026 10:16:09",
+        "pdf": "https://nsearchives.nseindia.in/corporate/MCLOUD_30122026101529_SE.pdf"
       },
       {
-        "symbol": "ZAGGLE",
-        "company": "Zaggle Prepaid Ocean Services Limited",
+        "symbol": "POWERGRID",
+        "company": "Power Grid Corporation of India Limited",
+        "tag": "M&A / JV",
+        "conviction": "High",
+        "headline": "Power Grid acquires Humnabad Power Transmission project SPV",
+        "why_bullish": "Acquiring the transmission SPV adds regulated asset base growth and long-term annuity transmission income.",
+        "time": "30-Dec-2026 18:53:06",
+        "pdf": "https://nsearchives.nseindia.in/corporate/POWERGRID1_30122026185204_BSENSEReg30Acq30122026_F.pdf"
+      },
+      {
+        "symbol": "WAAREEENER",
+        "company": "Waaree Energies Limited",
+        "tag": "M&A / JV",
+        "conviction": "High",
+        "headline": "Waaree Energies enters strategic solar joint venture agreement",
+        "why_bullish": "A new joint venture expands strategic manufacturing or market reach in the fast-growing solar ecosystem.",
+        "time": "29-Dec-2026 20:20:06",
+        "pdf": "https://nsearchives.nseindia.in/corporate/WAAREE_29122026201912_OutcomeofBM_Signed.pdf"
+      },
+      {
+        "symbol": "JSWENERGY",
+        "company": "JSW Energy Limited",
+        "tag": "M&A / JV",
+        "conviction": "High",
+        "headline": "JSW Energy executes new joint venture shareholders pact",
+        "why_bullish": "Formalizing the JV agreement accelerates capital deployment into new energy growth projects.",
+        "time": "30-Dec-2026 18:55:26",
+        "pdf": "https://nsearchives.nseindia.in/corporate/AJAYJSWEL_30122026185513_Lettertobsense_JSWEL_KCPL_JV_Signingsd.pdf"
+      },
+      {
+        "symbol": "JKCEMENT",
+        "company": "JK Cement Limited",
         "tag": "Contract",
         "conviction": "High",
-        "headline": "Zaggle Prepaid Ocean Services Bags New Enterprise Client Contract",
-        "why_bullish": "Adding corporate client contracts increases SaaS platform subscription revenues and transaction volume.",
-        "time": "28-Dec-2026 15:48:46",
-        "pdf": "https://nsearchives.nseindia.in/corporate/ZAGGLE_28122026154818_Dabur.pdf"
+        "headline": "JK Cement named preferred bidder for mining block",
+        "why_bullish": "Securing preferred bidder status for mineral reserves strengthens raw material security and long-term margin stability.",
+        "time": "29-Dec-2026 19:58:07",
+        "pdf": "https://nsearchives.nseindia.in/corporate/JKCEMENT_29122026195713_73_Intdt29122026forwinningbidatAssam_30HA_-signed.pdf"
       },
       {
-        "symbol": "AUROPHARMA",
-        "company": "Aurobindo Pharma Limited",
-        "tag": "M&A / JV",
+        "symbol": "ANNU",
+        "company": "Annu Projects Limited",
+        "tag": "Order Win",
         "conviction": "High",
-        "headline": "Aurobindo Pharma Completes Strategic Acquisition for Portfolio Expansion",
-        "why_bullish": "Acquiring targeted pharma assets enhances market presence and complements core formulation offerings.",
-        "time": "28-Dec-2026 15:09:52",
-        "pdf": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_28122026150911_LtrToSEsCompletionofRussiaTransfer28122026.pdf"
+        "headline": "Annu Projects wins Rs 52.42 Cr wastewater project",
+        "why_bullish": "The Rs 52.42 crore Namami Gange wastewater contract provides strong government-backed revenue visibility.",
+        "time": "28-Dec-2026 17:00:39",
+        "pdf": "https://nsearchives.nseindia.in/corporate/ANNU2025_28122026170020_AnnouncementPressReleaseNamamiGanga.pdf"
+      },
+      {
+        "symbol": "PREMEXPLN",
+        "company": "Premier Explosives Limited",
+        "tag": "Order Win",
+        "conviction": "High",
+        "headline": "Premier Explosives bags new defence and explosives order",
+        "why_bullish": "Additional order inflows sustain capacity utilization and bolster near-term earnings visibility.",
+        "time": "28-Dec-2026 17:44:59",
+        "pdf": "https://nsearchives.nseindia.in/corporate/PREMEXPLN_28122026174412_BSENSEReceiptofOrdersMOD28122026.pdf"
+      },
+      {
+        "symbol": "SUDARSCHEM",
+        "company": "Sudarshan Chemical Industries Limited",
+        "tag": "Buyback",
+        "conviction": "High",
+        "headline": "Sudarshan Chemical announces share buyback public offer",
+        "why_bullish": "Returning surplus cash via a share buyback signals management confidence and enhances earnings per share.",
+        "time": "29-Dec-2026 15:09:40",
+        "pdf": "https://nsearchives.nseindia.in/corporate/SUDARSCHEM_29122026150903_SEIntimationPAsubmission29122026Signed.pdf"
+      },
+      {
+        "symbol": "SAATVIKGL",
+        "company": "Saatvik Green Energy Limited",
+        "tag": "Capex",
+        "conviction": "High",
+        "headline": "Saatvik Green Energy commences commercial production operations",
+        "why_bullish": "Start of commercial operations converts capital expenditure into active solar manufacturing output and revenue.",
+        "time": "29-Dec-2026 18:34:57",
+        "pdf": "https://nsearchives.nseindia.in/corporate/SAATVIK_29122026182659_Reg_30_intimation_commencement_cell_signed.pdf"
+      },
+      {
+        "symbol": "TRIDENT",
+        "company": "Trident Limited",
+        "tag": "Capex",
+        "conviction": "High",
+        "headline": "Trident successfully commissions additional textile manufacturing capacity",
+        "why_bullish": "Commissioned capacity increases production scale to capture higher volume growth and operating leverage.",
+        "time": "29-Dec-2026 19:07:01",
+        "pdf": "https://nsearchives.nseindia.in/corporate/TRIDENT_29122026185827_STX_Intimation_Filing.pdf"
       }
     ]
   },
   "govt_radar": {
     "portals_tracked": 150,
-    "releases_scanned": 595,
+    "releases_scanned": 565,
     "model": "gemini-4-hydrogen",
-    "summary": "Indian policymakers are backing MSME tax simplification, public infrastructure capex, and clean-energy manufacturing while regulators tighten oversight on banks, FPIs, bond platforms, and digital lenders. Meanwhile, the RBI is keeping short-term banking liquidity comfortable via repo operations and releasing its half-yearly check on financial sector stability.",
+    "summary": "Indian regulators and the Cabinet closed 2026 with a strong push toward financial system oversight, digital data governance, and targeted infrastructure spending across railways, toll highways, and public distribution. Meanwhile, steady RBI liquidity operations, T-bill yields, and new competition in general insurance highlight stable macro funding conditions alongside sharper compliance rules for fintechs and capital markets.",
     "items": [
       {
-        "ministry": "Finance Ministry",
+        "ministry": "Cabinet & Finance",
         "sentiment": "Bullish",
-        "title": "Parliament Passes Three GST Amendment Bills Helping Small Firms",
-        "simple_summary": "Parliament cleared three GST amendment bills aimed at easing compliance and supporting small businesses. Smoother tax rules reduce compliance costs and working-capital friction for MSMEs and organised retail suppliers.",
-        "impacted": "MSMEs, Logistics, Consumer Goods, Retail",
+        "title": "Parliament Passes Three GST Amendment Bills Supporting Small Businesses",
+        "simple_summary": "Parliament cleared three GST amendment bills aimed at simplifying tax administration and easing compliance for small businesses. Lower friction and clearer tax rules can reduce working capital lock-ups for MSMEs and organized retail suppliers.",
+        "impacted": "MSMEs, Retail, FMCG, Logistics",
         "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNWwxNkp3R000Y19UalVzWnJiMUd1UzdMcFFJdnpSdnllcGlNM05QYmgtTG1IbjIzc1J5YWMxODVTa0RKMFFDM0RDMVNyaXM4ZnVpNEd1SXBCcTAxOHNsaGFOTVZKR2lVQmhJSFgyWmJoY1RIYV9BUjRNZS1BVWtnU1duVW9kTkI5MVp6VFJBM1pBSjNwSUR5WDN30gGnAUFVX3lxTFBBd2tFaE5ISjdncy1YaGhYZ2Y0b1U5ZC16S2VLUHYxNzNnSkN2SWJlNlZRTGRHeTJGMlhrbFVaRVVON1Mxdk9rVFN4WVNuNkxiZ2g5Sjk3eFliMG81eEZ1Z1BQamNydFgwbzhwZF9HaTJ3V0VnLU5PYU5QM05vQkdrSVhHVy0wR29MVzhWXzZKU0RUYmdDNVpyVUlnVldKRmdmR1lZNHJ3?oc=5"
       },
       {
         "ministry": "RBI",
         "sentiment": "Neutral",
-        "title": "RBI Releases December 2026 Financial Stability Report on Banks",
-        "simple_summary": "The central bank published its bi-annual assessment of systemic risks, bad loans, and capital buffers across Indian lenders. This sets the tone for bank credit growth expectations, provisioning needs, and regulatory comfort on financial stocks.",
-        "impacted": "PSU Banks, Private Banks, NBFCs",
+        "title": "RBI Releases December 2026 Financial Stability Report on Banking",
+        "simple_summary": "The RBI published its bi-annual Financial Stability Report assessing systemic risks, capital buffers, and asset quality across Indian lenders. This benchmark health check guides bank valuations, credit growth expectations, and provisioning norms.",
+        "impacted": "Banking, NBFCs, Financial Services",
         "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
       },
       {
         "ministry": "Cabinet & MoSPI",
         "sentiment": "Bullish",
-        "title": "Government Approves Major PDS Modernisation and Statistical Reform Schemes",
-        "simple_summary": "The Cabinet approved the Rs 25,530 crore SARTHAK-PDS scheme to modernise public food distribution alongside MoSPI's Rs 4,371 crore VISTAR statistical reform plan. Large public spending will drive orders for tech integrators, agri-warehousing, and supply-chain infrastructure firms.",
-        "impacted": "IT Services, Agri-Logistics, E-Governance Tech",
+        "title": "Cabinet Approves \u20b925,530 Crore SARTHAK-PDS and \u20b94,371 Crore VISTAR",
+        "simple_summary": "The government approved \u20b925,530 crore to modernize the public distribution system under SARTHAK-PDS alongside \u20b94,371 crore for MoSPI's VISTAR statistical reform scheme. Multi-year outlay boosts order visibility for IT integrators, warehousing, and digital infrastructure providers.",
+        "impacted": "IT Services, Agri-Logistics, Warehousing, GovTech",
         "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONDRkd0hfc194TDJDNTd4dXN1YW5RY3lxRmJXcmFIZF81U29aOU1uSUNqTXBmdVBNRDNpMDMyTVZmNHR0MDdmNUdiYzNTckRpTW1ya19yek9OU1NiVnhPOEthMEs5bXJlM3ppRkRzZUQ0MjA5UlI1ZzRsOGhkUmpRZnFWVlJncVRrenhBYy13VTByUkp4Q05mcDBRUU1JZ1B1Z214OERydVMwUjRDRUFZ?oc=5"
       },
       {
-        "ministry": "Finance Ministry",
+        "ministry": "MeitY",
         "sentiment": "Neutral",
-        "title": "Finance Ministry Rules Out Comprehensive Crypto Regulatory Framework Plans",
-        "simple_summary": "The Finance Ministry clarified that it has no plans to introduce a comprehensive regulatory framework for cryptocurrencies. Status-quo oversight limits near-term mainstream banking integration and keeps domestic crypto trading platforms cautious.",
-        "impacted": "Fintech, Crypto Exchanges, Payments",
-        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR2syenhmblBITWtDUWllV01ORmRnN3AwbkJMVjg2cGhDWFA1SGx3dDZ2VkQzUlBZOEROZVdlNEkwOHJNSk5nNlgyZEE2UlMzY0FjdnlBYWF5b1ZnbmgwOExVT3hqYlRicmtLU1ZZLWpYWEszSl9IU2plelloTmhZWTh4WF9xYkVBYlRJcVZ3OWFidHF3c2RMTzVJNVljcVZjYlJfczNXSUpUQQ?oc=5"
-      },
-      {
-        "ministry": "RBI",
-        "sentiment": "Neutral",
-        "title": "RBI Updates Rules for Commercial Banks Offering Financial Services",
-        "simple_summary": "The RBI issued its Fourth Amendment Directions governing how commercial banks undertake non-core financial services. Updated boundaries can reshape how banks structure fee-income subsidiaries, wealth partnerships, and distribution revenue.",
-        "impacted": "Commercial Banks, Wealth Management, Insurance Distribution",
-        "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0"
-      },
-      {
-        "ministry": "SEBI",
-        "sentiment": "Neutral",
-        "title": "SEBI Amends Foreign Portfolio Investor Regulations Effective December 2026",
-        "simple_summary": "The market regulator notified updated amendments to the SEBI Foreign Portfolio Investors (FPI) Regulations, 2019. Revised FPI compliance rules directly influence overseas fund flows, custody costs, and foreign participation in Indian equities.",
-        "impacted": "Capital Markets, Brokerages, Custodians, Large-Cap Equities",
-        "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-december-29-2026-_106543.html"
+        "title": "Government Notifies DPDP Rules 2025 for Digital Data Protection",
+        "simple_summary": "The government formally notified the Digital Personal Data Protection Rules, operationalizing consent, breach reporting, and user-data handling mandates. Compliance and cybersecurity costs will rise for consumer-facing platforms, while data-security tech vendors stand to gain.",
+        "impacted": "IT Services, Telecom, Fintech, E-Commerce, Banking",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeHRLRkpqNU5NZmU5ZWJBRTE3Q1BlaGVyaE1pREltX0x0eWlFOE5BZVliY29YQmxhYUhWSTgzV0psbU1yYWxXSEt2YUduZzNJX1JUNVZzcG55ZDFJNVFMSy1EWjZFY183SjZuZUJEbHItT1oxelkzX1pnM3JMeTk4WmExYThpZmRvaUt2RWNhcmZwLXVrNjBIRA?oc=5"
       },
       {
         "ministry": "IRDAI",
         "sentiment": "Bullish",
-        "title": "IRDAI Grants Licence to Jio Allianz General Insurance Venture",
-        "simple_summary": "IRDAI registered Jio Allianz General Insurance as India's 30th non-life insurer, clearing it to begin commercial operations. Backed by Jio's massive distribution reach, the new entrant boosts parent growth prospects while raising competitive pressure on incumbent general insurers.",
-        "impacted": "General Insurance, Telecom Conglomerates, Financial Services",
-        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRDlQNmdYWXFENU43TGJhUnF4dXRTRkNXX0tySVA4Z055a3pRWlpMZmpOeWVGbm1PYWR2TFpZR1diZXlKMDlqUkpXa0NkYWk4MUFqNWlsaXozRU10WEpWVzB4b0Mxcm04Q0tNR29sZlYtS1ZvVEtBd0dZRm01ZmkyWlNuN3VTYi1sZEt5MkdfR1k5TlpwVDZqdlRkT3ZuNER2MkVpZEpCcmJmTTZFdHpRX0wwVThJTjdjTUtNdHlSazBKYUFfZHVaby1wX0JsVnJMbEE1VTdaYnZNZ9IB3wFBVV95cUxQN3dwUDBMeDJsN3RmNmdjM1BCRXB3dDFIWS1KLUE3NXVaemUteEYtdDJKczMyelNZcl9uZ0E1S09sY2NWMnVSMWRMQ3VmS2RKUlZHYktlSmZvbzNvQ1NUQWg4QWhUS3hQT1F1bl8zZmZFNVhHTTZ5VFNjaTUtWm4tZVFDekZDcm56NUhTNk9TUkxnT1pmOFlUWEFPVWNlYVJRTGdaUjkwSEZROXlMWFBPMGRYVmxjS0FvejlnUXlxUjNUUk1lMl84cnhIWE1uYkJ3cVhyMmU0R0V3VFd2RUp3?oc=5"
+        "title": "Jio Allianz Receives IRDAI Registration for General Insurance Business",
+        "simple_summary": "IRDAI granted registration to Jio Allianz to operate as India's 30th general insurer, unlocking a major distribution-backed entrant. This boosts revenue growth prospects for Jio Financial Services while intensifying pricing competition for incumbent general insurers.",
+        "impacted": "General Insurance, Financial Services",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRGJKX3R5QVl1djJHQ1VGT0dDdzJJamtLSDhQMmhIMnR0UHMwNUVCMjZndlBJUV95eTFsMUl1S3UySDlrY3poTWszN2xyX1BpSWRPV3kxdHlXSTlpbVVWSzV2czVsRDc5UTV3OFl6dXZQdEptSmpMQXVuNHZFbkxLRFRKVHdTNEEyVnBVaVRHMXdRLWxwT2FGWGhGcHZ5a1FSRzF6YktBVUgzSzVXLVZIX1VSYnpkM29iNWdB?oc=5"
       },
       {
-        "ministry": "Cabinet",
-        "sentiment": "Bullish",
-        "title": "Cabinet Clears 163 Km Odisha Rail Lines Under PPP Model",
-        "simple_summary": "The Cabinet approved two new railway lines spanning roughly 163 km in Odisha under the Hybrid Annuity Model. Private construction, rail EPC, and signalling contractors stand to win fresh multi-year order inflows.",
-        "impacted": "Rail EPC, Infrastructure, Cement, Steel",
-        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fR1AzVUREWWtvOTlrdTBzaF9McjNrOUY1NUg4TzgtX09uUVB5bDRRb0Vra3g5c0FFMno1Z3FzTjM0LVZRUXREZXlGRW9vOG5TeFhkNmtFNVBtLWRiMTlWYnU5MEg0cnVP?oc=5"
+        "ministry": "SEBI",
+        "sentiment": "Neutral",
+        "title": "SEBI Amends Foreign Portfolio Investor Regulations for Capital Markets",
+        "simple_summary": "SEBI updated the Foreign Portfolio Investors Regulations, 2019 as of December 29, 2026 to refine overseas fund compliance rules. Clearer regulatory standards directly affect foreign institutional flow ease and custodian/brokerage operations.",
+        "impacted": "Capital Markets, Brokerages, Custodians",
+        "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-december-29-2026-_106543.html"
+      },
+      {
+        "ministry": "RBI",
+        "sentiment": "Neutral",
+        "title": "RBI Revises Directions on Commercial Banks Undertaking Financial Services",
+        "simple_summary": "The RBI issued Fourth Amendment Directions governing how commercial banks undertake para-banking and subsidiary financial services. This shapes how large banks structure wealth management, insurance, and capital market businesses.",
+        "impacted": "Commercial Banks, Financial Conglomerates",
+        "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0"
       },
       {
         "ministry": "RBI",
         "sentiment": "Bullish",
-        "title": "RBI Injects Rs 84,625 Crore via 14-Day VRR Auction",
-        "simple_summary": "Banks borrowed Rs 84,625 crore against a notified Rs 1.50 lakh crore in the RBI's 14-day Variable Rate Repo auction at 6.01%. Full bid allotment keeps year-end money-market liquidity smooth and prevents spikes in short-term funding costs.",
-        "impacted": "Banks, NBFCs, Primary Dealers, Bond Markets",
+        "title": "RBI Allots \u20b984,625 Crore in 14-Day Variable Rate Repo",
+        "simple_summary": "The RBI injected \u20b984,625 crore into the banking system at a 6.01% cut-off rate against a \u20b91.50 lakh crore notified amount. Comfortable liquidity availability at predictable rates keeps short-term borrowing costs in check for banks and NBFCs.",
+        "impacted": "Banking, NBFCs, Fixed Income Markets",
         "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285"
       },
       {
         "ministry": "RBI",
         "sentiment": "Neutral",
-        "title": "RBI T-Bill Auctions Clear at Yields Between 6.09% and 6.70%",
-        "simple_summary": "The RBI raised Rs 23,000 crore across 91-day, 182-day, and 364-day Treasury Bills with strong bid cover and cut-off yields ranging from 6.0870% to 6.70%. Stable short-term sovereign yields help anchor commercial paper and corporate borrowing rates.",
-        "impacted": "Banks, Debt Mutual Funds, NBFCs",
+        "title": "RBI T-Bill Yields Settle Between 6.09% and 6.70% Across Tenors",
+        "simple_summary": "Treasury bill auctions cleared \u20b923,000 crore with implicit yields of 6.09% on 91-day, 6.62% on 182-day, and 6.70% on 364-day paper. Stable short-end sovereign rates anchor corporate borrowing spreads and debt fund returns.",
+        "impacted": "Banking, Debt Mutual Funds, NBFCs",
         "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286"
+      },
+      {
+        "ministry": "Cabinet & Railways",
+        "sentiment": "Bullish",
+        "title": "Cabinet Clears Two Odisha Railway Lines Under PPP Model",
+        "simple_summary": "The Cabinet approved two new railway lines spanning 163 km in Odisha under the Public Private Partnership Hybrid Annuity Model. This creates direct EPC construction contracts and lowers freight bottlenecks for eastern steel and mining firms.",
+        "impacted": "Railways, Infra & EPC, Metals & Mining",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fR1AzVUREWWtvOTlrdTBzaF9McjNrOUY1NUg4TzgtX09uUVB5bDRRb0Vra3g5c0FFMno1Z3FzTjM0LVZRUXREZXlGRW9vOG5TeFhkNmtFNVBtLWRiMTlWYnU5MEg0cnVP?oc=5"
+      },
+      {
+        "ministry": "Finance Ministry",
+        "sentiment": "Bearish",
+        "title": "Finance Ministry Clarifies No Comprehensive Crypto Regulatory Framework Planned",
+        "simple_summary": "The Finance Ministry confirmed it has no plans to introduce a comprehensive regulatory framework for cryptocurrencies. The lack of formal policy backing keeps institutional participation muted and prolongs uncertainty for domestic Web3 and crypto exchanges.",
+        "impacted": "Crypto Exchanges, Web3 Fintech",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR2syenhmblBITWtDUWllV01ORmRnN3AwbkJMVjg2cGhDWFA1SGx3dDZ2VkQzUlBZOEROZVdlNEkwOHJNSk5nNlgyZEE2UlMzY0FjdnlBYWF5b1ZnbmgwOExVT3hqYlRicmtLU1ZZLWpYWEszSl9IU2plelloTmhZWTh4WF9xYkVBYlRJcVZ3OWFidHF3c2RMTzVJNVljcVZjYlJfczNXSUpUQQ?oc=5"
+      },
+      {
+        "ministry": "SEBI",
+        "sentiment": "Neutral",
+        "title": "SEBI Issues Advertisement Code for Online Bond Platform Providers",
+        "simple_summary": "SEBI introduced a formal advertisement code regulating how Online Bond Platform Providers market fixed-income products to retail investors. Stricter disclosure rules may raise marketing compliance costs for fintech bond platforms while curbing mis-selling.",
+        "impacted": "Fintech, Online Bond Platforms, Retail Wealth",
+        "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/advertisement-code-for-online-bond-platform-providers-obpps-_106527.html"
+      },
+      {
+        "ministry": "Finance Ministry",
+        "sentiment": "Bullish",
+        "title": "Government Tightens Measures to Curb Fraudulent Digital Lending Apps",
+        "simple_summary": "The government rolled out tougher enforcement steps to crack down on unauthorized digital lending apps and protect borrowers. Removing predatory fly-by-night operators helps regulated banks and compliant NBFCs capture clean retail loan demand.",
+        "impacted": "Regulated NBFCs, Digital Banks, Fintech Lenders",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuVFJ5bmVJblRkMGQ1QnJoM09ZU2VnOHNacUxTMTZQMzBHU3RZUkhHUFZVRFlnWFlqUU9haDZnRXJCUDdEem9HaXFaSVlpaDJkRFRiOVFDM1MxUVVrekg3R0Q5czdQV085TkJv?oc=5"
       },
       {
         "ministry": "RBI",
         "sentiment": "Neutral",
         "title": "RBI Releases November 2026 Rural Consumer Confidence Survey Results",
-        "simple_summary": "The RBI published findings from its November 2026 Rural Consumer Confidence Survey tracking current sentiment and one-year spending expectations. Rural demand trends are a key indicator for future volume growth in mass-market consumer and two-wheeler stocks.",
-        "impacted": "FMCG, Two-Wheelers, Tractors, Rural Retail",
+        "simple_summary": "The RBI published its November 2026 bi-monthly Rural Consumer Confidence Survey tracking rural household sentiment and one-year spending expectations. These trends serve as a key demand barometer for rural-focused consumer staples and entry-level vehicles.",
+        "impacted": "FMCG, Two-Wheelers, Rural Retail, Agri-Inputs",
         "link": "https://www.rbi.org.in/scripts/AnnualReportPublications.aspx?Id=24134"
       },
       {
-        "ministry": "SEBI",
-        "sentiment": "Neutral",
-        "title": "SEBI Tightens Advertisement Rules for Online Bond Platform Providers",
-        "simple_summary": "SEBI introduced a formal Advertisement Code for Online Bond Platform Providers to curb misleading yield claims to retail investors. Platforms face higher marketing compliance checks, though clearer disclosures help build long-term trust in retail debt distribution.",
-        "impacted": "Fintech Bond Platforms, WealthTech, Retail Debt Brokers",
-        "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/advertisement-code-for-online-bond-platform-providers-obpps-_106527.html"
-      },
-      {
-        "ministry": "MNRE",
+        "ministry": "NHAI",
         "sentiment": "Bullish",
-        "title": "Saatvik Green Energy Wins MNRE Nod for Odisha Solar Plant",
-        "simple_summary": "Saatvik Green Energy received approval from the Ministry of New and Renewable Energy for its solar cell manufacturing facility in Odisha. Regulatory clearance unlocks domestic capacity expansion and strengthens revenue visibility in India's solar supply chain.",
-        "impacted": "Renewable Energy, Solar Equipment Manufacturing",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcE1XVUppcW1nYmcyQXQ4NFdNeTN2YnNiWGstY0UwUnE4eEZTcWVrU2VyamdzSmhfSjhoc0d0VXNucEE3cENleFJSZEtPWmsxT1RSMlBxOFFWVHZYLWgtc3A0NVpqbEZzc216aGpiY294Y3NkMHZhY1RVQzhCRTdwbERHOXdQelYxVFc1SWppMTZDWTlzMzRhTnVEQXdDUzZu?oc=5"
-      },
-      {
-        "ministry": "Defence",
-        "sentiment": "Bullish",
-        "title": "DRDO Successfully Tests Advanced Pinaka Long Range Guided Rocket",
-        "simple_summary": "DRDO completed a successful flight test of an advanced Pinaka Long Range Guided Rocket system. Validated indigenous defence tech typically accelerates follow-on procurement orders for domestic aerospace and ammunition suppliers.",
-        "impacted": "Defence Manufacturing, Aerospace, Explosives",
-        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqcm1aMkVPNFVOWXFpQ2lra2loY1VpY3ZOYVBjN3NTOXBQT3U0QzBLSEFoUEhwNklFV2ZoV2J0UndCSTJGSGRnSlJ5Z0RSWFo3N0FpZGxkekN4TngwWjZ6YXBTbFFEMW5m?oc=5"
-      },
-      {
-        "ministry": "Finance & IT",
-        "sentiment": "Bullish",
-        "title": "Government Tightens Crackdown on Fraudulent Digital Lending Mobile Apps",
-        "simple_summary": "The government stepped up enforcement and regulatory safeguards to block illegal digital lending apps and protect borrowers. Removing rogue operators helps licensed banks, NBFCs, and compliant fintechs capture market share safely.",
-        "impacted": "Regulated NBFCs, Digital Fintechs, Banks",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuVFJ5bmVJblRkMGQ1QnJoM09ZU2VnOHNacUxTMTZQMzBHU3RZUkhHUFZVRFlnWFlqUU9haDZnRXJCUDdEem9HaXFaSVlpaDJkRFRiOVFDM1MxUVVrekg3R0Q5czdQV085TkJv?oc=5"
+        "title": "NHAI Launches Barrier-Free Multi-Lane Free Flow Tolling on NH-44",
+        "simple_summary": "NHAI operationalized barrier-free multi-lane free flow tolling at Badarpur Plaza on NH-44 to eliminate toll booth congestion. Automated high-speed tolling improves cash collection efficiency for highway operators and drives orders for intelligent transport tech.",
+        "impacted": "Roads & Highways, Toll Operators, Transport Tech",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNHdKNHhiYnNRR1ExZzdFUEIyT0RHOGNzOWFnTzVUSGc4MDkwNE5kaVBNSTNvOEdqZWkxWlo4SlhLcFR2SkNzdTdXNHNYZFVCTDNYMy04a0Y0ZzNIeFBkQ2hQLVk1eWIzc3FWMDFENzBtSU5QQjJYc1RUeW5rUzBLX0FPRUdweHBBWnV6UHZQU0ZINmF0Y0N3NS1feTlqZkRRM1Q2VlZtQW13LXduRGN5MldzT3FZa2hUcS1iaHhCc3AwRVE?oc=5"
       }
     ]
   },
   "scorecard": {
     "total_tracked": 45,
-    "matured_count": 24,
-    "win_rate_pct": 33.3,
-    "avg_return_pct": -1.16,
+    "matured_count": 33,
+    "win_rate_pct": 57.6,
+    "avg_return_pct": 1.88,
     "recent_picks": [
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "symbol": "SOLARINDS",
         "tag": "Order Win",
-        "headline": "Solar Industries wins export order for defence products",
-        "entry_price": 19680.0,
-        "current_price": 20400.0,
-        "return_pct": 3.66
+        "headline": "Solar Industries wins defence products export order",
+        "entry_price": 19880.0,
+        "current_price": 19880.0,
+        "return_pct": 0.0
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "symbol": "UTLSOLAR",
         "tag": "Capex",
-        "headline": "Fujiyama Power commissions 2 GWh lithium-ion battery facility",
-        "entry_price": 276.25,
-        "current_price": 261.85,
-        "return_pct": -5.21
+        "headline": "Fujiyama Power commissions 2 GWh lithium-ion battery plant",
+        "entry_price": 269.15,
+        "current_price": 269.15,
+        "return_pct": 0.0
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
+        "symbol": "APLLTD",
+        "tag": "USFDA",
+        "headline": "Alembic Pharma gets USFDA approval for Labetalol injection",
+        "entry_price": 1170.1,
+        "current_price": 1170.1,
+        "return_pct": 0.0
+      },
+      {
+        "date": "2026-12-31",
         "symbol": "JIOFIN",
         "tag": "M&A / JV",
-        "headline": "Jio Financial JV receives IRDAI general insurance license",
-        "entry_price": 203.8,
-        "current_price": 197.36,
-        "return_pct": -3.16
+        "headline": "Jio Financial arm receives IRDAI general insurance license",
+        "entry_price": 201.61,
+        "current_price": 201.61,
+        "return_pct": 0.0
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
+        "symbol": "TEJASNET",
+        "tag": "Contract",
+        "headline": "Tejas Networks signs supply deal with international customer",
+        "entry_price": 399.3,
+        "current_price": 399.3,
+        "return_pct": 0.0
+      },
+      {
+        "date": "2026-12-31",
+        "symbol": "NTPCGREEN",
+        "tag": "Capex",
+        "headline": "NTPC Green subsidiary declares commercial renewable capacity operation",
+        "entry_price": 78.21,
+        "current_price": 78.21,
+        "return_pct": 0.0
+      },
+      {
+        "date": "2026-12-31",
+        "symbol": "SURYAROSNI",
+        "tag": "Order Win",
+        "headline": "Surya Roshni bags export order from North America",
+        "entry_price": 194.76,
+        "current_price": 194.76,
+        "return_pct": 0.0
+      },
+      {
+        "date": "2026-12-31",
+        "symbol": "BHEL",
+        "tag": "Order Win",
+        "headline": "BHEL secures new industrial equipment order contract",
+        "entry_price": 454.0,
+        "current_price": 454.0,
+        "return_pct": 0.0
+      },
+      {
+        "date": "2026-12-31",
         "symbol": "RVNL",
         "tag": "Order Win",
-        "headline": "RVNL emerges lowest bidder for North Eastern Railway",
-        "entry_price": 182.75,
-        "current_price": 172.75,
-        "return_pct": -5.47
+        "headline": "Rail Vikas Nigam emerges L1 for railway project",
+        "entry_price": 179.8,
+        "current_price": 179.8,
+        "return_pct": 0.0
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "symbol": "JNPR",
         "tag": "Contract",
         "headline": "Juniper Green Energy signs power purchase pact with SJVN",
-        "entry_price": 247.22,
-        "current_price": 257.65,
-        "return_pct": 4.22
-      },
-      {
-        "date": "2026-12-30",
-        "symbol": "WAAREEENER",
-        "tag": "M&A / JV",
-        "headline": "Waaree Energies enters strategic joint venture manufacturing tie-up",
-        "entry_price": 1958.9,
-        "current_price": 1862.9,
-        "return_pct": -4.9
-      },
-      {
-        "date": "2026-12-30",
-        "symbol": "SAATVIKGL",
-        "tag": "Capex",
-        "headline": "Saatvik Green Energy commences commercial production at new facility",
-        "entry_price": 396.15,
-        "current_price": 400.75,
-        "return_pct": 1.16
-      },
-      {
-        "date": "2026-12-30",
-        "symbol": "SONACOMS",
-        "tag": "Capex",
-        "headline": "Sona BLW Precision expands manufacturing capacity for growth",
-        "entry_price": 1005.0,
-        "current_price": 1034.0,
-        "return_pct": 2.89
-      },
-      {
-        "date": "2026-12-30",
-        "symbol": "SHARDAMOTR",
-        "tag": "Capex",
-        "headline": "Sharda Motor Industries begins commercial production at new plant",
-        "entry_price": 1173.0,
-        "current_price": 1130.2,
-        "return_pct": -3.65
-      },
-      {
-        "date": "2026-12-30",
-        "symbol": "TRIDENT",
-        "tag": "Capex",
-        "headline": "Trident successfully commissions additional textile manufacturing capacity",
-        "entry_price": 24.33,
-        "current_price": 23.77,
-        "return_pct": -2.3
+        "entry_price": 244.71,
+        "current_price": 244.71,
+        "return_pct": 0.0
       }
     ]
   }
