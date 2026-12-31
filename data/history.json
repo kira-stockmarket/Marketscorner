@@ -81,10 +81,10 @@
   },
   {
     "date": "2026-12-31",
-    "nifty": 25264.7,
-    "health_score": 49,
-    "pct_50dma": 56.0,
-    "fii_net": -369.08,
-    "dii_net": 2479.38
+    "nifty": 25309.9,
+    "health_score": 42,
+    "pct_50dma": 44.1,
+    "fii_net": 1492.62,
+    "dii_net": 1282.5
   }
 ]

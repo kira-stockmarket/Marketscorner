@@ -1,20 +1,4 @@
 {
-  "2026-12-15": {
-    "Auto": 42.38,
-    "Chemicals": 44.53,
-    "Consumer & Retail": 34.99,
-    "Energy & Power": 36.83,
-    "FMCG": 31.5,
-    "Financials & Banks": 46.25,
-    "IT": 45.18,
-    "Infra & Cap Goods": 46.59,
-    "Metal & Mining": 54.61,
-    "Pharma & Healthcare": 50.53,
-    "Realty": 47.74,
-    "Services": 50.27,
-    "Telecom & Media": 44.74,
-    "Textiles": 19.81
-  },
   "2026-12-16": {
     "Auto": 45.31,
     "Chemicals": 41.78,
@@ -190,5 +174,21 @@
     "Services": 49.34,
     "Telecom & Media": 47.96,
     "Textiles": 38.79
+  },
+  "2026-12-31": {
+    "Auto": 42.68,
+    "Chemicals": 41.17,
+    "Consumer & Retail": 35.9,
+    "Energy & Power": 47.62,
+    "FMCG": 38.65,
+    "Financials & Banks": 46.76,
+    "IT": 48.26,
+    "Infra & Cap Goods": 35.78,
+    "Metal & Mining": 24.21,
+    "Pharma & Healthcare": 50.95,
+    "Realty": 40.34,
+    "Services": 54.27,
+    "Telecom & Media": 42.16,
+    "Textiles": 47.21
   }
 }

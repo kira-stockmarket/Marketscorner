@@ -116,14 +116,14 @@
       "date": "2026-12-31",
       "verdict": "Neutral / Selective",
       "bullish_pct": 48,
-      "headline": "Breadth Rebounds Off Support; Accumulate Quiet Leaders",
+      "headline": "Breadth Rebounds Off Support; Rotate Into Auto, Fade Capex Hype",
       "best_sectors": [
-        "Pharma",
-        "Bank"
+        "Bank",
+        "Pharma"
       ],
       "avoid_sectors": [
         "FMCG",
-        "PSU Bank"
+        "Metal"
       ]
     }
   ],
