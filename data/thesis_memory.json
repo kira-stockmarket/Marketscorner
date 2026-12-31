@@ -114,16 +114,16 @@
     },
     {
       "date": "2026-12-31",
-      "verdict": "Moderately Bearish",
-      "bullish_pct": 41,
-      "headline": "Defend 25,275 Support; Accumulate Auto as Leaders Cool",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 48,
+      "headline": "Breadth Rebounds Off Support; Accumulate Quiet Leaders",
       "best_sectors": [
         "Pharma",
         "Bank"
       ],
       "avoid_sectors": [
         "FMCG",
-        "Metal"
+        "PSU Bank"
       ]
     }
   ],
