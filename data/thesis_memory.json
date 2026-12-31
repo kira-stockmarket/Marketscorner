@@ -125,6 +125,20 @@
         "FMCG",
         "Metal"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "verdict": "Moderately Bearish",
+      "bullish_pct": 38,
+      "headline": "Rebound Fails at 25,079 Support; Rotate to Auto, Defend Cash",
+      "best_sectors": [
+        "Bank",
+        "Pharma"
+      ],
+      "avoid_sectors": [
+        "FMCG",
+        "Metal"
+      ]
     }
   ],
   "weekly": [

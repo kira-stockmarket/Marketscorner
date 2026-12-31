@@ -86,5 +86,13 @@
     "pct_50dma": 44.1,
     "fii_net": 1492.62,
     "dii_net": 1282.5
+  },
+  {
+    "date": "2027-01-01",
+    "nifty": 25078.65,
+    "health_score": 39,
+    "pct_50dma": 38.1,
+    "fii_net": 1492.62,
+    "dii_net": 1282.5
   }
 ]
