@@ -155,6 +155,20 @@
         "Realty",
         "FMCG"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 48,
+      "headline": "Pharma and Banks Lead as Oil Spikes Above $90",
+      "best_sectors": [
+        "Pharma",
+        "Auto"
+      ],
+      "avoid_sectors": [
+        "Metal",
+        "PSU Bank"
+      ]
     }
   ]
 }
