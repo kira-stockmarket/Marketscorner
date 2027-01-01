@@ -129,15 +129,15 @@
     {
       "date": "2027-01-01",
       "verdict": "Neutral / Selective",
-      "bullish_pct": 48,
-      "headline": "Breadth Heals Above 50DMA; Stick to Pharma, Auto, Banks",
+      "bullish_pct": 52,
+      "headline": "Stick to Pharma and Auto; Avoid High-Capex Traps",
       "best_sectors": [
-        "Auto",
-        "Pharma"
+        "Pharma",
+        "Bank"
       ],
       "avoid_sectors": [
-        "PSU Bank",
-        "Metal"
+        "FMCG",
+        "PSU Bank"
       ]
     }
   ],
