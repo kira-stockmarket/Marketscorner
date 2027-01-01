@@ -128,15 +128,15 @@
     },
     {
       "date": "2027-01-01",
-      "verdict": "Moderately Bearish",
-      "bullish_pct": 38,
-      "headline": "Rebound Fails at 25,079 Support; Rotate to Auto, Defend Cash",
+      "verdict": "Neutral / Selective",
+      "bullish_pct": 48,
+      "headline": "Breadth Heals Above 50DMA; Stick to Pharma, Auto, Banks",
       "best_sectors": [
-        "Bank",
+        "Auto",
         "Pharma"
       ],
       "avoid_sectors": [
-        "FMCG",
+        "PSU Bank",
         "Metal"
       ]
     }
