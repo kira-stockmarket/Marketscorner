@@ -159,15 +159,15 @@
     {
       "date": "2027-01-02",
       "verdict": "Neutral / Selective",
-      "bullish_pct": 48,
-      "headline": "Pharma and Banks Lead as Oil Spikes Above $90",
+      "bullish_pct": 46,
+      "headline": "Hold Pharma and Auto Leaders; Fade Infra, Energy Traps",
       "best_sectors": [
         "Pharma",
         "Auto"
       ],
       "avoid_sectors": [
-        "Metal",
-        "PSU Bank"
+        "FMCG",
+        "Metal"
       ]
     }
   ]
